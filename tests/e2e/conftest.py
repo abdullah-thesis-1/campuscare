@@ -7,6 +7,12 @@ import pytest
 
 from tests.factories import DepartmentFactory, UserFactory
 
+from .pages.complaint_pages import (
+    ComplaintDetailPage,
+    MyComplaintsPage,
+    NewComplaintPage,
+    QueuePage,
+)
 from .pages.dashboard_page import DashboardPage
 from .pages.forgot_page import ForgotPasswordPage, ResetPasswordPage
 from .pages.login_page import LoginPage
@@ -52,6 +58,26 @@ def forgot_page(page, app_url):
 @pytest.fixture
 def reset_page(page, app_url):
     return ResetPasswordPage(page, app_url)
+
+
+@pytest.fixture
+def new_complaint_page(page, app_url):
+    return NewComplaintPage(page, app_url)
+
+
+@pytest.fixture
+def complaint_page(page, app_url):
+    return ComplaintDetailPage(page, app_url)
+
+
+@pytest.fixture
+def queue_page(page, app_url):
+    return QueuePage(page, app_url)
+
+
+@pytest.fixture
+def my_complaints_page(page, app_url):
+    return MyComplaintsPage(page, app_url)
 
 
 @pytest.hookimpl(hookwrapper=True)

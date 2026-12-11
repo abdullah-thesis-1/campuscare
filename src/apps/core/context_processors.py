@@ -9,14 +9,14 @@ NAV: dict[str, list[tuple[str, str, str]]] = {
     # (label, url-or-route-name, icon)
     "STUDENT": [
         ("Dashboard", "core:home", "grid"),
-        ("My complaints", "#", "chat"),
-        ("New complaint", "#", "plus"),
+        ("My complaints", "complaints:mine", "chat"),
+        ("New complaint", "complaints:new", "plus"),
         ("Appointments", "#", "cal"),
         ("Notifications", "notifications:list", "bell"),
         ("Profile", "accounts:profile", "user"),
     ],
     "STAFF": [
-        ("My queue", "core:home", "inbox"),
+        ("My queue", "complaints:queue", "inbox"),
         ("Schedule", "#", "cal"),
         ("Availability", "#", "clock"),
         ("Notifications", "notifications:list", "bell"),
@@ -24,12 +24,13 @@ NAV: dict[str, list[tuple[str, str, str]]] = {
     ],
     "DEPT_HEAD": [
         ("Department dashboard", "core:home", "chart"),
-        ("Assign complaints", "#", "inbox"),
+        ("Complaints", "complaints:queue", "inbox"),
         ("Notifications", "notifications:list", "bell"),
         ("Profile", "accounts:profile", "user"),
     ],
     "ADMIN": [
         ("Analytics", "core:home", "chart"),
+        ("Complaints", "complaints:queue", "inbox"),
         ("Users", "admin:accounts_user_changelist", "users"),
         ("Departments", "admin:administration_department_changelist", "grid"),
         ("Deadlines & holidays", "admin:administration_slarule_changelist", "clock"),

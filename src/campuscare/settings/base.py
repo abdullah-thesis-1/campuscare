@@ -35,6 +35,7 @@ INSTALLED_APPS = [
     "apps.administration",
     "apps.accounts",
     "apps.notifications",
+    "apps.complaints",
 ]
 
 MIDDLEWARE = [
@@ -135,6 +136,10 @@ CELERY_RESULT_BACKEND = None
 CELERY_TASK_ALWAYS_EAGER = env.bool("CELERY_TASK_ALWAYS_EAGER", default=False)
 CELERY_TIMEZONE = TIME_ZONE
 CELERY_BEAT_SCHEDULER = "django_celery_beat.schedulers:DatabaseScheduler"
+CELERY_BEAT_SCHEDULE = {
+    "complaints-sla-sweep": {"task": "apps.complaints.tasks.sla_sweep", "schedule": 300.0},
+    "complaints-auto-close": {"task": "apps.complaints.tasks.auto_close", "schedule": 3600.0},
+}
 
 # REST framework (Art. 8.1)
 REST_FRAMEWORK = {

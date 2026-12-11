@@ -15,14 +15,22 @@ def landing(request: HttpRequest) -> HttpResponse:
 
 @login_required
 def home(request: HttpRequest) -> HttpResponse:
-    """Role-specific dashboard. Full dashboards arrive in later sprints."""
+    """Role-specific dashboard. Staff land on their complaint queue."""
+    from apps.complaints.dashboard import dashboard_context
+
+    if request.user.role == "STAFF":
+        return redirect("complaints:queue")
     templates = {
         "STUDENT": "core/dashboard_student.html",
         "STAFF": "core/dashboard_staff.html",
         "DEPT_HEAD": "core/dashboard_staff.html",
         "ADMIN": "core/dashboard_admin.html",
     }
-    return render(request, templates.get(request.user.role, "core/dashboard_student.html"))
+    return render(
+        request,
+        templates.get(request.user.role, "core/dashboard_student.html"),
+        dashboard_context(request.user),
+    )
 
 
 @require_GET

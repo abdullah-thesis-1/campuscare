@@ -113,7 +113,7 @@ def test_home_requires_login(client):
 )
 def test_home_shows_role_dashboard(client, request, fixture, heading):
     client.force_login(request.getfixturevalue(fixture))
-    assert heading in client.get(reverse("core:home")).content.decode()
+    assert heading in client.get(reverse("core:home"), follow=True).content.decode()
 
 
 @pytest.mark.tc("TC-RBAC-003")

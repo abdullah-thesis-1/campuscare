@@ -24,3 +24,8 @@ REST_FRAMEWORK = {
         "register": "10000/min",
     },
 }
+
+# Uploaded test files go to a throwaway folder, never the real media folder.
+import tempfile  # noqa: E402
+
+MEDIA_ROOT = Path(tempfile.gettempdir()) / "campuscare-test-media"  # noqa: F405

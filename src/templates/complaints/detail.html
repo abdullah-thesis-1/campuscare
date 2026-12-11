@@ -1,0 +1,72 @@
+{% extends "base_app.html" %}{% load ui %}
+{% block title %}{{ c.reference_no }}{% endblock %}
+{% block content %}
+<nav aria-label="Breadcrumb" class="cc-muted" style="font-size:14px">{% if user.role == "STUDENT" %}<a href="{% url 'complaints:mine' %}">My complaints</a>{% else %}<a href="{% url 'complaints:queue' %}">Complaints</a>{% endif %} / {{ c.reference_no }}</nav>
+<div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mt-1">
+<div><p class="ref cc-muted mb-1" data-testid="complaint-reference">{{ c.reference_no }}</p><h1 data-testid="complaint-title">{{ c.title }}</h1>
+<div class="d-flex flex-wrap gap-2 mt-2">{% include "complaints/_badges.html" %}{% include "complaints/_priority.html" %}{% if c.is_confidential %}<span class="cc-badge grey">Confidential</span>{% endif %}{% if c.is_anonymous %}<span class="cc-badge grey">Anonymous</span>{% endif %}{% if c.sla_breached and c.is_open %}<span class="cc-badge red" data-testid="sla-breached-badge">Past deadline</span>{% endif %}</div></div>
+</div>
+
+<div class="row g-4 mt-1">
+<div class="col-lg-8 d-flex flex-column gap-4">
+<section class="cc-card"><h2>Details</h2>
+<p style="white-space:pre-line" data-testid="complaint-description">{{ c.description }}</p>
+{% if attachments %}<h3 class="mt-3" style="font-size:15px">Attachments</h3><ul class="mb-0">{% for a in attachments %}<li><a href="{% url 'complaints:attachment' c.pk a.pk %}" data-testid="attachment-link">{{ a.original_name }}</a> <span class="cc-muted" style="font-size:13px">({{ a.size_bytes|filesizeformat }})</span></li>{% endfor %}</ul>{% endif %}
+{% if c.resolution_note %}<div class="alert alert-success mt-3 mb-0" data-testid="resolution-note"><strong>Resolution:</strong> {{ c.resolution_note }}</div>{% endif %}
+{% if c.close_reason and c.status == "REJECTED" %}<div class="alert alert-danger mt-3 mb-0" data-testid="reject-reason"><strong>Rejected:</strong> {{ c.close_reason }}</div>{% endif %}
+{% if feedback %}<p class="mt-3 mb-0" data-testid="feedback-rating">Student rating: <strong>{{ feedback.rating }}/5</strong>{% if feedback.comment %} · “{{ feedback.comment }}”{% endif %}</p>{% endif %}
+</section>
+
+{% if actions %}<section class="cc-card" data-testid="actions-card"><h2>Update</h2>
+<div class="d-flex flex-column gap-3">
+{% for a in actions %}
+<form method="post" action="{% url 'complaints:status' c.pk %}" class="border rounded-3 p-3" data-testid="action-{{ a.slug }}-form">{% csrf_token %}
+<input type="hidden" name="to_status" value="{{ a.to }}">
+{% if a.needs_assignee %}<label class="form-label" for="assignee-{{ forloop.counter }}">Staff member <span class="req" aria-hidden="true">*</span></label>
+<select id="assignee-{{ forloop.counter }}" name="assignee" class="form-select mb-3" required aria-required="true" data-testid="assignee-select">{% for s in staff_choices %}{% if s.pk != c.assignee_id %}<option value="{{ s.pk }}">{{ s.full_name }} · {{ s.open_load }} open</option>{% endif %}{% empty %}<option value="">No active staff in this department</option>{% endfor %}</select>{% endif %}
+{% if a.rating %}<fieldset class="mb-3"><legend class="form-label">Rate the resolution (optional)</legend><div class="d-flex gap-3">{% for n in "12345" %}<div class="form-check"><input class="form-check-input" type="radio" name="rating" id="rate-{{ n }}" value="{{ n }}" data-testid="rating-{{ n }}"><label class="form-check-label" for="rate-{{ n }}">{{ n }}</label></div>{% endfor %}</div>
+<label class="form-label mt-2" for="feedback">Feedback (optional)</label><textarea id="feedback" name="feedback" class="form-control" rows="2" maxlength="500" data-testid="feedback-input"></textarea></fieldset>{% endif %}
+{% if a.note_min %}<label class="form-label" for="note-{{ forloop.counter }}">{% if a.to == "RESOLVED" %}Resolution note{% else %}Reason{% endif %} <span class="req" aria-hidden="true">*</span></label>
+<textarea id="note-{{ forloop.counter }}" name="note" class="form-control mb-1" rows="2" minlength="{{ a.note_min }}" maxlength="{{ a.note_max }}" required aria-required="true" data-testid="note-input"></textarea>
+<div class="form-text mb-2">{{ a.note_min }}–{{ a.note_max }} characters</div>{% endif %}
+<button class="btn {% if a.danger %}btn-outline-danger{% else %}btn-primary{% endif %}" data-testid="action-{{ a.slug }}-btn">{{ a.label }}</button>
+</form>
+{% endfor %}
+</div></section>{% endif %}
+
+<section class="cc-card" id="comments"><h2>Comments</h2>
+<div class="d-flex flex-column gap-2" data-testid="comments-list">
+{% for m in comments %}<div class="cc-comment{% if m.is_internal %} internal{% endif %}" data-testid="comment-item"><p class="mb-1" style="font-size:13px"><strong style="color:#0F1B2D">{% if m.author_id == c.student_id %}{{ student_label }}{% else %}{{ m.author.full_name }}{% endif %}</strong> · <span class="cc-muted">{{ m.created_at|date:"d M Y, H:i" }}</span>{% if m.is_internal %} · <span class="cc-badge amber">Internal</span>{% endif %}</p><p class="mb-0" style="white-space:pre-line">{{ m.body }}</p></div>
+{% empty %}<p class="cc-muted mb-0" data-testid="comments-empty">No comments yet.</p>{% endfor %}
+</div>
+{% if can_comment %}<form method="post" action="{% url 'complaints:comment' c.pk %}" class="mt-3" novalidate>{% csrf_token %}
+{% include "partials/field.html" with field=comment_form.body %}
+{% if is_staff_side %}{% include "partials/field.html" with field=comment_form.is_internal %}{% endif %}
+<div class="d-flex justify-content-end"><button class="btn btn-primary" data-testid="comment-submit-btn">Add comment</button></div>
+</form>{% endif %}
+</section>
+</div>
+
+<div class="col-lg-4 d-flex flex-column gap-4">
+<section class="cc-card"><h2>Summary</h2>
+<dl class="cc-facts">
+<dt>Student</dt><dd data-testid="complaint-student">{{ student_label }}</dd>
+<dt>Category</dt><dd>{{ c.category_label }}</dd>
+<dt>Department</dt><dd>{{ c.department.name }}</dd>
+<dt>Assigned to</dt><dd data-testid="complaint-assignee">{{ c.assignee.full_name|default:"Not yet assigned" }}</dd>
+{% if c.location %}<dt>Location</dt><dd>{{ c.location }}</dd>{% endif %}
+<dt>Submitted</dt><dd>{{ c.created_at|date:"d M Y, H:i" }}</dd>
+<dt>Reopened</dt><dd>{{ c.reopen_count }} of 2</dd>
+</dl></section>
+{% if c.is_open %}<section class="cc-card" data-testid="sla-card"><h2>Deadline</h2>
+<p class="mb-2" style="font-size:14px">Resolve by <strong>{{ c.resolution_due|date:"d M Y, H:i" }}</strong></p>
+<div class="cc-progress {% if sla_percent >= 100 %}late{% elif sla_percent >= 80 %}warn{% endif %}" role="progressbar" aria-label="Time used" aria-valuenow="{{ sla_percent }}" aria-valuemin="0" aria-valuemax="100"><span style="width:{% if sla_percent > 100 %}100{% else %}{{ sla_percent }}{% endif %}%"></span></div>
+<p class="cc-muted mt-2 mb-0" style="font-size:13px">{{ sla_percent }}% of working time used{% if c.status == "ON_HOLD" %} · clock paused{% endif %}</p>
+</section>{% endif %}
+<section class="cc-card"><h2>Timeline</h2>
+<ol class="cc-timeline" data-testid="timeline">
+{% for h in history %}<li><p class="mb-0 fw-semibold" style="color:#0F1B2D;font-size:14px">{{ h.get_to_status_display }}</p><p class="mb-0 cc-muted" style="font-size:13px">{{ h.created_at|date:"d M Y, H:i" }} · {% if h.actor_id == c.student_id %}{{ student_label }}{% elif h.actor %}{{ h.actor.full_name }}{% else %}System{% endif %}</p>{% if h.note %}<p class="mb-0 mt-1" style="font-size:13px">{{ h.note }}</p>{% endif %}</li>{% endfor %}
+</ol></section>
+</div>
+</div>
+{% endblock %}

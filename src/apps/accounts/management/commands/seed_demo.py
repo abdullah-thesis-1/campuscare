@@ -105,13 +105,18 @@ class Command(BaseCommand):
     @transaction.atomic
     def handle(self, *args: Any, **opts: Any) -> None:
         if opts["reset"]:
+            from apps.complaints.models import Complaint, ReferenceCounter
+
+            Complaint.objects.all().delete()
+            ReferenceCounter.objects.all().delete()
             User.objects.filter(is_superuser=False, email__endswith="@campus.edu.pk").delete()
         depts = self._reference_data()
         self._users(depts, os.environ.get("DEMO_PASSWORD", "Campus#2026"))
+        self._complaints()
         self.stdout.write(
             self.style.SUCCESS(
                 f"Seeded {Department.objects.count()} departments, {User.objects.count()} users. "
-                "Log in as student1@campus.edu.pk, staff.it1@campus.edu.pk, dh.it@campus.edu.pk or "
+                "Seeded demo complaints. Log in as student1@campus.edu.pk, staff.it1@campus.edu.pk, dh.it@campus.edu.pk or "
                 "admin@campus.edu.pk with DEMO_PASSWORD from .env."
             )
         )
@@ -155,6 +160,101 @@ class Command(BaseCommand):
         for d, name in HOLIDAYS:
             Holiday.objects.get_or_create(date=d, defaults={"name": name})
         return depts
+
+    def _complaints(self) -> None:
+        """A few complaints in different states, created through the real services."""
+        from apps.complaints import services
+        from apps.complaints.models import Complaint
+
+        if Complaint.objects.exists():
+            return
+        cat = {c.name: c for c in Category.objects.all()}
+        students = [User.objects.get(email=f"student{i}@campus.edu.pk") for i in range(1, 6)]
+        staff = {
+            code: User.objects.get(email=f"staff.{code}1@campus.edu.pk")
+            for code in ("it", "hostel", "maint")
+        }
+        heads = {
+            code: User.objects.get(email=f"dh.{code}@campus.edu.pk")
+            for code in ("it", "hostel", "maint")
+        }
+        rows = [
+            (
+                0,
+                "Wi-Fi keeps dropping in the library",
+                "The library Wi-Fi disconnects every few minutes on the second floor since Monday.",
+                "IT",
+                "MEDIUM",
+                "it",
+                "IN_PROGRESS",
+            ),
+            (
+                0,
+                "Ceiling fan not working in room C-12",
+                "The ceiling fan in hostel block C room 12 stopped working two days ago and it is very hot.",
+                "Maintenance",
+                "MEDIUM",
+                "maint",
+                "ASSIGNED",
+            ),
+            (
+                1,
+                "LMS login fails with an error",
+                "When I log in to the LMS it shows an internal error page. I cannot submit my assignment.",
+                "IT",
+                "HIGH",
+                "it",
+                "RESOLVED",
+            ),
+            (
+                2,
+                "Hot water unavailable in hostel block A",
+                "There has been no hot water in hostel block A washrooms for three days now this week.",
+                "Hostel",
+                "LOW",
+                "hostel",
+                "SUBMITTED",
+            ),
+            (
+                3,
+                "Projector in room B-204 flickers",
+                "The projector in lecture room B-204 flickers constantly so slides cannot be read in class.",
+                "IT",
+                "LOW",
+                "it",
+                "SUBMITTED",
+            ),
+            (
+                4,
+                "Water leaking from washroom ceiling",
+                "Water is leaking from the ceiling of the ground floor washroom in the admin block near the stairs.",
+                "Maintenance",
+                "HIGH",
+                "maint",
+                "ON_HOLD",
+            ),
+        ]
+        for idx, title, desc, category, prio, code, target in rows:
+            c = services.submit_complaint(
+                students[idx], title=title, description=desc, category=cat[category], priority=prio
+            )
+            if target == "SUBMITTED":
+                continue
+            services.transition(c, heads[code], "ASSIGNED", assignee=staff[code])
+            if target == "ASSIGNED":
+                continue
+            services.transition(c, staff[code], "IN_PROGRESS")
+            if target == "ON_HOLD":
+                services.transition(
+                    c, staff[code], "ON_HOLD", note="Waiting for the plumber to bring a spare part."
+                )
+            if target == "RESOLVED":
+                services.transition(
+                    c,
+                    staff[code],
+                    "RESOLVED",
+                    note="Cleared the stuck LMS session for this account and confirmed login works.",
+                )
 
     def _users(self, depts: dict[str, Department], password: str) -> None:
         now = timezone.now()

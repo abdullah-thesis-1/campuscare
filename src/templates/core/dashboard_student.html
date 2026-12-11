@@ -1,11 +1,20 @@
-{% extends "base_app.html" %}
+{% extends "base_app.html" %}{% load ui %}
 {% block title %}Dashboard{% endblock %}
 {% block content %}
-<h1 data-testid="dashboard-heading">Welcome, {{ user.full_name }}</h1>
-<p class="cc-muted mt-1">Complaints and appointments arrive in the next sprints. Your account is ready.</p>
+<div class="d-flex flex-wrap justify-content-between align-items-end gap-3">
+<div><h1 data-testid="dashboard-heading">Welcome, {{ user.full_name }}</h1><p class="cc-muted mt-1">Here is where your complaints stand.</p></div>
+<a href="{% url 'complaints:new' %}" class="btn btn-primary" data-testid="dashboard-new-complaint-btn">{% icon "plus" 18 "#FFFFFF" %}New complaint</a>
+</div>
 <div class="row g-3 mt-2">
-<div class="col-sm-6 col-lg-3"><div class="cc-kpi"><p class="label">Open complaints</p><p class="value">0</p></div></div>
+<div class="col-sm-6 col-lg-3"><div class="cc-kpi"><p class="label">Open complaints</p><p class="value" data-testid="kpi-open">{{ kpi_open }}</p></div></div>
+<div class="col-sm-6 col-lg-3"><div class="cc-kpi"><p class="label">Resolved or closed</p><p class="value">{{ kpi_resolved }}</p></div></div>
 <div class="col-sm-6 col-lg-3"><div class="cc-kpi"><p class="label">Upcoming appointments</p><p class="value">0</p></div></div>
 <div class="col-sm-6 col-lg-3"><div class="cc-kpi"><p class="label">Unread notifications</p><p class="value" style="color:#B45309">{{ unread_notifications }}</p></div></div>
 </div>
+<section class="cc-card p-0 mt-4 cc-table-wrap">
+<div class="d-flex justify-content-between align-items-center px-4 pt-4"><h2 class="mb-3">Recent complaints</h2><a href="{% url 'complaints:mine' %}" class="mb-3">View all</a></div>
+<table class="cc-table"><thead><tr><th scope="col">Complaint</th><th scope="col">Status</th><th scope="col">Submitted</th></tr></thead><tbody>
+{% for c in recent_complaints %}<tr><td><a href="{% url 'complaints:detail' c.pk %}" class="fw-semibold" style="color:#0F1B2D">{{ c.title }}</a><div class="ref">{{ c.reference_no }}</div></td><td>{% include "complaints/_badges.html" %}</td><td>{{ c.created_at|date:"d M Y" }}</td></tr>
+{% empty %}<tr><td colspan="3" class="text-center cc-muted py-4">No complaints yet.</td></tr>{% endfor %}
+</tbody></table></section>
 {% endblock %}

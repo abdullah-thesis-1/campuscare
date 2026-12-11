@@ -1,0 +1,40 @@
+{% extends "base_app.html" %}{% load ui %}
+{% block title %}{{ heading }}{% endblock %}
+{% block content %}
+<h1 data-testid="dashboard-heading">{{ heading }}</h1>
+<p class="cc-muted mt-1">{% if user.role == "STAFF" %}Complaints assigned to you.{% elif user.role == "DEPT_HEAD" %}Assign new complaints and watch deadlines.{% else %}Every complaint across departments.{% endif %}</p>
+<div class="row g-3 mt-1">
+<div class="col-6 col-lg-3"><div class="cc-kpi"><p class="label">Open</p><p class="value" data-testid="kpi-open">{{ counts.open }}</p></div></div>
+<div class="col-6 col-lg-3"><div class="cc-kpi"><p class="label">Waiting to be assigned</p><p class="value" data-testid="kpi-unassigned">{{ counts.unassigned }}</p></div></div>
+<div class="col-6 col-lg-3"><div class="cc-kpi"><p class="label">On hold</p><p class="value">{{ counts.on_hold }}</p></div></div>
+<div class="col-6 col-lg-3"><div class="cc-kpi"><p class="label">Past deadline</p><p class="value" style="color:#B42318" data-testid="kpi-breached">{{ counts.breached }}</p></div></div>
+</div>
+<form method="get" class="cc-filters mt-4" role="search" aria-label="Filter complaints">
+<div><label class="form-label" for="f-status">Status</label><select id="f-status" name="status" class="form-select" data-testid="filter-status"><option value="">Any</option><option value="OPEN"{% if filters.status == "OPEN" %} selected{% endif %}>All open</option>{% for v, l in statuses %}<option value="{{ v }}"{% if filters.status == v %} selected{% endif %}>{{ l }}</option>{% endfor %}</select></div>
+<div><label class="form-label" for="f-priority">Priority</label><select id="f-priority" name="priority" class="form-select" data-testid="filter-priority"><option value="">Any</option>{% for v, l in priorities %}<option value="{{ v }}"{% if filters.priority == v %} selected{% endif %}>{{ l }}</option>{% endfor %}</select></div>
+<div><label class="form-label" for="f-category">Category</label><select id="f-category" name="category" class="form-select" data-testid="filter-category"><option value="">Any</option>{% for cat in categories %}<option value="{{ cat.name }}"{% if filters.category == cat.name %} selected{% endif %}>{{ cat.name }}</option>{% endfor %}</select></div>
+<div><label class="form-label" for="f-sort">Sort</label><select id="f-sort" name="sort" class="form-select" data-testid="filter-sort"><option value="-created_at"{% if filters.sort == "-created_at" %} selected{% endif %}>Newest first</option><option value="created_at"{% if filters.sort == "created_at" %} selected{% endif %}>Oldest first</option><option value="resolution_due"{% if filters.sort == "resolution_due" %} selected{% endif %}>Deadline soonest</option></select></div>
+<div class="flex-grow-1"><label class="form-label" for="f-q">Search</label><input id="f-q" name="q" value="{{ filters.q }}" class="form-control" placeholder="Number or title" data-testid="filter-search"></div>
+<button class="btn btn-primary" data-testid="filter-apply-btn">Apply</button>
+</form>
+<section class="cc-card p-0 mt-3 cc-table-wrap">
+<table class="cc-table" data-testid="queue-table">
+<thead><tr><th scope="col">Complaint</th><th scope="col">Category</th><th scope="col">Priority</th><th scope="col">Status</th><th scope="col">Assignee</th><th scope="col">Deadline</th></tr></thead>
+<tbody>
+{% for c in page %}
+<tr data-testid="queue-row">
+<td><a href="{% url 'complaints:detail' c.pk %}" class="fw-semibold" style="color:#0F1B2D" data-testid="queue-link">{{ c.title }}</a><div class="ref">{{ c.reference_no }}{% if c.is_confidential %} · Confidential{% endif %}</div></td>
+<td>{{ c.category_label }}</td>
+<td>{% include "complaints/_priority.html" %}</td>
+<td>{% include "complaints/_badges.html" %}</td>
+<td>{{ c.assignee.full_name|default:"—" }}</td>
+<td>{% if c.sla_breached and c.is_open %}<span class="cc-badge red">Late</span>{% else %}{{ c.resolution_due|date:"d M, H:i" }}{% endif %}</td>
+</tr>
+{% empty %}
+<tr><td colspan="6" class="text-center cc-muted py-5" data-testid="queue-empty">Nothing here. Nice work.</td></tr>
+{% endfor %}
+</tbody>
+</table>
+</section>
+{% include "complaints/_pager.html" %}
+{% endblock %}

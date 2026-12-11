@@ -2,5 +2,11 @@
 {% block title %}Analytics{% endblock %}
 {% block content %}
 <h1 data-testid="dashboard-heading">Service analytics</h1>
-<p class="cc-muted mt-1">Manage users, departments, deadline rules and the audit log from the sidebar (Django admin until the custom admin screens land in Sprint 5).</p>
+<p class="cc-muted mt-1">Manage users, departments, deadline rules and the audit log from the sidebar. Full charts arrive in Sprint 4.</p>
+<div class="row g-3 mt-2">
+<div class="col-sm-6 col-lg-3"><div class="cc-kpi"><p class="label">Open complaints</p><p class="value" data-testid="kpi-open">{{ kpi_open }}</p></div></div>
+<div class="col-sm-6 col-lg-3"><div class="cc-kpi"><p class="label">Waiting to be assigned</p><p class="value">{{ kpi_unassigned }}</p></div></div>
+<div class="col-sm-6 col-lg-3"><div class="cc-kpi"><p class="label">Past deadline</p><p class="value" style="color:#B42318">{{ kpi_breached }}</p></div></div>
+<div class="col-sm-6 col-lg-3"><div class="cc-kpi"><p class="label">Average rating</p><p class="value">{% if kpi_rating %}{{ kpi_rating|floatformat:1 }}{% else %}—{% endif %}</p></div></div>
+</div>
 {% endblock %}

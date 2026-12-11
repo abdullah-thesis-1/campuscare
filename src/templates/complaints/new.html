@@ -1,0 +1,41 @@
+{% extends "base_app.html" %}{% load static ui %}
+{% block title %}New complaint{% endblock %}
+{% block content %}
+<nav aria-label="Breadcrumb" class="cc-muted" style="font-size:14px"><a href="{% url 'complaints:mine' %}">My complaints</a> / New</nav>
+<h1 class="mt-1">New complaint</h1>
+<p class="cc-muted mt-1">You have {{ open_count }} of {{ max_open }} open complaints. Fields marked <span class="req">*</span> are required.</p>
+{% if form.errors %}<div class="alert alert-danger mt-3" role="alert" data-testid="complaint-error-summary">{% if form.non_field_errors %}{{ form.non_field_errors|join:" " }}{% else %}Please correct the highlighted fields.{% endif %}</div>{% endif %}
+{% if duplicate %}<div class="alert alert-warning" role="alert" data-testid="complaint-duplicate-warning">Similar to your complaint <strong>{{ duplicate.reference_no }}</strong> ({% widthratio duplicate.similarity 1 100 %}% match). Tick the confirmation box below if this is a different issue.</div>{% endif %}
+<div class="row g-4 mt-1">
+<div class="col-lg-8">
+<form method="post" enctype="multipart/form-data" class="cc-card" novalidate data-testid="complaint-form" id="complaint-form" data-suggest-url="{% url 'api-complaints-suggest' %}">{% csrf_token %}
+{% include "partials/field.html" with field=form.title hint="10–100 characters" %}
+{% include "partials/field.html" with field=form.description hint="30–2000 characters. What happened, where, and since when?" %}
+<div class="cc-ai mb-3" id="ai-suggestion" hidden data-testid="ai-suggestion" aria-live="polite"></div>
+<div class="row g-3">
+<div class="col-md-6">{% include "partials/field.html" with field=form.category %}</div>
+<div class="col-md-6">{% include "partials/field.html" with field=form.priority hint="Critical can only be set by staff." %}</div>
+</div>
+<div id="other-wrap">{% include "partials/field.html" with field=form.other_label hint="Only for the Other category, 5–50 characters" %}</div>
+{% include "partials/field.html" with field=form.location hint="Optional, e.g. Library 2nd floor" %}
+{% include "partials/field.html" with field=form.attachments hint="Up to 3 files · JPG, PNG or PDF · 5 MB each" %}
+{% include "partials/field.html" with field=form.is_confidential %}
+{% include "partials/field.html" with field=form.is_anonymous %}
+{% if duplicate %}{% include "partials/field.html" with field=form.confirm_duplicate %}{% endif %}
+<div class="d-flex justify-content-end gap-2 mt-2"><a href="{% url 'complaints:mine' %}" class="btn btn-outline-secondary">Cancel</a><button type="submit" class="btn btn-primary" data-testid="complaint-submit-btn">Submit complaint</button></div>
+</form>
+</div>
+<div class="col-lg-4">
+<section class="cc-card"><h2>What happens next</h2>
+<ol class="ps-3 mb-0" style="font-size:14px;line-height:1.7">
+<li>The department head assigns your complaint to a staff member.</li>
+<li>You get an email and a notification at every step.</li>
+<li>When it's resolved, confirm and rate it, or reopen it within 7 days.</li>
+</ol></section>
+<section class="cc-card mt-3"><h2>Deadlines</h2>
+<p class="mb-0" style="font-size:14px">High: 48 working hours · Medium: 5 working days · Low: 10 working days. Harassment complaints are always confidential.</p></section>
+</div>
+</div>
+{{ category_rules|json_script:"category-rules" }}
+<script src="{% static 'js/complaint_form.js' %}"></script>
+{% endblock %}
