@@ -1,0 +1,18 @@
+# Runtime dependencies. Compile to exact pins with:
+#   uv pip compile requirements/base.in -o requirements/base.txt --generate-hashes
+Django>=5.2,<5.3
+djangorestframework>=3.16,<3.17
+djangorestframework-simplejwt>=5.5,<6
+drf-spectacular>=0.28
+django-environ>=0.12
+django-crispy-forms>=2.3
+crispy-bootstrap5>=2025.6
+psycopg[binary]>=3.2,<3.3
+redis>=5.2
+celery>=5.5,<5.6
+django-celery-beat>=2.8
+structlog>=25.1
+argon2-cffi>=23.1
+waitress>=3.0 ; sys_platform == "win32"
+gunicorn>=23.0 ; sys_platform != "win32"
+whitenoise>=6.9

@@ -1,0 +1,19 @@
+-r base.in
+pytest>=9.1,<10
+pytest-django>=4.11
+pytest-xdist>=3.6
+pytest-rerunfailures>=15.0
+pytest-timeout>=2.3
+pytest-cov>=6.1
+pytest-bdd>=8.1
+pytest-playwright>=0.7
+playwright>=1.65,<1.66
+allure-pytest>=2.16
+axe-playwright-python>=0.1.4
+httpx>=0.28
+jsonschema>=4.23
+factory-boy>=3.3
+Faker>=37.0
+time-machine>=2.16
+locust>=2.37
+schemathesis>=4.0

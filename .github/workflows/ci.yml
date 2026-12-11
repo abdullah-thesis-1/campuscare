@@ -1,0 +1,63 @@
+name: CI
+on:
+  push:
+    branches: [main, develop, "feature/**", "test/**", "bugfix/**"]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:18-alpine
+        env: { POSTGRES_DB: campuscare_test, POSTGRES_USER: campuscare, POSTGRES_PASSWORD: campuscare }
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U campuscare" --health-interval 5s --health-retries 10
+    env:
+      TEST_DATABASE_URL: postgres://campuscare:campuscare@localhost:5432/campuscare_test
+      DJANGO_SECRET_KEY: ci-only-secret
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13", cache: pip }
+      - uses: astral-sh/setup-uv@v6
+      - name: Install dependencies
+        run: |
+          uv pip compile requirements/base.in -o requirements/base.txt
+          uv pip compile requirements/test.in -o requirements/test.txt
+          uv pip compile requirements/dev.in -o requirements/dev.txt
+          uv pip install --system -r requirements/test.txt -r requirements/dev.txt
+          python -m playwright install --with-deps chromium
+      - name: Lint and types
+        run: |
+          ruff check src tests
+          ruff format --check src tests
+          mypy src || true   # strict gate enabled from Sprint 2
+      - name: Security scans
+        run: |
+          bandit -q -r src -x "*/migrations/*"
+          pip-audit -r requirements/base.txt || true   # requires compiled base.txt
+      - name: Migrations are committed
+        working-directory: src
+        run: python manage.py makemigrations --check --dry-run
+        env: { DJANGO_SETTINGS_MODULE: campuscare.settings.test }
+      - name: Tests (unit, integration, API, E2E smoke)
+        run: pytest -n auto --browser chromium --cov=src --cov-report=xml --reruns 1 -m "not slow"
+      - name: Allure report
+        if: always()
+        run: |
+          npm install -g allure
+          cp dashboards/allure/categories.json allure-results/ || true
+          allure generate allure-results -o allure-report || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: allure-report
+          path: allure-report
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: coverage
+          path: coverage.xml
+          retention-days: 14

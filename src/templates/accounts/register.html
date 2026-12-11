@@ -1,0 +1,21 @@
+{% extends "base_auth.html" %}
+{% block title %}Create account{% endblock %}
+{% block aside_head %}Join in a minute.{% endblock %}
+{% block aside_text %}Use your university email. We'll send a link to confirm it's you before your first login.{% endblock %}
+{% block panel %}
+<div class="cc-tabs" role="tablist" aria-label="Account"><a href="{% url 'accounts:login' %}" role="tab" aria-selected="false">Log in</a><a href="{% url 'accounts:register' %}" role="tab" aria-selected="true">Create account</a></div>
+<h1 class="mt-4">Create your student account</h1>
+<p class="cc-muted mt-2">Staff accounts are created by the administrator.</p>
+{% if form.non_field_errors %}<div class="alert alert-danger" role="alert">{{ form.non_field_errors|join:" " }}</div>{% endif %}
+<form method="post" class="mt-4" novalidate>{% csrf_token %}
+{% include "partials/field.html" with field=form.full_name hint="3–50 letters" %}
+{% include "partials/field.html" with field=form.email hint="Must end with @campus.edu.pk" %}
+<div class="row g-3"><div class="col-sm-6">{% include "partials/field.html" with field=form.student_id hint="e.g. 22BSCS-0456" %}</div><div class="col-sm-6">{% include "partials/field.html" with field=form.phone %}</div></div>
+{% include "partials/field.html" with field=form.department %}
+{% include "partials/field.html" with field=form.password hint="8–64 characters with upper and lower case, a number and a special character" %}
+{% include "partials/field.html" with field=form.password_confirm %}
+{% include "partials/field.html" with field=form.accept_terms %}
+<button type="submit" class="btn btn-primary w-100" style="height:50px" data-testid="register-submit-btn">Create account</button>
+</form>
+<p class="text-center cc-muted mt-3" style="font-size:14px">Already have an account? <a href="{% url 'accounts:login' %}" class="fw-semibold">Log in</a></p>
+{% endblock %}

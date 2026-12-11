@@ -1,0 +1,6 @@
+[
+  {"name": "Product defects", "matchedStatuses": ["failed"], "messageRegex": ".*AssertionError.*"},
+  {"name": "Test defects (locators / timeouts)", "matchedStatuses": ["broken", "failed"], "messageRegex": ".*(TimeoutError|strict mode violation|locator).*"},
+  {"name": "Environment issues", "matchedStatuses": ["broken"], "messageRegex": ".*(ConnectionRefused|OperationalError|Connection refused|ECONNREFUSED).*"},
+  {"name": "Known issues", "matchedStatuses": ["failed"], "traceRegex": ".*known-issue.*"}
+]

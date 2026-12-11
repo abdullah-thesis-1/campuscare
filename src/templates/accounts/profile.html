@@ -1,0 +1,36 @@
+{% extends "base_app.html" %}
+{% block title %}Profile{% endblock %}
+{% block content %}
+<h1>Profile &amp; security</h1>
+<p class="cc-muted mt-1">Manage your details, password and data.</p>
+<div class="row g-4 mt-1">
+<div class="col-lg-8 d-flex flex-column gap-4">
+<section class="cc-card">
+<h2>Personal details</h2>
+<div class="d-flex align-items-center gap-3 mb-3"><span class="cc-avatar" style="width:64px;height:64px;font-size:22px">{{ user.initials }}</span><div><p class="mb-0 fw-bold" style="color:#0F1B2D;font-size:18px">{{ user.full_name }}</p><p class="mb-0 cc-muted" style="font-size:14px">{{ user.get_role_display }}{% if user.department %} · {{ user.department }}{% endif %}</p></div></div>
+<form method="post" novalidate>{% csrf_token %}<input type="hidden" name="action" value="profile">
+<div class="row g-3">
+<div class="col-md-6">{% include "partials/field.html" with field=pform.full_name %}</div>
+<div class="col-md-6">{% include "partials/field.html" with field=pform.phone hint="Format 03XXXXXXXXX" %}</div>
+<div class="col-md-6"><label class="form-label" for="ro-email">University email</label><input id="ro-email" class="form-control form-control-lg" value="{{ user.email }}" readonly><div class="form-text">Can't be changed</div></div>
+<div class="col-md-6"><label class="form-label" for="ro-id">{% if user.student_id %}Student ID{% else %}Staff ID{% endif %}</label><input id="ro-id" class="form-control form-control-lg" value="{{ user.display_id }}" readonly><div class="form-text">Can't be changed</div></div>
+</div>
+<div class="d-flex justify-content-end mt-3"><button class="btn btn-primary" data-testid="profile-save-btn">Save changes</button></div>
+</form>
+</section>
+<section class="cc-card">
+<h2>Change password</h2>
+<form method="post" novalidate>{% csrf_token %}<input type="hidden" name="action" value="password">
+{% include "partials/field.html" with field=cform.current_password %}
+<div class="row g-3"><div class="col-md-6">{% include "partials/field.html" with field=cform.new_password %}</div><div class="col-md-6">{% include "partials/field.html" with field=cform.new_password_confirm %}</div></div>
+<div class="d-flex justify-content-end"><button class="btn btn-primary" data-testid="change-password-submit-btn">Change password</button></div>
+</form>
+</section>
+</div>
+<div class="col-lg-4 d-flex flex-column gap-4">
+<section class="cc-card"><h2>Your data</h2><p style="font-size:14px;line-height:1.6">Download everything CampusCare stores about you as a JSON file.</p><a href="{% url 'accounts:export' %}" class="btn btn-outline-secondary w-100" data-testid="profile-export-btn">Download my data</a></section>
+<section class="cc-card"><h2>Deactivate account</h2><p style="font-size:14px;line-height:1.6">You'll be logged out. An administrator can restore your account.</p>
+<form method="post" action="{% url 'accounts:deactivate' %}">{% csrf_token %}<div class="form-check mb-3"><input class="form-check-input" type="checkbox" name="confirm" id="deact-confirm" required data-testid="profile-deactivate-confirm"><label class="form-check-label" for="deact-confirm" style="font-size:14px">I understand</label></div><button class="btn btn-outline-danger w-100" data-testid="profile-deactivate-btn">Deactivate account</button></form></section>
+</div>
+</div>
+{% endblock %}

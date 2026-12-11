@@ -1,0 +1,26 @@
+{% extends "base.html" %}{% load ui %}
+{% block body %}
+<div class="cc-shell">
+<nav class="cc-sidebar" aria-label="Main">
+<a href="{% url 'core:home' %}" class="brand"><span class="cc-logo">{% icon "shield" 18 "#FFFFFF" %}</span>CampusCare</a>
+<p class="section">{{ user.get_role_display }}</p>
+{% for item in nav_items %}
+<a href="{{ item.href }}" class="cc-nav-link{% if item.active %} active{% endif %}"{% if item.active %} aria-current="page"{% endif %}{% if item.soon %} aria-disabled="true"{% endif %} data-testid="nav-{{ item.label|slugify }}">{% icon item.icon %}{{ item.label }}{% if item.label == "Notifications" and unread_notifications %}<span class="count">{{ unread_notifications }}</span>{% elif item.soon %}<span class="soon">Soon</span>{% endif %}</a>
+{% endfor %}
+<form method="post" action="{% url 'accounts:logout' %}">{% csrf_token %}<button type="submit" class="cc-nav-link logout" data-testid="nav-logout">{% icon "logout" %}Log out</button></form>
+</nav>
+<div class="cc-content">
+<header class="cc-topbar">
+<div class="d-flex align-items-center gap-2 border rounded-3 px-3 bg-light" style="flex:1 1 280px;max-width:440px;height:44px">{% icon "search" 18 "#5B6577" %}<input type="search" class="border-0 bg-transparent w-100" aria-label="Search" placeholder="Search (available in Sprint 2)" data-testid="topbar-search-input" disabled></div>
+<div class="d-flex align-items-center gap-3">
+<a href="{% url 'notifications:list' %}" class="cc-bell" aria-label="Notifications{% if unread_notifications %}, {{ unread_notifications }} unread{% endif %}" data-testid="topbar-bell">{% icon "bell" 20 %}{% if unread_notifications %}<span class="dot"></span>{% endif %}</a>
+<a href="{% url 'accounts:profile' %}" class="d-flex align-items-center gap-2 text-decoration-none" data-testid="topbar-user"><span class="cc-avatar">{{ user.initials }}</span><span><span class="d-block fw-semibold" style="color:#0F1B2D;font-size:14px">{{ user.full_name }}</span><span class="d-block cc-muted" style="font-size:12px">{% if user.display_id %}{{ user.display_id }} · {% endif %}{{ user.get_role_display }}</span></span></a>
+</div>
+</header>
+<main id="main" class="cc-main">
+{% include "partials/messages.html" %}
+{% block content %}{% endblock %}
+</main>
+</div>
+</div>
+{% endblock %}

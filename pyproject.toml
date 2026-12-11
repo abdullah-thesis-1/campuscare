@@ -1,0 +1,86 @@
+[project]
+name = "campuscare"
+version = "0.1.0"
+description = "CampusCare - Smart Campus Service Portal"
+requires-python = ">=3.13,<3.14"
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+src = ["src", "tests"]
+extend-exclude = ["**/migrations/*"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "N", "S", "C90", "DJ", "PT", "SIM", "RUF"]
+ignore = ["RUF012", "E501", "N818", "RUF001"]  # E501: ruff format owns line length; N818: domain errors named by meaning
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S105", "S106"]
+"src/apps/accounts/management/**" = ["S105", "S106"]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 10
+
+[tool.mypy]
+python_version = "3.13"
+mypy_path = "src"
+plugins = ["mypy_django_plugin.main", "mypy_drf_plugin.main"]
+ignore_missing_imports = true
+
+[tool.django-stubs]
+django_settings_module = "campuscare.settings.test"
+
+[tool.pytest.ini_options]
+minversion = "9.0"
+DJANGO_SETTINGS_MODULE = "campuscare.settings.test"
+pythonpath = ["src", "."]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers --alluredir=allure-results"
+timeout = 120
+markers = [
+  "unit: unit tests",
+  "integration: integration tests",
+  "api: API tests",
+  "e2e: browser end-to-end tests (need a running server)",
+  "acceptance: BDD acceptance tests",
+  "smoke: smoke suite",
+  "sanity: sanity suite",
+  "regression: regression suite",
+  "auth: accounts module",
+  "rbac: authorization",
+  "complaints: complaints module",
+  "appointments: appointments module",
+  "notifications: notifications module",
+  "admin: administration module",
+  "reports: reports module",
+  "search: search module",
+  "ai: AI features",
+  "security: security tests",
+  "performance: performance tests",
+  "accessibility: accessibility tests",
+  "compatibility: cross-browser tests",
+  "visual: visual regression",
+  "reliability: reliability tests",
+  "database: database tests",
+  "timebased: tests that freeze time",
+  "i18n: localization readiness",
+  "p1: priority 1",
+  "p2: priority 2",
+  "p3: priority 3",
+  "p4: priority 4",
+  "tc(id): test case id",
+  "req(id): requirement id",
+  "story(id): user story id",
+  "flaky: known flaky",
+  "quarantine: excluded from gates",
+  "slow: slow test",
+]
+
+[tool.coverage.run]
+source = ["src"]
+branch = true
+omit = ["*/migrations/*", "*/management/commands/*", "src/campuscare/settings/dev.py", "src/campuscare/settings/prod.py", "src/manage.py", "src/campuscare/asgi.py", "src/campuscare/wsgi.py"]
+
+[tool.coverage.report]
+fail_under = 80
+show_missing = true

@@ -1,0 +1,6 @@
+{% extends "base_app.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<h1 data-testid="dashboard-heading">{% if user.role == "DEPT_HEAD" %}{{ user.department }} dashboard{% else %}My queue{% endif %}</h1>
+<p class="cc-muted mt-1">{{ user.department|default:"No department" }} · The complaint queue is built in Sprint 2–3.</p>
+{% endblock %}

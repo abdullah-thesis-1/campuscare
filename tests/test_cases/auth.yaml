@@ -1,0 +1,71 @@
+# AUTH test case catalogue (sample of Sprint 1). Full template: master prompt Section 13.3.
+# Automated cases link to scripts via @pytest.mark.tc("<id>").
+- id: TC-AUTH-001
+  title: Full name accepts 3-50 letters and rejects 2 and 51 characters
+  module: AUTH
+  scenario: TS-AUTH-001
+  requirements: [FR-AUTH-002]
+  business_rules: [BR-AUTH-01]
+  type: Functional
+  level: Unit
+  technique: BVA
+  polarity: Edge
+  priority: P2
+  suites: [regression]
+  automation: Automated
+  steps: [Validate names of length 2, 3, 50 and 51]
+  expected_results: [3 and 50 accepted, 2 and 51 rejected with "Enter 3–50 letters"]
+  script: tests/unit/test_validators.py::test_full_name
+  status: Draft
+- id: TC-AUTH-042
+  title: Account is not locked after 4 failures and is locked after the 5th
+  module: AUTH
+  scenario: TS-AUTH-010
+  requirements: [FR-AUTH-011, NFR-SEC-004]
+  business_rules: [BR-AUTH-06]
+  type: Security
+  level: Unit
+  technique: BVA
+  polarity: Negative
+  priority: P1
+  suites: [regression]
+  automation: Automated
+  preconditions: [Verified student exists]
+  steps: [Fail login 4 times, Check lock state, Fail once more]
+  expected_results: [Not locked after 4, Locked 15 minutes after 5th, ACCOUNT_LOCKED audit entry]
+  script: tests/unit/test_account_services.py::test_fourth_failure_not_locked_fifth_failure_locks
+  status: Draft
+- id: TC-AUTH-100
+  title: Student logs in with valid credentials and lands on the dashboard
+  module: AUTH
+  scenario: TS-AUTH-008
+  requirements: [FR-AUTH-010]
+  user_story: US-AUTH-003
+  type: Functional
+  level: E2E
+  technique: UC
+  polarity: Positive
+  priority: P1
+  suites: [smoke, regression]
+  automation: Automated
+  steps: [Open login page, Enter email and password, Click Log in]
+  expected_results: [Dashboard heading "Welcome, Ayesha Khan", Dashboard nav item is current]
+  script: tests/e2e/specs/test_login.py::test_login_success
+  status: Draft
+- id: TC-AUTH-110
+  title: Register, confirm email from the inbox, then log in
+  module: AUTH
+  scenario: TS-AUTH-001
+  requirements: [FR-AUTH-001, FR-AUTH-005]
+  user_story: US-AUTH-001
+  type: Functional
+  level: E2E
+  technique: UC
+  polarity: Positive
+  priority: P1
+  suites: [smoke, regression]
+  automation: Automated
+  steps: [Fill registration form, Open the link from the email, Log in]
+  expected_results: [Verify page shows the email, Confirmation page shows success, Dashboard opens]
+  script: tests/e2e/specs/test_register_and_reset.py::test_register_verify_login
+  status: Draft

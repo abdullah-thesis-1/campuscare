@@ -1,0 +1,68 @@
+# Local stack. Infra only:  docker compose up -d db redis mail
+# Full app (Mode A):        docker compose --profile app up -d --build
+services:
+  db:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_DB: campuscare_dev
+      POSTGRES_USER: campuscare
+      POSTGRES_PASSWORD: campuscare
+    ports: ["5432:5432"]
+    volumes: [pgdata:/var/lib/postgresql]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U campuscare -d campuscare_dev"]
+      interval: 5s
+      retries: 10
+
+  redis:
+    image: redis:7.4-alpine
+    ports: ["6379:6379"]
+
+  mail:
+    image: axllent/mailpit:latest
+    ports: ["8025:8025", "1025:1025"]
+
+  web:
+    profiles: ["app"]
+    build: { context: ., dockerfile: docker/Dockerfile.web }
+    env_file: .env
+    environment:
+      DJANGO_SETTINGS_MODULE: campuscare.settings.prod
+      DATABASE_URL: postgres://campuscare:campuscare@db:5432/campuscare_dev
+      REDIS_URL: redis://redis:6379/0
+      CELERY_BROKER_URL: redis://redis:6379/1
+      EMAIL_HOST: mail
+    ports: ["8000:8000"]
+    depends_on:
+      db: { condition: service_healthy }
+      redis: { condition: service_started }
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://localhost:8000/health/')"]
+      interval: 15s
+      retries: 5
+
+  worker:
+    profiles: ["app"]
+    build: { context: ., dockerfile: docker/Dockerfile.web }
+    env_file: .env
+    environment:
+      DJANGO_SETTINGS_MODULE: campuscare.settings.prod
+      DATABASE_URL: postgres://campuscare:campuscare@db:5432/campuscare_dev
+      CELERY_BROKER_URL: redis://redis:6379/1
+      EMAIL_HOST: mail
+    command: celery -A campuscare worker -l info
+    depends_on: [db, redis]
+
+  beat:
+    profiles: ["app"]
+    build: { context: ., dockerfile: docker/Dockerfile.web }
+    env_file: .env
+    environment:
+      DJANGO_SETTINGS_MODULE: campuscare.settings.prod
+      DATABASE_URL: postgres://campuscare:campuscare@db:5432/campuscare_dev
+      CELERY_BROKER_URL: redis://redis:6379/1
+    command: celery -A campuscare beat -l info
+    depends_on: [db, redis]
+
+volumes:
+  pgdata:

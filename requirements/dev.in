@@ -1,0 +1,9 @@
+-r base.in
+ruff>=0.11
+mypy>=1.15
+django-stubs[compatible-mypy]>=5.2
+djangorestframework-stubs>=3.16
+bandit>=1.8
+pip-audit>=2.9
+pre-commit>=4.2
+detect-secrets>=1.5

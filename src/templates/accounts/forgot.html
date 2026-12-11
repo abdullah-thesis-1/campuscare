@@ -1,0 +1,17 @@
+{% extends "base_auth.html" %}
+{% block title %}Forgot password{% endblock %}
+{% block aside_head %}Locked out?{% endblock %}
+{% block aside_text %}It happens. Reset your password in under a minute with your university email.{% endblock %}
+{% block panel %}
+<a href="{% url 'accounts:login' %}" class="fw-semibold" style="font-size:14px">← Back to log in</a>
+<h1 class="mt-3">Forgot your password?</h1>
+<p class="cc-muted mt-2">Enter your university email and we'll send you a reset link. It expires in 30 minutes.</p>
+{% if sent %}
+<div class="alert alert-success mt-4" role="status" data-testid="forgot-sent">If an account exists for that email, a reset link is on its way. Check your inbox and spam folder.</div>
+{% else %}
+<form method="post" class="mt-4" novalidate>{% csrf_token %}
+{% include "partials/field.html" with field=form.email %}
+<button type="submit" class="btn btn-primary w-100" style="height:50px" data-testid="forgot-submit-btn">Send reset link</button>
+</form>
+{% endif %}
+{% endblock %}

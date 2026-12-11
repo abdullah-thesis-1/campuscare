@@ -1,0 +1,19 @@
+{% extends "base_auth.html" %}
+{% block title %}Set a new password{% endblock %}
+{% block aside_head %}Fresh start.{% endblock %}
+{% block aside_text %}Pick a strong password you haven't used before. We never store it in plain text.{% endblock %}
+{% block panel %}
+{% if invalid %}
+<h1>Reset link problem</h1>
+<div class="alert alert-danger mt-3" role="alert" data-testid="reset-invalid">{{ invalid }}</div>
+<a href="{% url 'accounts:forgot' %}" class="btn btn-outline-secondary w-100">Request a new link</a>
+{% else %}
+<h1>Set a new password</h1>
+<p class="cc-muted mt-2">For {{ email }} · link valid until {{ expires_at|time:"H:i" }}</p>
+<form method="post" class="mt-4" novalidate>{% csrf_token %}
+{% include "partials/field.html" with field=form.new_password hint="8–64 characters, upper and lower case, a number and a symbol, not one of your last 3" %}
+{% include "partials/field.html" with field=form.new_password_confirm %}
+<button type="submit" class="btn btn-primary w-100" style="height:50px" data-testid="reset-submit-btn">Update password</button>
+</form>
+{% endif %}
+{% endblock %}

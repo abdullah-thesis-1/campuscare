@@ -1,0 +1,20 @@
+{% extends "base_app.html" %}{% load ui %}
+{% block title %}Notifications{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-end gap-3"><div><h1>Notifications</h1><p class="cc-muted mt-1">{{ unread_notifications }} unread · kept for 90 days</p></div>
+<form method="post" action="{% url 'notifications:read_all' %}">{% csrf_token %}<button class="btn btn-outline-secondary" data-testid="notifications-mark-all-btn">Mark all as read</button></form></div>
+<div class="d-flex gap-2 mt-4" role="tablist"><a href="?" class="btn {% if not only_unread %}btn-dark{% else %}btn-outline-secondary{% endif %} rounded-pill" role="tab" aria-selected="{% if only_unread %}false{% else %}true{% endif %}">All</a><a href="?filter=unread" class="btn {% if only_unread %}btn-dark{% else %}btn-outline-secondary{% endif %} rounded-pill" role="tab" aria-selected="{% if only_unread %}true{% else %}false{% endif %}">Unread</a></div>
+<section class="cc-card p-0 mt-3">
+<ul class="cc-list" data-testid="notifications-list">
+{% for n in page %}
+<li class="{% if not n.read_at %}unread{% endif %}" data-testid="notification-item">
+<div class="flex-grow-1"><p class="mb-0 fw-semibold" style="color:#0F1B2D">{% if n.link %}<a href="{{ n.link }}" style="color:#0F1B2D">{{ n.title }}</a>{% else %}{{ n.title }}{% endif %}</p>{% if n.body %}<p class="mb-0 mt-1" style="font-size:14px">{{ n.body }}</p>{% endif %}<p class="mb-0 mt-1 cc-muted" style="font-size:13px">{{ n.created_at|timesince }} ago</p></div>
+{% if not n.read_at %}<form method="post" action="{% url 'notifications:read' n.pk %}">{% csrf_token %}<button class="btn btn-sm btn-outline-secondary">Mark read</button></form>{% endif %}
+</li>
+{% empty %}
+<li class="justify-content-center cc-muted" data-testid="notifications-empty">No notifications yet.</li>
+{% endfor %}
+</ul>
+</section>
+{% if page.has_other_pages %}<nav class="d-flex justify-content-between mt-3" aria-label="Pages"><span class="cc-muted">Page {{ page.number }} of {{ page.paginator.num_pages }}</span><span class="d-flex gap-2">{% if page.has_previous %}<a class="btn btn-outline-secondary" href="?page={{ page.previous_page_number }}">Previous</a>{% endif %}{% if page.has_next %}<a class="btn btn-outline-secondary" href="?page={{ page.next_page_number }}">Next</a>{% endif %}</span></nav>{% endif %}
+{% endblock %}

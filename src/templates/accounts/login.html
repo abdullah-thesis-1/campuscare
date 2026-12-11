@@ -1,0 +1,15 @@
+{% extends "base_auth.html" %}
+{% block title %}Log in{% endblock %}
+{% block panel %}
+<div class="cc-tabs" role="tablist" aria-label="Account"><a href="{% url 'accounts:login' %}" role="tab" aria-selected="true">Log in</a><a href="{% url 'accounts:register' %}" role="tab" aria-selected="false" data-testid="login-register-tab">Create account</a></div>
+<h1 class="mt-4">Welcome back</h1>
+<p class="cc-muted mt-2">Use your university email to continue.</p>
+{% if error %}<div class="alert alert-danger mt-3" role="alert" data-testid="login-error">{{ error }}{% if can_resend %} <form method="post" action="{% url 'accounts:verify_sent' %}" class="d-inline">{% csrf_token %}<button class="btn btn-link p-0 align-baseline" style="min-height:0" data-testid="login-resend-btn">Send a new link</button></form>{% endif %}</div>{% endif %}
+<form method="post" class="mt-4" novalidate>{% csrf_token %}
+{% include "partials/field.html" with field=form.email %}
+<div class="d-flex justify-content-between align-items-baseline"><span></span><a href="{% url 'accounts:forgot' %}" class="fw-semibold" style="font-size:14px" data-testid="login-forgot-link">Forgot password?</a></div>
+{% include "partials/field.html" with field=form.password %}
+{% include "partials/field.html" with field=form.remember_me %}
+<button type="submit" class="btn btn-primary w-100" style="height:50px" data-testid="login-submit-btn">Log in</button>
+</form>
+{% endblock %}

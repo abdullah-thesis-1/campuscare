@@ -1,0 +1,3 @@
+{% if messages %}<div class="d-flex flex-column gap-2 mb-3" aria-live="polite">
+{% for m in messages %}<div class="alert {% if m.tags == 'error' %}alert-danger{% elif m.tags == 'success' %}alert-success{% else %}alert-info{% endif %} mb-0" role="{% if m.tags == 'error' %}alert{% else %}status{% endif %}" data-testid="flash-{{ m.tags }}">{{ m }}</div>{% endfor %}
+</div>{% endif %}

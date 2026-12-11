@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% load ui %}
+{% block body %}
+<div class="cc-auth">
+<aside>
+<a href="{% url 'core:landing' %}" class="d-flex align-items-center gap-2 text-white"><span class="cc-logo">{% icon "shield" 20 "#FFFFFF" %}</span><span class="cc-display fw-bold text-white" style="font-size:20px">CampusCare</span></a>
+<div><h2>{% block aside_head %}Report it once.<br>Know who's on it.{% endblock %}</h2>
+<p class="mt-3" style="font-size:17px;line-height:1.6;max-width:440px">{% block aside_text %}Complaints, appointments and updates for every student and staff member, in one place.{% endblock %}</p></div>
+<p class="mb-0" style="font-size:13px;color:#94A3B8">Need help? Contact the IT Help Desk.</p>
+</aside>
+<main id="main"><div class="panel">
+{% include "partials/messages.html" %}
+{% block panel %}{% endblock %}
+</div></main>
+</div>
+{% endblock %}

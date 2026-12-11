@@ -1,0 +1,13 @@
+{% extends "base_auth.html" %}
+{% block title %}Email confirmation{% endblock %}
+{% block panel %}
+{% if ok %}
+<h1 data-testid="verify-result-ok">Your email is confirmed</h1>
+<p class="cc-muted mt-2">You can now log in to CampusCare.</p>
+<a href="{% url 'accounts:login' %}" class="btn btn-primary w-100 mt-4" data-testid="verify-login-btn">Log in</a>
+{% else %}
+<h1 data-testid="verify-result-error">We couldn't confirm your email</h1>
+<div class="alert alert-danger mt-3" role="alert">{{ message }}</div>
+<a href="{% url 'accounts:verify_sent' %}" class="btn btn-outline-secondary w-100">Request a new link</a>
+{% endif %}
+{% endblock %}
