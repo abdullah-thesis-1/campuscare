@@ -42,7 +42,10 @@ jobs:
         run: python manage.py makemigrations --check --dry-run
         env: { DJANGO_SETTINGS_MODULE: campuscare.settings.test }
       - name: Tests (unit, integration, API, E2E smoke)
-        run: pytest -n auto --browser chromium --cov=src --cov-report=xml --reruns 1 -m "not slow"
+        run: pytest -n auto --browser chromium --cov=src --cov-report=xml:reports/coverage.xml --junitxml=reports/junit.xml --reruns 1 -m "not slow"
+      - name: Quality dashboard and RTM
+        if: always()
+        run: python -m qa.dashboard
       - name: Allure report
         if: always()
         run: |
@@ -59,5 +62,11 @@ jobs:
         if: always()
         with:
           name: coverage
-          path: coverage.xml
+          path: reports/coverage.xml
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: quality-dashboard
+          path: reports/
           retention-days: 14

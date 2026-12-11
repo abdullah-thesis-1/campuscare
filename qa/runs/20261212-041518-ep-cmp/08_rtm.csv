@@ -1,0 +1,142 @@
+requirement,story,criterion,test_case,technique,priority,script,result
+US-CMP-001-AC1,US-CMP-001,"Title 10-100, description 30-2000, location optional 3-100 characters",TC-CMP-AI-001,EP,P1,tests/unit/test_complaint_services.py::test_location_optional_bva,Passed
+US-CMP-001-AC1,US-CMP-001,"Title 10-100, description 30-2000, location optional 3-100 characters",TC-CMP-AI-002,BVA,P1,,Not automated
+US-CMP-001-AC1,US-CMP-001,"Title 10-100, description 30-2000, location optional 3-100 characters",TC-CMP-AI-003,BVA,P1,tests/unit/test_complaint_services.py::test_title_length_bva,Passed
+US-CMP-001-AC1,US-CMP-001,"Title 10-100, description 30-2000, location optional 3-100 characters",TC-CMP-AI-004,BVA,P1,tests/unit/test_complaint_services.py::test_title_length_bva,Passed
+US-CMP-001-AC1,US-CMP-001,"Title 10-100, description 30-2000, location optional 3-100 characters",TC-CMP-AI-005,BVA,P1,,Not automated
+US-CMP-001-AC1,US-CMP-001,"Title 10-100, description 30-2000, location optional 3-100 characters",TC-CMP-AI-006,BVA,P1,,Not automated
+US-CMP-001-AC1,US-CMP-001,"Title 10-100, description 30-2000, location optional 3-100 characters",TC-CMP-AI-007,BVA,P1,tests/unit/test_complaint_services.py::test_description_length_bva,Passed
+US-CMP-001-AC1,US-CMP-001,"Title 10-100, description 30-2000, location optional 3-100 characters",TC-CMP-AI-008,BVA,P1,tests/unit/test_complaint_services.py::test_description_length_bva,Passed
+US-CMP-001-AC1,US-CMP-001,"Title 10-100, description 30-2000, location optional 3-100 characters",TC-CMP-AI-009,BVA,P1,,Not automated
+US-CMP-001-AC1,US-CMP-001,"Title 10-100, description 30-2000, location optional 3-100 characters",TC-CMP-AI-010,BVA,P1,tests/unit/test_complaint_services.py::test_location_optional_bva,Passed
+US-CMP-001-AC1,US-CMP-001,"Title 10-100, description 30-2000, location optional 3-100 characters",TC-CMP-AI-011,BVA,P1,tests/unit/test_complaint_services.py::test_location_optional_bva,Passed
+US-CMP-001-AC1,US-CMP-001,"Title 10-100, description 30-2000, location optional 3-100 characters",TC-CMP-AI-012,BVA,P1,tests/unit/test_complaint_services.py::test_location_optional_bva,Passed
+US-CMP-001-AC1,US-CMP-001,"Title 10-100, description 30-2000, location optional 3-100 characters",TC-CMP-AI-013,BVA,P1,tests/unit/test_complaint_services.py::test_location_optional_bva,Passed
+US-CMP-001-AC1,US-CMP-001,"Title 10-100, description 30-2000, location optional 3-100 characters",TC-CMP-AI-021,UC,P1,tests/e2e/specs/test_complaints.py::test_full_complaint_lifecycle,Not run
+US-CMP-001-AC2,US-CMP-001,"Student can choose Low, Medium or High; only staff can set Critical",TC-CMP-AI-014,EP,P1,,Not automated
+US-CMP-001-AC2,US-CMP-001,"Student can choose Low, Medium or High; only staff can set Critical",TC-CMP-AI-015,DT,P1,,Not automated
+US-CMP-001-AC2,US-CMP-001,"Student can choose Low, Medium or High; only staff can set Critical",TC-CMP-AI-021,UC,P1,tests/e2e/specs/test_complaints.py::test_full_complaint_lifecycle,Not run
+US-CMP-001-AC3,US-CMP-001,At most 5 open complaints per student,TC-CMP-AI-016,EP,P1,tests/e2e/specs/test_complaints.py::test_student_blocked_from_queue,Not run
+US-CMP-001-AC3,US-CMP-001,At most 5 open complaints per student,TC-CMP-AI-017,BVA,P1,tests/unit/test_complaint_services.py::test_open_complaint_limit,Failed
+US-CMP-001-AC3,US-CMP-001,At most 5 open complaints per student,TC-CMP-AI-018,BVA,P1,tests/unit/test_complaint_services.py::test_open_complaint_limit,Failed
+US-CMP-001-AC3,US-CMP-001,At most 5 open complaints per student,TC-CMP-AI-021,UC,P1,tests/e2e/specs/test_complaints.py::test_full_complaint_lifecycle,Not run
+US-CMP-001-AC4,US-CMP-001,Reference number CMP-YYYY-NNNNNN; routed to the category's department,TC-CMP-AI-019,EP,P1,,Not automated
+US-CMP-001-AC4,US-CMP-001,Reference number CMP-YYYY-NNNNNN; routed to the category's department,TC-CMP-AI-020,EP,P1,,Not automated
+US-CMP-001-AC4,US-CMP-001,Reference number CMP-YYYY-NNNNNN; routed to the category's department,TC-CMP-AI-021,UC,P1,tests/e2e/specs/test_complaints.py::test_full_complaint_lifecycle,Not run
+US-CMP-002-AC1,US-CMP-002,"Up to 3 files, JPG/PNG/PDF, 5 MB each",TC-CMP-AI-022,EP,P2,,Not automated
+US-CMP-002-AC1,US-CMP-002,"Up to 3 files, JPG/PNG/PDF, 5 MB each",TC-CMP-AI-023,BVA,P2,,Not automated
+US-CMP-002-AC1,US-CMP-002,"Up to 3 files, JPG/PNG/PDF, 5 MB each",TC-CMP-AI-024,BVA,P2,,Not automated
+US-CMP-002-AC1,US-CMP-002,"Up to 3 files, JPG/PNG/PDF, 5 MB each",TC-CMP-AI-031,UC,P2,,Not automated
+US-CMP-002-AC2,US-CMP-002,File content must match its type; other files are refused (415/413),TC-CMP-AI-025,EP,P2,,Not automated
+US-CMP-002-AC2,US-CMP-002,File content must match its type; other files are refused (415/413),TC-CMP-AI-026,DT,P2,,Not automated
+US-CMP-002-AC2,US-CMP-002,File content must match its type; other files are refused (415/413),TC-CMP-AI-027,EP,P2,,Not automated
+US-CMP-002-AC2,US-CMP-002,File content must match its type; other files are refused (415/413),TC-CMP-AI-028,EP,P2,,Not automated
+US-CMP-002-AC2,US-CMP-002,File content must match its type; other files are refused (415/413),TC-CMP-AI-031,UC,P2,,Not automated
+US-CMP-002-AC3,US-CMP-002,Only people who can see the complaint can download attachments,TC-CMP-AI-029,EP,P2,,Not automated
+US-CMP-002-AC3,US-CMP-002,Only people who can see the complaint can download attachments,TC-CMP-AI-030,DT,P2,,Not automated
+US-CMP-002-AC3,US-CMP-002,Only people who can see the complaint can download attachments,TC-CMP-AI-031,UC,P2,,Not automated
+US-CMP-003-AC1,US-CMP-003,List with All / Open / Waiting for you / Closed tabs and search,TC-CMP-AI-032,EP,P1,,Not automated
+US-CMP-003-AC1,US-CMP-003,List with All / Open / Waiting for you / Closed tabs and search,TC-CMP-AI-033,EP,P1,,Not automated
+US-CMP-003-AC1,US-CMP-003,List with All / Open / Waiting for you / Closed tabs and search,TC-CMP-AI-036,UC,P1,,Not automated
+US-CMP-003-AC2,US-CMP-003,"Detail page shows timeline, comments, deadline progress and resolution",TC-CMP-AI-034,EP,P1,,Not automated
+US-CMP-003-AC2,US-CMP-003,"Detail page shows timeline, comments, deadline progress and resolution",TC-CMP-AI-035,EP,P1,,Not automated
+US-CMP-003-AC2,US-CMP-003,"Detail page shows timeline, comments, deadline progress and resolution",TC-CMP-AI-036,UC,P1,,Not automated
+US-CMP-004-AC1,US-CMP-004,Assignee must be active staff of the department; least busy shown first,TC-CMP-AI-037,EP,P1,tests/unit/test_complaint_transitions.py::test_assignee_must_be_active_staff_of_department,Passed
+US-CMP-004-AC1,US-CMP-004,Assignee must be active staff of the department; least busy shown first,TC-CMP-AI-038,EP,P1,tests/unit/test_complaint_transitions.py::test_assignee_must_be_active_staff_of_department,Passed
+US-CMP-004-AC1,US-CMP-004,Assignee must be active staff of the department; least busy shown first,TC-CMP-AI-046,UC,P1,,Not automated
+US-CMP-004-AC2,US-CMP-004,Reassign needs a different person; reject needs a 10-500 character reason,TC-CMP-AI-039,EP,P1,tests/unit/test_complaint_transitions.py::test_reassign_needs_a_different_person,Passed
+US-CMP-004-AC2,US-CMP-004,Reassign needs a different person; reject needs a 10-500 character reason,TC-CMP-AI-040,BVA,P1,,Not automated
+US-CMP-004-AC2,US-CMP-004,Reassign needs a different person; reject needs a 10-500 character reason,TC-CMP-AI-041,BVA,P1,tests/unit/test_complaint_transitions.py::test_reject_reason_bva,Passed
+US-CMP-004-AC2,US-CMP-004,Reassign needs a different person; reject needs a 10-500 character reason,TC-CMP-AI-042,BVA,P1,tests/unit/test_complaint_transitions.py::test_reject_reason_bva,Passed
+US-CMP-004-AC2,US-CMP-004,Reassign needs a different person; reject needs a 10-500 character reason,TC-CMP-AI-043,BVA,P1,,Not automated
+US-CMP-004-AC2,US-CMP-004,Reassign needs a different person; reject needs a 10-500 character reason,TC-CMP-AI-046,UC,P1,,Not automated
+US-CMP-004-AC3,US-CMP-004,Heads of other departments cannot act,TC-CMP-AI-044,EP,P1,,Not automated
+US-CMP-004-AC3,US-CMP-004,Heads of other departments cannot act,TC-CMP-AI-045,DT,P1,,Not automated
+US-CMP-004-AC3,US-CMP-004,Heads of other departments cannot act,TC-CMP-AI-046,UC,P1,,Not automated
+US-CMP-005-AC1,US-CMP-005,Only the assignee can move the work,TC-CMP-AI-047,EP,P1,tests/unit/test_complaint_transitions.py::test_only_assignee_moves_work,Passed
+US-CMP-005-AC1,US-CMP-005,Only the assignee can move the work,TC-CMP-AI-048,DT,P1,,Not automated
+US-CMP-005-AC1,US-CMP-005,Only the assignee can move the work,TC-CMP-AI-063,UC,P1,,Not automated
+US-CMP-005-AC2,US-CMP-005,On hold needs a reason and pauses the deadline clock,TC-CMP-AI-049,EP,P1,tests/unit/test_complaint_transitions.py::test_on_hold_pauses_the_clock,Passed
+US-CMP-005-AC2,US-CMP-005,On hold needs a reason and pauses the deadline clock,TC-CMP-AI-050,ST,P1,,Not automated
+US-CMP-005-AC2,US-CMP-005,On hold needs a reason and pauses the deadline clock,TC-CMP-AI-051,EP,P1,tests/unit/test_complaint_transitions.py::test_on_hold_pauses_the_clock,Passed
+US-CMP-005-AC2,US-CMP-005,On hold needs a reason and pauses the deadline clock,TC-CMP-AI-063,UC,P1,,Not automated
+US-CMP-005-AC3,US-CMP-005,Resolve needs a 20-1000 character resolution note,TC-CMP-AI-052,EP,P1,tests/unit/test_complaint_transitions.py::test_resolution_note_bva,Passed
+US-CMP-005-AC3,US-CMP-005,Resolve needs a 20-1000 character resolution note,TC-CMP-AI-053,BVA,P1,,Not automated
+US-CMP-005-AC3,US-CMP-005,Resolve needs a 20-1000 character resolution note,TC-CMP-AI-054,BVA,P1,,Not automated
+US-CMP-005-AC3,US-CMP-005,Resolve needs a 20-1000 character resolution note,TC-CMP-AI-055,BVA,P1,,Not automated
+US-CMP-005-AC3,US-CMP-005,Resolve needs a 20-1000 character resolution note,TC-CMP-AI-056,BVA,P1,,Not automated
+US-CMP-005-AC3,US-CMP-005,Resolve needs a 20-1000 character resolution note,TC-CMP-AI-057,ST,P1,,Not automated
+US-CMP-005-AC3,US-CMP-005,Resolve needs a 20-1000 character resolution note,TC-CMP-AI-063,UC,P1,,Not automated
+US-CMP-005-AC4,US-CMP-005,Any move not in the workflow table returns 409 INVALID_TRANSITION,TC-CMP-AI-058,EP,P1,tests/unit/test_complaint_transitions.py::test_illegal_transitions,Passed
+US-CMP-005-AC4,US-CMP-005,Any move not in the workflow table returns 409 INVALID_TRANSITION,TC-CMP-AI-059,ST,P1,,Not automated
+US-CMP-005-AC4,US-CMP-005,Any move not in the workflow table returns 409 INVALID_TRANSITION,TC-CMP-AI-060,EP,P1,,Not automated
+US-CMP-005-AC4,US-CMP-005,Any move not in the workflow table returns 409 INVALID_TRANSITION,TC-CMP-AI-061,EP,P1,,Not automated
+US-CMP-005-AC4,US-CMP-005,Any move not in the workflow table returns 409 INVALID_TRANSITION,TC-CMP-AI-062,EP,P1,tests/unit/test_complaint_transitions.py::test_illegal_transitions,Passed
+US-CMP-005-AC4,US-CMP-005,Any move not in the workflow table returns 409 INVALID_TRANSITION,TC-CMP-AI-063,UC,P1,,Not automated
+US-CMP-006-AC1,US-CMP-006,Rating 1-5 with optional feedback up to 500 characters,TC-CMP-AI-064,EP,P1,tests/unit/test_complaint_transitions.py::test_rating_bva,Passed
+US-CMP-006-AC1,US-CMP-006,Rating 1-5 with optional feedback up to 500 characters,TC-CMP-AI-065,BVA,P1,tests/unit/test_complaint_transitions.py::test_rating_bva,Passed
+US-CMP-006-AC1,US-CMP-006,Rating 1-5 with optional feedback up to 500 characters,TC-CMP-AI-066,BVA,P1,tests/unit/test_complaint_transitions.py::test_rating_bva,Passed
+US-CMP-006-AC1,US-CMP-006,Rating 1-5 with optional feedback up to 500 characters,TC-CMP-AI-067,BVA,P1,tests/unit/test_complaint_transitions.py::test_rating_bva,Passed
+US-CMP-006-AC1,US-CMP-006,Rating 1-5 with optional feedback up to 500 characters,TC-CMP-AI-068,BVA,P1,tests/unit/test_complaint_transitions.py::test_rating_bva,Passed
+US-CMP-006-AC1,US-CMP-006,Rating 1-5 with optional feedback up to 500 characters,TC-CMP-AI-069,BVA,P1,,Not automated
+US-CMP-006-AC1,US-CMP-006,Rating 1-5 with optional feedback up to 500 characters,TC-CMP-AI-070,BVA,P1,,Not automated
+US-CMP-006-AC1,US-CMP-006,Rating 1-5 with optional feedback up to 500 characters,TC-CMP-AI-082,UC,P1,,Not automated
+US-CMP-006-AC2,US-CMP-006,"Reopen within 7 days of resolution, at most twice, reason required",TC-CMP-AI-071,EP,P1,,Not automated
+US-CMP-006-AC2,US-CMP-006,"Reopen within 7 days of resolution, at most twice, reason required",TC-CMP-AI-072,BVA,P1,,Not automated
+US-CMP-006-AC2,US-CMP-006,"Reopen within 7 days of resolution, at most twice, reason required",TC-CMP-AI-073,BVA,P1,,Not automated
+US-CMP-006-AC2,US-CMP-006,"Reopen within 7 days of resolution, at most twice, reason required",TC-CMP-AI-074,ST,P1,,Not automated
+US-CMP-006-AC2,US-CMP-006,"Reopen within 7 days of resolution, at most twice, reason required",TC-CMP-AI-075,EP,P1,,Not automated
+US-CMP-006-AC2,US-CMP-006,"Reopen within 7 days of resolution, at most twice, reason required",TC-CMP-AI-082,UC,P1,,Not automated
+US-CMP-006-AC3,US-CMP-006,Withdraw only before assignment,TC-CMP-AI-076,EP,P1,tests/unit/test_complaint_transitions.py::test_student_can_withdraw_before_assignment,Passed
+US-CMP-006-AC3,US-CMP-006,Withdraw only before assignment,TC-CMP-AI-077,DT,P1,,Not automated
+US-CMP-006-AC3,US-CMP-006,Withdraw only before assignment,TC-CMP-AI-078,ST,P1,,Not automated
+US-CMP-006-AC3,US-CMP-006,Withdraw only before assignment,TC-CMP-AI-082,UC,P1,,Not automated
+US-CMP-006-AC4,US-CMP-006,Resolved complaints close automatically after 3 days,TC-CMP-AI-079,EP,P1,tests/unit/test_complaint_transitions.py::test_auto_close_after_three_days,Passed
+US-CMP-006-AC4,US-CMP-006,Resolved complaints close automatically after 3 days,TC-CMP-AI-080,ST,P1,,Not automated
+US-CMP-006-AC4,US-CMP-006,Resolved complaints close automatically after 3 days,TC-CMP-AI-081,EP,P1,,Not automated
+US-CMP-006-AC4,US-CMP-006,Resolved complaints close automatically after 3 days,TC-CMP-AI-082,UC,P1,,Not automated
+US-CMP-007-AC1,US-CMP-007,Comments 2-1000 characters,TC-CMP-AI-083,EP,P2,,Not automated
+US-CMP-007-AC1,US-CMP-007,Comments 2-1000 characters,TC-CMP-AI-084,BVA,P2,,Not automated
+US-CMP-007-AC1,US-CMP-007,Comments 2-1000 characters,TC-CMP-AI-085,BVA,P2,,Not automated
+US-CMP-007-AC1,US-CMP-007,Comments 2-1000 characters,TC-CMP-AI-086,BVA,P2,,Not automated
+US-CMP-007-AC1,US-CMP-007,Comments 2-1000 characters,TC-CMP-AI-087,BVA,P2,,Not automated
+US-CMP-007-AC1,US-CMP-007,Comments 2-1000 characters,TC-CMP-AI-090,UC,P2,tests/api/test_complaints_api.py::test_comments_hide_internal_notes_from_students,Passed
+US-CMP-007-AC2,US-CMP-007,Internal notes are never shown to students,TC-CMP-AI-088,EP,P2,tests/api/test_complaints_api.py::test_comments_hide_internal_notes_from_students,Passed
+US-CMP-007-AC2,US-CMP-007,Internal notes are never shown to students,TC-CMP-AI-089,DT,P2,,Not automated
+US-CMP-007-AC2,US-CMP-007,Internal notes are never shown to students,TC-CMP-AI-090,UC,P2,tests/api/test_complaints_api.py::test_comments_hide_internal_notes_from_students,Passed
+US-CMP-008-AC1,US-CMP-008,Harassment complaints are always confidential,TC-CMP-AI-091,EP,P1,tests/unit/test_complaint_services.py::test_harassment_forced_confidential,Passed
+US-CMP-008-AC1,US-CMP-008,Harassment complaints are always confidential,TC-CMP-AI-092,EP,P1,tests/unit/test_complaint_services.py::test_harassment_forced_confidential,Passed
+US-CMP-008-AC1,US-CMP-008,Harassment complaints are always confidential,TC-CMP-AI-097,UC,P1,,Not automated
+US-CMP-008-AC2,US-CMP-008,"Confidential complaints are visible only to the assignee, head and admin",TC-CMP-AI-093,EP,P1,tests/unit/test_complaint_transitions.py::test_only_head_or_admin_can_assign,Passed
+US-CMP-008-AC2,US-CMP-008,"Confidential complaints are visible only to the assignee, head and admin",TC-CMP-AI-094,DT,P1,,Not automated
+US-CMP-008-AC2,US-CMP-008,"Confidential complaints are visible only to the assignee, head and admin",TC-CMP-AI-097,UC,P1,,Not automated
+US-CMP-008-AC3,US-CMP-008,Anonymous hides the student's name from staff; not allowed for Accounts / Fees,TC-CMP-AI-095,EP,P1,tests/unit/test_complaint_views.py::test_anonymous_complaint_hides_student_name,Passed
+US-CMP-008-AC3,US-CMP-008,Anonymous hides the student's name from staff; not allowed for Accounts / Fees,TC-CMP-AI-096,DT,P1,,Not automated
+US-CMP-008-AC3,US-CMP-008,Anonymous hides the student's name from staff; not allowed for Accounts / Fees,TC-CMP-AI-097,UC,P1,,Not automated
+US-CMP-009-AC1,US-CMP-009,"Deadlines in working hours (Mon-Fri 09-17, holidays excluded); Critical counts 24x7",TC-CMP-AI-098,EP,P1,,Not automated
+US-CMP-009-AC1,US-CMP-009,"Deadlines in working hours (Mon-Fri 09-17, holidays excluded); Critical counts 24x7",TC-CMP-AI-099,BVA,P1,,Not automated
+US-CMP-009-AC1,US-CMP-009,"Deadlines in working hours (Mon-Fri 09-17, holidays excluded); Critical counts 24x7",TC-CMP-AI-100,BVA,P1,,Not automated
+US-CMP-009-AC1,US-CMP-009,"Deadlines in working hours (Mon-Fri 09-17, holidays excluded); Critical counts 24x7",TC-CMP-AI-101,BVA,P1,,Not automated
+US-CMP-009-AC1,US-CMP-009,"Deadlines in working hours (Mon-Fri 09-17, holidays excluded); Critical counts 24x7",TC-CMP-AI-102,BVA,P1,,Not automated
+US-CMP-009-AC1,US-CMP-009,"Deadlines in working hours (Mon-Fri 09-17, holidays excluded); Critical counts 24x7",TC-CMP-AI-108,UC,P1,,Not automated
+US-CMP-009-AC2,US-CMP-009,"Warning at 80 %, escalate to head at 100 %, to admin at 150 %",TC-CMP-AI-103,EP,P1,tests/unit/test_complaint_transitions.py::test_only_head_or_admin_can_assign,Passed
+US-CMP-009-AC2,US-CMP-009,"Warning at 80 %, escalate to head at 100 %, to admin at 150 %",TC-CMP-AI-104,EP,P1,,Not automated
+US-CMP-009-AC2,US-CMP-009,"Warning at 80 %, escalate to head at 100 %, to admin at 150 %",TC-CMP-AI-108,UC,P1,,Not automated
+US-CMP-009-AC3,US-CMP-009,On-hold time does not count,TC-CMP-AI-105,EP,P1,,Not automated
+US-CMP-009-AC3,US-CMP-009,On-hold time does not count,TC-CMP-AI-106,ST,P1,,Not automated
+US-CMP-009-AC3,US-CMP-009,On-hold time does not count,TC-CMP-AI-107,EP,P1,,Not automated
+US-CMP-009-AC3,US-CMP-009,On-hold time does not count,TC-CMP-AI-108,UC,P1,,Not automated
+US-CMP-010-AC1,US-CMP-010,"Filter by status, priority, category; sort by date or deadline",TC-CMP-AI-109,EP,P2,,Not automated
+US-CMP-010-AC1,US-CMP-010,"Filter by status, priority, category; sort by date or deadline",TC-CMP-AI-110,ST,P2,,Not automated
+US-CMP-010-AC1,US-CMP-010,"Filter by status, priority, category; sort by date or deadline",TC-CMP-AI-111,EP,P2,,Not automated
+US-CMP-010-AC1,US-CMP-010,"Filter by status, priority, category; sort by date or deadline",TC-CMP-AI-114,UC,P2,,Not automated
+US-CMP-010-AC2,US-CMP-010,Top bar search by reference number or title,TC-CMP-AI-112,EP,P2,,Not automated
+US-CMP-010-AC2,US-CMP-010,Top bar search by reference number or title,TC-CMP-AI-113,EP,P2,,Not automated
+US-CMP-010-AC2,US-CMP-010,Top bar search by reference number or title,TC-CMP-AI-114,UC,P2,,Not automated
+US-CMP-011-AC1,US-CMP-011,"List, create (201 + Location), detail, transition, comments, suggest",TC-CMP-AI-115,EP,P2,,Not automated
+US-CMP-011-AC1,US-CMP-011,"List, create (201 + Location), detail, transition, comments, suggest",TC-CMP-AI-116,ST,P2,,Not automated
+US-CMP-011-AC1,US-CMP-011,"List, create (201 + Location), detail, transition, comments, suggest",TC-CMP-AI-117,EP,P2,,Not automated
+US-CMP-011-AC1,US-CMP-011,"List, create (201 + Location), detail, transition, comments, suggest",TC-CMP-AI-120,UC,P2,,Not automated
+US-CMP-011-AC2,US-CMP-011,Standard error body with code and request ID,TC-CMP-AI-118,EP,P2,,Not automated
+US-CMP-011-AC2,US-CMP-011,Standard error body with code and request ID,TC-CMP-AI-119,EP,P2,,Not automated
+US-CMP-011-AC2,US-CMP-011,Standard error body with code and request ID,TC-CMP-AI-120,UC,P2,,Not automated

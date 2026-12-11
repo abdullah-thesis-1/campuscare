@@ -1,0 +1,395 @@
+{
+  "target": "EP-CMP",
+  "stories": [
+    {
+      "id": "US-CMP-001",
+      "epic": "EP-CMP",
+      "sprint": 2,
+      "status": "done",
+      "points": 5,
+      "priority": "Highest",
+      "summary": "Student submits a complaint",
+      "story": "As a student, I want to submit a complaint with a category and priority, so that the right department fixes it.",
+      "acceptance": [
+        "Title 10-100, description 30-2000, location optional 3-100 characters",
+        "Student can choose Low, Medium or High; only staff can set Critical",
+        "At most 5 open complaints per student",
+        "Reference number CMP-YYYY-NNNNNN; routed to the category's department"
+      ]
+    },
+    {
+      "id": "US-CMP-002",
+      "epic": "EP-CMP",
+      "sprint": 2,
+      "status": "done",
+      "points": 3,
+      "priority": "Medium",
+      "summary": "Student attaches photos or PDFs",
+      "story": "As a student, I want to attach evidence, so that staff understand the problem.",
+      "acceptance": [
+        "Up to 3 files, JPG/PNG/PDF, 5 MB each",
+        "File content must match its type; other files are refused (415/413)",
+        "Only people who can see the complaint can download attachments"
+      ]
+    },
+    {
+      "id": "US-CMP-003",
+      "epic": "EP-CMP",
+      "sprint": 2,
+      "status": "done",
+      "points": 3,
+      "priority": "High",
+      "summary": "Student tracks own complaints",
+      "story": "As a student, I want to see my complaints with their status and timeline, so that I know what is happening.",
+      "acceptance": [
+        "List with All / Open / Waiting for you / Closed tabs and search",
+        "Detail page shows timeline, comments, deadline progress and resolution"
+      ]
+    },
+    {
+      "id": "US-CMP-004",
+      "epic": "EP-CMP",
+      "sprint": 2,
+      "status": "done",
+      "points": 5,
+      "priority": "Highest",
+      "summary": "Department head assigns, reassigns or rejects complaints",
+      "story": "As a department head, I want to route each new complaint to the right staff member, so that work is shared fairly.",
+      "acceptance": [
+        "Assignee must be active staff of the department; least busy shown first",
+        "Reassign needs a different person; reject needs a 10-500 character reason",
+        "Heads of other departments cannot act"
+      ]
+    },
+    {
+      "id": "US-CMP-005",
+      "epic": "EP-CMP",
+      "sprint": 2,
+      "status": "done",
+      "points": 5,
+      "priority": "Highest",
+      "summary": "Staff work on and resolve complaints",
+      "story": "As staff, I want to start, pause and resolve my complaints, so that students see progress.",
+      "acceptance": [
+        "Only the assignee can move the work",
+        "On hold needs a reason and pauses the deadline clock",
+        "Resolve needs a 20-1000 character resolution note",
+        "Any move not in the workflow table returns 409 INVALID_TRANSITION"
+      ]
+    },
+    {
+      "id": "US-CMP-006",
+      "epic": "EP-CMP",
+      "sprint": 2,
+      "status": "done",
+      "points": 3,
+      "priority": "High",
+      "summary": "Student confirms, rates, reopens or withdraws",
+      "story": "As a student, I want to confirm a fix and rate it, or reopen it if it is not fixed.",
+      "acceptance": [
+        "Rating 1-5 with optional feedback up to 500 characters",
+        "Reopen within 7 days of resolution, at most twice, reason required",
+        "Withdraw only before assignment",
+        "Resolved complaints close automatically after 3 days"
+      ]
+    },
+    {
+      "id": "US-CMP-007",
+      "epic": "EP-CMP",
+      "sprint": 2,
+      "status": "done",
+      "points": 2,
+      "priority": "Medium",
+      "summary": "Comments and internal staff notes",
+      "story": "As staff, I want to talk with the student and leave internal notes, so that context is kept in one place.",
+      "acceptance": [
+        "Comments 2-1000 characters",
+        "Internal notes are never shown to students"
+      ]
+    },
+    {
+      "id": "US-CMP-008",
+      "epic": "EP-CMP",
+      "sprint": 2,
+      "status": "done",
+      "points": 3,
+      "priority": "High",
+      "summary": "Confidential and anonymous complaints",
+      "story": "As a student, I want sensitive complaints to stay private, so that I feel safe reporting them.",
+      "acceptance": [
+        "Harassment complaints are always confidential",
+        "Confidential complaints are visible only to the assignee, head and admin",
+        "Anonymous hides the student's name from staff; not allowed for Accounts / Fees"
+      ]
+    },
+    {
+      "id": "US-CMP-009",
+      "epic": "EP-CMP",
+      "sprint": 2,
+      "status": "done",
+      "points": 5,
+      "priority": "High",
+      "summary": "Deadlines and escalation",
+      "story": "As the university, I want every complaint to have a deadline and escalate when late, so that nothing is forgotten.",
+      "acceptance": [
+        "Deadlines in working hours (Mon-Fri 09-17, holidays excluded); Critical counts 24x7",
+        "Warning at 80 %, escalate to head at 100 %, to admin at 150 %",
+        "On-hold time does not count"
+      ]
+    },
+    {
+      "id": "US-CMP-010",
+      "epic": "EP-CMP",
+      "sprint": 2,
+      "status": "done",
+      "points": 3,
+      "priority": "Medium",
+      "summary": "Complaint queue, filters and search",
+      "story": "As staff or a head, I want to filter and search the complaint list, so that I find work quickly.",
+      "acceptance": [
+        "Filter by status, priority, category; sort by date or deadline",
+        "Top bar search by reference number or title"
+      ]
+    },
+    {
+      "id": "US-CMP-011",
+      "epic": "EP-CMP",
+      "sprint": 2,
+      "status": "done",
+      "points": 3,
+      "priority": "Medium",
+      "summary": "Complaints REST API",
+      "story": "As a developer, I want a documented API for complaints, so that other clients can integrate.",
+      "acceptance": [
+        "List, create (201 + Location), detail, transition, comments, suggest",
+        "Standard error body with code and request ID"
+      ]
+    }
+  ],
+  "requirements": [
+    {
+      "id": "US-CMP-001-AC1",
+      "story": "US-CMP-001",
+      "module": "CMP",
+      "priority": "Highest",
+      "text": "Title 10-100, description 30-2000, location optional 3-100 characters"
+    },
+    {
+      "id": "US-CMP-001-AC2",
+      "story": "US-CMP-001",
+      "module": "CMP",
+      "priority": "Highest",
+      "text": "Student can choose Low, Medium or High; only staff can set Critical"
+    },
+    {
+      "id": "US-CMP-001-AC3",
+      "story": "US-CMP-001",
+      "module": "CMP",
+      "priority": "Highest",
+      "text": "At most 5 open complaints per student"
+    },
+    {
+      "id": "US-CMP-001-AC4",
+      "story": "US-CMP-001",
+      "module": "CMP",
+      "priority": "Highest",
+      "text": "Reference number CMP-YYYY-NNNNNN; routed to the category's department"
+    },
+    {
+      "id": "US-CMP-002-AC1",
+      "story": "US-CMP-002",
+      "module": "CMP",
+      "priority": "Medium",
+      "text": "Up to 3 files, JPG/PNG/PDF, 5 MB each"
+    },
+    {
+      "id": "US-CMP-002-AC2",
+      "story": "US-CMP-002",
+      "module": "CMP",
+      "priority": "Medium",
+      "text": "File content must match its type; other files are refused (415/413)"
+    },
+    {
+      "id": "US-CMP-002-AC3",
+      "story": "US-CMP-002",
+      "module": "CMP",
+      "priority": "Medium",
+      "text": "Only people who can see the complaint can download attachments"
+    },
+    {
+      "id": "US-CMP-003-AC1",
+      "story": "US-CMP-003",
+      "module": "CMP",
+      "priority": "High",
+      "text": "List with All / Open / Waiting for you / Closed tabs and search"
+    },
+    {
+      "id": "US-CMP-003-AC2",
+      "story": "US-CMP-003",
+      "module": "CMP",
+      "priority": "High",
+      "text": "Detail page shows timeline, comments, deadline progress and resolution"
+    },
+    {
+      "id": "US-CMP-004-AC1",
+      "story": "US-CMP-004",
+      "module": "CMP",
+      "priority": "Highest",
+      "text": "Assignee must be active staff of the department; least busy shown first"
+    },
+    {
+      "id": "US-CMP-004-AC2",
+      "story": "US-CMP-004",
+      "module": "CMP",
+      "priority": "Highest",
+      "text": "Reassign needs a different person; reject needs a 10-500 character reason"
+    },
+    {
+      "id": "US-CMP-004-AC3",
+      "story": "US-CMP-004",
+      "module": "CMP",
+      "priority": "Highest",
+      "text": "Heads of other departments cannot act"
+    },
+    {
+      "id": "US-CMP-005-AC1",
+      "story": "US-CMP-005",
+      "module": "CMP",
+      "priority": "Highest",
+      "text": "Only the assignee can move the work"
+    },
+    {
+      "id": "US-CMP-005-AC2",
+      "story": "US-CMP-005",
+      "module": "CMP",
+      "priority": "Highest",
+      "text": "On hold needs a reason and pauses the deadline clock"
+    },
+    {
+      "id": "US-CMP-005-AC3",
+      "story": "US-CMP-005",
+      "module": "CMP",
+      "priority": "Highest",
+      "text": "Resolve needs a 20-1000 character resolution note"
+    },
+    {
+      "id": "US-CMP-005-AC4",
+      "story": "US-CMP-005",
+      "module": "CMP",
+      "priority": "Highest",
+      "text": "Any move not in the workflow table returns 409 INVALID_TRANSITION"
+    },
+    {
+      "id": "US-CMP-006-AC1",
+      "story": "US-CMP-006",
+      "module": "CMP",
+      "priority": "High",
+      "text": "Rating 1-5 with optional feedback up to 500 characters"
+    },
+    {
+      "id": "US-CMP-006-AC2",
+      "story": "US-CMP-006",
+      "module": "CMP",
+      "priority": "High",
+      "text": "Reopen within 7 days of resolution, at most twice, reason required"
+    },
+    {
+      "id": "US-CMP-006-AC3",
+      "story": "US-CMP-006",
+      "module": "CMP",
+      "priority": "High",
+      "text": "Withdraw only before assignment"
+    },
+    {
+      "id": "US-CMP-006-AC4",
+      "story": "US-CMP-006",
+      "module": "CMP",
+      "priority": "High",
+      "text": "Resolved complaints close automatically after 3 days"
+    },
+    {
+      "id": "US-CMP-007-AC1",
+      "story": "US-CMP-007",
+      "module": "CMP",
+      "priority": "Medium",
+      "text": "Comments 2-1000 characters"
+    },
+    {
+      "id": "US-CMP-007-AC2",
+      "story": "US-CMP-007",
+      "module": "CMP",
+      "priority": "Medium",
+      "text": "Internal notes are never shown to students"
+    },
+    {
+      "id": "US-CMP-008-AC1",
+      "story": "US-CMP-008",
+      "module": "CMP",
+      "priority": "High",
+      "text": "Harassment complaints are always confidential"
+    },
+    {
+      "id": "US-CMP-008-AC2",
+      "story": "US-CMP-008",
+      "module": "CMP",
+      "priority": "High",
+      "text": "Confidential complaints are visible only to the assignee, head and admin"
+    },
+    {
+      "id": "US-CMP-008-AC3",
+      "story": "US-CMP-008",
+      "module": "CMP",
+      "priority": "High",
+      "text": "Anonymous hides the student's name from staff; not allowed for Accounts / Fees"
+    },
+    {
+      "id": "US-CMP-009-AC1",
+      "story": "US-CMP-009",
+      "module": "CMP",
+      "priority": "High",
+      "text": "Deadlines in working hours (Mon-Fri 09-17, holidays excluded); Critical counts 24x7"
+    },
+    {
+      "id": "US-CMP-009-AC2",
+      "story": "US-CMP-009",
+      "module": "CMP",
+      "priority": "High",
+      "text": "Warning at 80 %, escalate to head at 100 %, to admin at 150 %"
+    },
+    {
+      "id": "US-CMP-009-AC3",
+      "story": "US-CMP-009",
+      "module": "CMP",
+      "priority": "High",
+      "text": "On-hold time does not count"
+    },
+    {
+      "id": "US-CMP-010-AC1",
+      "story": "US-CMP-010",
+      "module": "CMP",
+      "priority": "Medium",
+      "text": "Filter by status, priority, category; sort by date or deadline"
+    },
+    {
+      "id": "US-CMP-010-AC2",
+      "story": "US-CMP-010",
+      "module": "CMP",
+      "priority": "Medium",
+      "text": "Top bar search by reference number or title"
+    },
+    {
+      "id": "US-CMP-011-AC1",
+      "story": "US-CMP-011",
+      "module": "CMP",
+      "priority": "Medium",
+      "text": "List, create (201 + Location), detail, transition, comments, suggest"
+    },
+    {
+      "id": "US-CMP-011-AC2",
+      "story": "US-CMP-011",
+      "module": "CMP",
+      "priority": "Medium",
+      "text": "Standard error body with code and request ID"
+    }
+  ]
+}

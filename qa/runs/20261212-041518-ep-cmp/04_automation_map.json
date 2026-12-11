@@ -1,0 +1,608 @@
+{
+  "automated": 38,
+  "generated": 82,
+  "coverage": 32,
+  "suite_size": 176,
+  "mapping": [
+    {
+      "case": "TC-CMP-AI-001",
+      "script": "tests/unit/test_complaint_services.py::test_location_optional_bva",
+      "score": 0.5
+    },
+    {
+      "case": "TC-CMP-AI-002",
+      "script": null,
+      "score": 0.25
+    },
+    {
+      "case": "TC-CMP-AI-003",
+      "script": "tests/unit/test_complaint_services.py::test_title_length_bva",
+      "score": 0.33
+    },
+    {
+      "case": "TC-CMP-AI-004",
+      "script": "tests/unit/test_complaint_services.py::test_title_length_bva",
+      "score": 0.33
+    },
+    {
+      "case": "TC-CMP-AI-005",
+      "script": null,
+      "score": 0.25
+    },
+    {
+      "case": "TC-CMP-AI-006",
+      "script": null,
+      "score": 0.25
+    },
+    {
+      "case": "TC-CMP-AI-007",
+      "script": "tests/unit/test_complaint_services.py::test_description_length_bva",
+      "score": 0.33
+    },
+    {
+      "case": "TC-CMP-AI-008",
+      "script": "tests/unit/test_complaint_services.py::test_description_length_bva",
+      "score": 0.33
+    },
+    {
+      "case": "TC-CMP-AI-009",
+      "script": null,
+      "score": 0.25
+    },
+    {
+      "case": "TC-CMP-AI-010",
+      "script": "tests/unit/test_complaint_services.py::test_location_optional_bva",
+      "score": 0.33
+    },
+    {
+      "case": "TC-CMP-AI-011",
+      "script": "tests/unit/test_complaint_services.py::test_location_optional_bva",
+      "score": 0.5
+    },
+    {
+      "case": "TC-CMP-AI-012",
+      "script": "tests/unit/test_complaint_services.py::test_location_optional_bva",
+      "score": 0.5
+    },
+    {
+      "case": "TC-CMP-AI-013",
+      "script": "tests/unit/test_complaint_services.py::test_location_optional_bva",
+      "score": 0.33
+    },
+    {
+      "case": "TC-CMP-AI-014",
+      "script": null,
+      "score": 0.12
+    },
+    {
+      "case": "TC-CMP-AI-015",
+      "script": null,
+      "score": 0.07
+    },
+    {
+      "case": "TC-CMP-AI-016",
+      "script": "tests/e2e/specs/test_complaints.py::test_student_blocked_from_queue",
+      "score": 0.33
+    },
+    {
+      "case": "TC-CMP-AI-017",
+      "script": "tests/unit/test_complaint_services.py::test_open_complaint_limit",
+      "score": 0.4
+    },
+    {
+      "case": "TC-CMP-AI-018",
+      "script": "tests/unit/test_complaint_services.py::test_open_complaint_limit",
+      "score": 0.4
+    },
+    {
+      "case": "TC-CMP-AI-019",
+      "script": null,
+      "score": 0.1
+    },
+    {
+      "case": "TC-CMP-AI-020",
+      "script": null,
+      "score": 0.08
+    },
+    {
+      "case": "TC-CMP-AI-021",
+      "script": "tests/e2e/specs/test_complaints.py::test_full_complaint_lifecycle",
+      "score": 1.0
+    },
+    {
+      "case": "TC-CMP-AI-022",
+      "script": null,
+      "score": 0.0
+    },
+    {
+      "case": "TC-CMP-AI-023",
+      "script": null,
+      "score": 0.17
+    },
+    {
+      "case": "TC-CMP-AI-024",
+      "script": null,
+      "score": 0.17
+    },
+    {
+      "case": "TC-CMP-AI-025",
+      "script": null,
+      "score": 0.14
+    },
+    {
+      "case": "TC-CMP-AI-026",
+      "script": null,
+      "score": 0.07
+    },
+    {
+      "case": "TC-CMP-AI-027",
+      "script": null,
+      "score": 0.22
+    },
+    {
+      "case": "TC-CMP-AI-028",
+      "script": null,
+      "score": 0.22
+    },
+    {
+      "case": "TC-CMP-AI-029",
+      "script": null,
+      "score": 0.2
+    },
+    {
+      "case": "TC-CMP-AI-030",
+      "script": null,
+      "score": 0.08
+    },
+    {
+      "case": "TC-CMP-AI-031",
+      "script": null,
+      "score": 0.09
+    },
+    {
+      "case": "TC-CMP-AI-032",
+      "script": null,
+      "score": 0.11
+    },
+    {
+      "case": "TC-CMP-AI-033",
+      "script": null,
+      "score": 0.09
+    },
+    {
+      "case": "TC-CMP-AI-034",
+      "script": null,
+      "score": 0.11
+    },
+    {
+      "case": "TC-CMP-AI-035",
+      "script": null,
+      "score": 0.09
+    },
+    {
+      "case": "TC-CMP-AI-036",
+      "script": null,
+      "score": 0.1
+    },
+    {
+      "case": "TC-CMP-AI-037",
+      "script": "tests/unit/test_complaint_transitions.py::test_assignee_must_be_active_staff_of_department",
+      "score": 0.43
+    },
+    {
+      "case": "TC-CMP-AI-038",
+      "script": "tests/unit/test_complaint_transitions.py::test_assignee_must_be_active_staff_of_department",
+      "score": 0.33
+    },
+    {
+      "case": "TC-CMP-AI-039",
+      "script": "tests/unit/test_complaint_transitions.py::test_reassign_needs_a_different_person",
+      "score": 0.5
+    },
+    {
+      "case": "TC-CMP-AI-040",
+      "script": null,
+      "score": 0.25
+    },
+    {
+      "case": "TC-CMP-AI-041",
+      "script": "tests/unit/test_complaint_transitions.py::test_reject_reason_bva",
+      "score": 0.33
+    },
+    {
+      "case": "TC-CMP-AI-042",
+      "script": "tests/unit/test_complaint_transitions.py::test_reject_reason_bva",
+      "score": 0.33
+    },
+    {
+      "case": "TC-CMP-AI-043",
+      "script": null,
+      "score": 0.25
+    },
+    {
+      "case": "TC-CMP-AI-044",
+      "script": null,
+      "score": 0.2
+    },
+    {
+      "case": "TC-CMP-AI-045",
+      "script": null,
+      "score": 0.08
+    },
+    {
+      "case": "TC-CMP-AI-046",
+      "script": null,
+      "score": 0.17
+    },
+    {
+      "case": "TC-CMP-AI-047",
+      "script": "tests/unit/test_complaint_transitions.py::test_only_assignee_moves_work",
+      "score": 0.5
+    },
+    {
+      "case": "TC-CMP-AI-048",
+      "script": null,
+      "score": 0.18
+    },
+    {
+      "case": "TC-CMP-AI-049",
+      "script": "tests/unit/test_complaint_transitions.py::test_on_hold_pauses_the_clock",
+      "score": 0.6
+    },
+    {
+      "case": "TC-CMP-AI-050",
+      "script": null,
+      "score": 0.23
+    },
+    {
+      "case": "TC-CMP-AI-051",
+      "script": "tests/unit/test_complaint_transitions.py::test_on_hold_pauses_the_clock",
+      "score": 0.43
+    },
+    {
+      "case": "TC-CMP-AI-052",
+      "script": "tests/unit/test_complaint_transitions.py::test_resolution_note_bva",
+      "score": 0.5
+    },
+    {
+      "case": "TC-CMP-AI-053",
+      "script": null,
+      "score": 0.2
+    },
+    {
+      "case": "TC-CMP-AI-054",
+      "script": null,
+      "score": 0.25
+    },
+    {
+      "case": "TC-CMP-AI-055",
+      "script": null,
+      "score": 0.25
+    },
+    {
+      "case": "TC-CMP-AI-056",
+      "script": null,
+      "score": 0.2
+    },
+    {
+      "case": "TC-CMP-AI-057",
+      "script": null,
+      "score": 0.17
+    },
+    {
+      "case": "TC-CMP-AI-058",
+      "script": "tests/unit/test_complaint_transitions.py::test_illegal_transitions",
+      "score": 0.36
+    },
+    {
+      "case": "TC-CMP-AI-059",
+      "script": null,
+      "score": 0.29
+    },
+    {
+      "case": "TC-CMP-AI-060",
+      "script": null,
+      "score": 0.22
+    },
+    {
+      "case": "TC-CMP-AI-061",
+      "script": null,
+      "score": 0.2
+    },
+    {
+      "case": "TC-CMP-AI-062",
+      "script": "tests/unit/test_complaint_transitions.py::test_illegal_transitions",
+      "score": 0.31
+    },
+    {
+      "case": "TC-CMP-AI-063",
+      "script": null,
+      "score": 0.11
+    },
+    {
+      "case": "TC-CMP-AI-064",
+      "script": "tests/unit/test_complaint_transitions.py::test_rating_bva",
+      "score": 0.33
+    },
+    {
+      "case": "TC-CMP-AI-065",
+      "script": "tests/unit/test_complaint_transitions.py::test_rating_bva",
+      "score": 0.5
+    },
+    {
+      "case": "TC-CMP-AI-066",
+      "script": "tests/unit/test_complaint_transitions.py::test_rating_bva",
+      "score": 1.0
+    },
+    {
+      "case": "TC-CMP-AI-067",
+      "script": "tests/unit/test_complaint_transitions.py::test_rating_bva",
+      "score": 1.0
+    },
+    {
+      "case": "TC-CMP-AI-068",
+      "script": "tests/unit/test_complaint_transitions.py::test_rating_bva",
+      "score": 0.5
+    },
+    {
+      "case": "TC-CMP-AI-069",
+      "script": null,
+      "score": 0.2
+    },
+    {
+      "case": "TC-CMP-AI-070",
+      "script": null,
+      "score": 0.2
+    },
+    {
+      "case": "TC-CMP-AI-071",
+      "script": null,
+      "score": 0.22
+    },
+    {
+      "case": "TC-CMP-AI-072",
+      "script": null,
+      "score": 0.29
+    },
+    {
+      "case": "TC-CMP-AI-073",
+      "script": null,
+      "score": 0.29
+    },
+    {
+      "case": "TC-CMP-AI-074",
+      "script": null,
+      "score": 0.12
+    },
+    {
+      "case": "TC-CMP-AI-075",
+      "script": null,
+      "score": 0.18
+    },
+    {
+      "case": "TC-CMP-AI-076",
+      "script": "tests/unit/test_complaint_transitions.py::test_student_can_withdraw_before_assignment",
+      "score": 1.0
+    },
+    {
+      "case": "TC-CMP-AI-077",
+      "script": null,
+      "score": 0.22
+    },
+    {
+      "case": "TC-CMP-AI-078",
+      "script": null,
+      "score": 0.2
+    },
+    {
+      "case": "TC-CMP-AI-079",
+      "script": "tests/unit/test_complaint_transitions.py::test_auto_close_after_three_days",
+      "score": 0.33
+    },
+    {
+      "case": "TC-CMP-AI-080",
+      "script": null,
+      "score": 0.15
+    },
+    {
+      "case": "TC-CMP-AI-081",
+      "script": null,
+      "score": 0.25
+    },
+    {
+      "case": "TC-CMP-AI-082",
+      "script": null,
+      "score": 0.22
+    },
+    {
+      "case": "TC-CMP-AI-083",
+      "script": null,
+      "score": 0.25
+    },
+    {
+      "case": "TC-CMP-AI-084",
+      "script": null,
+      "score": 0.2
+    },
+    {
+      "case": "TC-CMP-AI-085",
+      "script": null,
+      "score": 0.25
+    },
+    {
+      "case": "TC-CMP-AI-086",
+      "script": null,
+      "score": 0.25
+    },
+    {
+      "case": "TC-CMP-AI-087",
+      "script": null,
+      "score": 0.2
+    },
+    {
+      "case": "TC-CMP-AI-088",
+      "script": "tests/api/test_complaints_api.py::test_comments_hide_internal_notes_from_students",
+      "score": 0.33
+    },
+    {
+      "case": "TC-CMP-AI-089",
+      "script": null,
+      "score": 0.15
+    },
+    {
+      "case": "TC-CMP-AI-090",
+      "script": "tests/api/test_complaints_api.py::test_comments_hide_internal_notes_from_students",
+      "score": 0.33
+    },
+    {
+      "case": "TC-CMP-AI-091",
+      "script": "tests/unit/test_complaint_services.py::test_harassment_forced_confidential",
+      "score": 0.5
+    },
+    {
+      "case": "TC-CMP-AI-092",
+      "script": "tests/unit/test_complaint_services.py::test_harassment_forced_confidential",
+      "score": 0.33
+    },
+    {
+      "case": "TC-CMP-AI-093",
+      "script": "tests/unit/test_complaint_transitions.py::test_only_head_or_admin_can_assign",
+      "score": 0.33
+    },
+    {
+      "case": "TC-CMP-AI-094",
+      "script": null,
+      "score": 0.15
+    },
+    {
+      "case": "TC-CMP-AI-095",
+      "script": "tests/unit/test_complaint_views.py::test_anonymous_complaint_hides_student_name",
+      "score": 0.5
+    },
+    {
+      "case": "TC-CMP-AI-096",
+      "script": null,
+      "score": 0.23
+    },
+    {
+      "case": "TC-CMP-AI-097",
+      "script": null,
+      "score": 0.12
+    },
+    {
+      "case": "TC-CMP-AI-098",
+      "script": null,
+      "score": 0.18
+    },
+    {
+      "case": "TC-CMP-AI-099",
+      "script": null,
+      "score": 0.2
+    },
+    {
+      "case": "TC-CMP-AI-100",
+      "script": null,
+      "score": 0.0
+    },
+    {
+      "case": "TC-CMP-AI-101",
+      "script": null,
+      "score": 0.0
+    },
+    {
+      "case": "TC-CMP-AI-102",
+      "script": null,
+      "score": 0.2
+    },
+    {
+      "case": "TC-CMP-AI-103",
+      "script": "tests/unit/test_complaint_transitions.py::test_only_head_or_admin_can_assign",
+      "score": 0.4
+    },
+    {
+      "case": "TC-CMP-AI-104",
+      "script": null,
+      "score": 0.29
+    },
+    {
+      "case": "TC-CMP-AI-105",
+      "script": null,
+      "score": 0.25
+    },
+    {
+      "case": "TC-CMP-AI-106",
+      "script": null,
+      "score": 0.17
+    },
+    {
+      "case": "TC-CMP-AI-107",
+      "script": null,
+      "score": 0.2
+    },
+    {
+      "case": "TC-CMP-AI-108",
+      "script": null,
+      "score": 0.12
+    },
+    {
+      "case": "TC-CMP-AI-109",
+      "script": null,
+      "score": 0.17
+    },
+    {
+      "case": "TC-CMP-AI-110",
+      "script": null,
+      "score": 0.13
+    },
+    {
+      "case": "TC-CMP-AI-111",
+      "script": null,
+      "score": 0.14
+    },
+    {
+      "case": "TC-CMP-AI-112",
+      "script": null,
+      "score": 0.14
+    },
+    {
+      "case": "TC-CMP-AI-113",
+      "script": null,
+      "score": 0.11
+    },
+    {
+      "case": "TC-CMP-AI-114",
+      "script": null,
+      "score": 0.25
+    },
+    {
+      "case": "TC-CMP-AI-115",
+      "script": null,
+      "score": 0.25
+    },
+    {
+      "case": "TC-CMP-AI-116",
+      "script": null,
+      "score": 0.13
+    },
+    {
+      "case": "TC-CMP-AI-117",
+      "script": null,
+      "score": 0.2
+    },
+    {
+      "case": "TC-CMP-AI-118",
+      "script": null,
+      "score": 0.29
+    },
+    {
+      "case": "TC-CMP-AI-119",
+      "script": null,
+      "score": 0.22
+    },
+    {
+      "case": "TC-CMP-AI-120",
+      "script": null,
+      "score": 0.1
+    }
+  ]
+}

@@ -1,0 +1,159 @@
+# EP-NOT: test cases designed by the AI workflow and approved at Gate 2 (20261212-043537-ep-not).
+- id: TC-NOT-AI-001-01
+  title: 'Valid case: Bell shows unread count; mark one or all as read'
+  module: NOT
+  story: US-NOT-001
+  requirements:
+  - US-NOT-001-AC1
+  type: Functional
+  technique: EP
+  polarity: Positive
+  priority: P2
+  steps:
+  - Prepare data that satisfies the rule
+  - Perform the action
+  expected_results:
+  - 'Accepted: Bell shows unread count; mark one or all as read'
+  automation: Automated
+  source: rules
+  status: Approved
+  script: tests/unit/test_web_views.py::test_notifications_mark_all_read
+  approved_in: 20261212-043537-ep-not
+- id: TC-NOT-AI-001-02
+  title: 'Invalid case: Bell shows unread count; mark one or all as read'
+  module: NOT
+  story: US-NOT-001
+  requirements:
+  - US-NOT-001-AC1
+  type: Functional
+  technique: EP
+  polarity: Negative
+  priority: P2
+  steps:
+  - Prepare data that breaks the rule
+  - Perform the action
+  expected_results:
+  - Rejected; clear message; no partial save
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043537-ep-not
+- id: TC-NOT-AI-001-03
+  title: 'Valid case: Emails are sent in the background with 3 retries'
+  module: NOT
+  story: US-NOT-001
+  requirements:
+  - US-NOT-001-AC2
+  type: Functional
+  technique: EP
+  polarity: Positive
+  priority: P2
+  steps:
+  - Prepare data that satisfies the rule
+  - Perform the action
+  expected_results:
+  - 'Accepted: Emails are sent in the background with 3 retries'
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043537-ep-not
+- id: TC-NOT-AI-001-04
+  title: 'Invalid case: Emails are sent in the background with 3 retries'
+  module: NOT
+  story: US-NOT-001
+  requirements:
+  - US-NOT-001-AC2
+  type: Functional
+  technique: EP
+  polarity: Negative
+  priority: P2
+  steps:
+  - Prepare data that breaks the rule
+  - Perform the action
+  expected_results:
+  - Rejected; clear message; no partial save
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043537-ep-not
+- id: TC-NOT-AI-001-05
+  title: 'Main flow: User receives in-app and email notifications'
+  module: NOT
+  story: US-NOT-001
+  requirements:
+  - US-NOT-001-AC1
+  - US-NOT-001-AC2
+  type: End-to-end
+  technique: UC
+  polarity: Positive
+  priority: P2
+  steps:
+  - Log in as the story's user
+  - As a user, I want notifications in the app and by email, so that I never miss
+    an update.
+  expected_results:
+  - The goal in the story is reached
+  - Notifications and history are recorded
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043537-ep-not
+- id: TC-NOT-AI-002-01
+  title: 'Valid case: Per-event email on/off; security emails cannot be turned off'
+  module: NOT
+  story: US-NOT-002
+  requirements:
+  - US-NOT-002-AC1
+  type: Functional
+  technique: EP
+  polarity: Positive
+  priority: P3
+  steps:
+  - Prepare data that satisfies the rule
+  - Perform the action
+  expected_results:
+  - 'Accepted: Per-event email on/off; security emails cannot be turned off'
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043537-ep-not
+- id: TC-NOT-AI-002-02
+  title: 'Unauthorised role is refused: Per-event email on/off; security emails cannot
+    be turned off'
+  module: NOT
+  story: US-NOT-002
+  requirements:
+  - US-NOT-002-AC1
+  type: Functional
+  technique: DT
+  polarity: Negative
+  priority: P3
+  steps:
+  - Log in as a role the rule excludes
+  - Attempt the action
+  expected_results:
+  - HTTP 403 or 404; nothing changes; no data leaks
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043537-ep-not
+- id: TC-NOT-AI-002-03
+  title: 'Main flow: Notification preferences'
+  module: NOT
+  story: US-NOT-002
+  requirements:
+  - US-NOT-002-AC1
+  type: End-to-end
+  technique: UC
+  polarity: Positive
+  priority: P3
+  steps:
+  - Log in as the story's user
+  - As a user, I want to choose which emails I receive, so that I am not overloaded.
+  expected_results:
+  - The goal in the story is reached
+  - Notifications and history are recorded
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043537-ep-not

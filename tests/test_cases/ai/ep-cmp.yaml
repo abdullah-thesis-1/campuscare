@@ -1,0 +1,2381 @@
+# EP-CMP: test cases designed by the AI workflow and approved at Gate 2 (20261212-043508-ep-cmp).
+- id: TC-CMP-AI-001-01
+  title: 'Valid case: Title 10-100, description 30-2000, location optional 3-100 characters'
+  module: CMP
+  story: US-CMP-001
+  requirements:
+  - US-CMP-001-AC1
+  type: Functional
+  technique: EP
+  polarity: Positive
+  priority: P1
+  steps:
+  - Prepare data that satisfies the rule
+  - Perform the action
+  expected_results:
+  - 'Accepted: Title 10-100, description 30-2000, location optional 3-100 characters'
+  automation: Automated
+  source: rules
+  status: Approved
+  script: tests/unit/test_complaint_services.py::test_location_optional_bva
+  approved_in: 20261212-043508-ep-cmp
+- id: TC-CMP-AI-001-02
+  title: Title length bva 9 characters (allowed 10-100)
+  module: CMP
+  story: US-CMP-001
+  requirements:
+  - US-CMP-001-AC1
+  type: Functional
+  technique: BVA
+  polarity: Negative
+  priority: P1
+  steps:
+  - Set Title to 9 characters
+  - Perform the action
+  expected_results:
+  - Rejected with a clear validation message
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043508-ep-cmp
+- id: TC-CMP-AI-001-03
+  title: Title length bva 10 characters (allowed 10-100)
+  module: CMP
+  story: US-CMP-001
+  requirements:
+  - US-CMP-001-AC1
+  type: Functional
+  technique: BVA
+  polarity: Edge
+  priority: P1
+  steps:
+  - Set Title to 10 characters
+  - Perform the action
+  expected_results:
+  - Accepted
+  automation: Automated
+  source: rules
+  status: Approved
+  script: tests/unit/test_complaint_services.py::test_title_length_bva
+  approved_in: 20261212-043508-ep-cmp
+- id: TC-CMP-AI-001-04
+  title: Title length bva 100 characters (allowed 10-100)
+  module: CMP
+  story: US-CMP-001
+  requirements:
+  - US-CMP-001-AC1
+  type: Functional
+  technique: BVA
+  polarity: Edge
+  priority: P1
+  steps:
+  - Set Title to 100 characters
+  - Perform the action
+  expected_results:
+  - Accepted
+  automation: Automated
+  source: rules
+  status: Approved
+  script: tests/unit/test_complaint_services.py::test_title_length_bva
+  approved_in: 20261212-043508-ep-cmp
+- id: TC-CMP-AI-001-05
+  title: Title length bva 101 characters (allowed 10-100)
+  module: CMP
+  story: US-CMP-001
+  requirements:
+  - US-CMP-001-AC1
+  type: Functional
+  technique: BVA
+  polarity: Negative
+  priority: P1
+  steps:
+  - Set Title to 101 characters
+  - Perform the action
+  expected_results:
+  - Rejected with a clear validation message
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043508-ep-cmp
+- id: TC-CMP-AI-001-06
+  title: Description length bva 29 characters (allowed 30-2000)
+  module: CMP
+  story: US-CMP-001
+  requirements:
+  - US-CMP-001-AC1
+  type: Functional
+  technique: BVA
+  polarity: Negative
+  priority: P1
+  steps:
+  - Set description to 29 characters
+  - Perform the action
+  expected_results:
+  - Rejected with a clear validation message
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043508-ep-cmp
+- id: TC-CMP-AI-001-07
+  title: Description length bva 30 characters (allowed 30-2000)
+  module: CMP
+  story: US-CMP-001
+  requirements:
+  - US-CMP-001-AC1
+  type: Functional
+  technique: BVA
+  polarity: Edge
+  priority: P1
+  steps:
+  - Set description to 30 characters
+  - Perform the action
+  expected_results:
+  - Accepted
+  automation: Automated
+  source: rules
+  status: Approved
+  script: tests/unit/test_complaint_services.py::test_description_length_bva
+  approved_in: 20261212-043508-ep-cmp
+- id: TC-CMP-AI-001-08
+  title: Description length bva 2000 characters (allowed 30-2000)
+  module: CMP
+  story: US-CMP-001
+  requirements:
+  - US-CMP-001-AC1
+  type: Functional
+  technique: BVA
+  polarity: Edge
+  priority: P1
+  steps:
+  - Set description to 2000 characters
+  - Perform the action
+  expected_results:
+  - Accepted
+  automation: Automated
+  source: rules
+  status: Approved
+  script: tests/unit/test_complaint_services.py::test_description_length_bva
+  approved_in: 20261212-043508-ep-cmp
+- id: TC-CMP-AI-001-09
+  title: Description length bva 2001 characters (allowed 30-2000)
+  module: CMP
+  story: US-CMP-001
+  requirements:
+  - US-CMP-001-AC1
+  type: Functional
+  technique: BVA
+  polarity: Negative
+  priority: P1
+  steps:
+  - Set description to 2001 characters
+  - Perform the action
+  expected_results:
+  - Rejected with a clear validation message
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043508-ep-cmp
+- id: TC-CMP-AI-001-10
+  title: Location length bva 2 characters (allowed 3-100)
+  module: CMP
+  story: US-CMP-001
+  requirements:
+  - US-CMP-001-AC1
+  type: Functional
+  technique: BVA
+  polarity: Negative
+  priority: P1
+  steps:
+  - Set location to 2 characters
+  - Perform the action
+  expected_results:
+  - Rejected with a clear validation message
+  automation: Automated
+  source: rules
+  status: Approved
+  script: tests/unit/test_complaint_services.py::test_location_optional_bva
+  approved_in: 20261212-043508-ep-cmp
+- id: TC-CMP-AI-001-11
+  title: Location length bva 3 characters (allowed 3-100)
+  module: CMP
+  story: US-CMP-001
+  requirements:
+  - US-CMP-001-AC1
+  type: Functional
+  technique: BVA
+  polarity: Edge
+  priority: P1
+  steps:
+  - Set location to 3 characters
+  - Perform the action
+  expected_results:
+  - Accepted
+  automation: Automated
+  source: rules
+  status: Approved
+  script: tests/unit/test_complaint_services.py::test_location_optional_bva
+  approved_in: 20261212-043508-ep-cmp
+- id: TC-CMP-AI-001-12
+  title: Location length bva 100 characters (allowed 3-100)
+  module: CMP
+  story: US-CMP-001
+  requirements:
+  - US-CMP-001-AC1
+  type: Functional
+  technique: BVA
+  polarity: Edge
+  priority: P1
+  steps:
+  - Set location to 100 characters
+  - Perform the action
+  expected_results:
+  - Accepted
+  automation: Automated
+  source: rules
+  status: Approved
+  script: tests/unit/test_complaint_services.py::test_location_optional_bva
+  approved_in: 20261212-043508-ep-cmp
+- id: TC-CMP-AI-001-13
+  title: Location length bva 101 characters (allowed 3-100)
+  module: CMP
+  story: US-CMP-001
+  requirements:
+  - US-CMP-001-AC1
+  type: Functional
+  technique: BVA
+  polarity: Negative
+  priority: P1
+  steps:
+  - Set location to 101 characters
+  - Perform the action
+  expected_results:
+  - Rejected with a clear validation message
+  automation: Automated
+  source: rules
+  status: Approved
+  script: tests/unit/test_complaint_services.py::test_location_optional_bva
+  approved_in: 20261212-043508-ep-cmp
+- id: TC-CMP-AI-001-14
+  title: 'Valid case: Student can choose Low, Medium or High; only staff can set Critical'
+  module: CMP
+  story: US-CMP-001
+  requirements:
+  - US-CMP-001-AC2
+  type: Functional
+  technique: EP
+  polarity: Positive
+  priority: P1
+  steps:
+  - Prepare data that satisfies the rule
+  - Perform the action
+  expected_results:
+  - 'Accepted: Student can choose Low, Medium or High; only staff can set Critical'
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043508-ep-cmp
+- id: TC-CMP-AI-001-15
+  title: 'Unauthorised role is refused: Student can choose Low, Medium or High; only
+    staff can set Critical'
+  module: CMP
+  story: US-CMP-001
+  requirements:
+  - US-CMP-001-AC2
+  type: Functional
+  technique: DT
+  polarity: Negative
+  priority: P1
+  steps:
+  - Log in as a role the rule excludes
+  - Attempt the action
+  expected_results:
+  - HTTP 403 or 404; nothing changes; no data leaks
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043508-ep-cmp
+- id: TC-CMP-AI-001-16
+  title: 'Valid case: At most 5 open complaints per student'
+  module: CMP
+  story: US-CMP-001
+  requirements:
+  - US-CMP-001-AC3
+  type: Functional
+  technique: EP
+  polarity: Positive
+  priority: P1
+  steps:
+  - Prepare data that satisfies the rule
+  - Perform the action
+  expected_results:
+  - 'Accepted: At most 5 open complaints per student'
+  automation: Automated
+  source: rules
+  status: Approved
+  script: tests/e2e/specs/test_complaints.py::test_student_blocked_from_queue
+  approved_in: 20261212-043508-ep-cmp
+- id: TC-CMP-AI-001-17
+  title: 'Limit reached: 5 open complaints per student'
+  module: CMP
+  story: US-CMP-001
+  requirements:
+  - US-CMP-001-AC3
+  type: Functional
+  technique: BVA
+  polarity: Edge
+  priority: P1
+  steps:
+  - Use exactly 5 open complaints per student
+  expected_results:
+  - Accepted
+  automation: Automated
+  source: rules
+  status: Approved
+  script: tests/unit/test_complaint_services.py::test_open_complaint_limit
+  approved_in: 20261212-043508-ep-cmp
+- id: TC-CMP-AI-001-18
+  title: 'Limit exceeded: 6 open complaints per student'
+  module: CMP
+  story: US-CMP-001
+  requirements:
+  - US-CMP-001-AC3
+  type: Functional
+  technique: BVA
+  polarity: Negative
+  priority: P1
+  steps:
+  - Use 6 open complaints per student
+  expected_results:
+  - Rejected with a clear message
+  automation: Automated
+  source: rules
+  status: Approved
+  script: tests/unit/test_complaint_services.py::test_open_complaint_limit
+  approved_in: 20261212-043508-ep-cmp
+- id: TC-CMP-AI-001-19
+  title: 'Valid case: Reference number CMP-YYYY-NNNNNN; routed to the category''s
+    department'
+  module: CMP
+  story: US-CMP-001
+  requirements:
+  - US-CMP-001-AC4
+  type: Functional
+  technique: EP
+  polarity: Positive
+  priority: P1
+  steps:
+  - Prepare data that satisfies the rule
+  - Perform the action
+  expected_results:
+  - 'Accepted: Reference number CMP-YYYY-NNNNNN; routed to the category''s department'
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043508-ep-cmp
+- id: TC-CMP-AI-001-20
+  title: 'Invalid case: Reference number CMP-YYYY-NNNNNN; routed to the category''s
+    department'
+  module: CMP
+  story: US-CMP-001
+  requirements:
+  - US-CMP-001-AC4
+  type: Functional
+  technique: EP
+  polarity: Negative
+  priority: P1
+  steps:
+  - Prepare data that breaks the rule
+  - Perform the action
+  expected_results:
+  - Rejected; clear message; no partial save
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043508-ep-cmp
+- id: TC-CMP-AI-001-21
+  title: 'Main flow: Student submits a complaint'
+  module: CMP
+  story: US-CMP-001
+  requirements:
+  - US-CMP-001-AC1
+  - US-CMP-001-AC2
+  - US-CMP-001-AC3
+  - US-CMP-001-AC4
+  type: End-to-end
+  technique: UC
+  polarity: Positive
+  priority: P1
+  steps:
+  - Log in as the story's user
+  - As a student, I want to submit a complaint with a category and priority, so that
+    the right department fixes it.
+  expected_results:
+  - The goal in the story is reached
+  - Notifications and history are recorded
+  automation: Automated
+  source: rules
+  status: Approved
+  script: tests/e2e/specs/test_complaints.py::test_full_complaint_lifecycle
+  approved_in: 20261212-043508-ep-cmp
+- id: TC-CMP-AI-002-01
+  title: 'Valid case: Up to 3 files, JPG/PNG/PDF, 5 MB each'
+  module: CMP
+  story: US-CMP-002
+  requirements:
+  - US-CMP-002-AC1
+  type: Functional
+  technique: EP
+  polarity: Positive
+  priority: P2
+  steps:
+  - Prepare data that satisfies the rule
+  - Perform the action
+  expected_results:
+  - 'Accepted: Up to 3 files, JPG/PNG/PDF, 5 MB each'
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043508-ep-cmp
+- id: TC-CMP-AI-002-02
+  title: 'Limit reached: 3 files'
+  module: CMP
+  story: US-CMP-002
+  requirements:
+  - US-CMP-002-AC1
+  type: Functional
+  technique: BVA
+  polarity: Edge
+  priority: P2
+  steps:
+  - Use exactly 3 files
+  expected_results:
+  - Accepted
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043508-ep-cmp
+- id: TC-CMP-AI-002-03
+  title: 'Limit exceeded: 4 files'
+  module: CMP
+  story: US-CMP-002
+  requirements:
+  - US-CMP-002-AC1
+  type: Functional
+  technique: BVA
+  polarity: Negative
+  priority: P2
+  steps:
+  - Use 4 files
+  expected_results:
+  - Rejected with a clear message
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043508-ep-cmp
+- id: TC-CMP-AI-002-04
+  title: 'Valid case: File content must match its type; other files are refused (415/413)'
+  module: CMP
+  story: US-CMP-002
+  requirements:
+  - US-CMP-002-AC2
+  type: Functional
+  technique: EP
+  polarity: Positive
+  priority: P2
+  steps:
+  - Prepare data that satisfies the rule
+  - Perform the action
+  expected_results:
+  - 'Accepted: File content must match its type; other files are refused (415/413)'
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043508-ep-cmp
+- id: TC-CMP-AI-002-05
+  title: 'Unauthorised role is refused: File content must match its type; other files
+    are refused (415/413)'
+  module: CMP
+  story: US-CMP-002
+  requirements:
+  - US-CMP-002-AC2
+  type: Functional
+  technique: DT
+  polarity: Negative
+  priority: P2
+  steps:
+  - Log in as a role the rule excludes
+  - Attempt the action
+  expected_results:
+  - HTTP 403 or 404; nothing changes; no data leaks
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043508-ep-cmp
+- id: TC-CMP-AI-002-06
+  title: 'Error contract: returns 415'
+  module: CMP
+  story: US-CMP-002
+  requirements:
+  - US-CMP-002-AC2
+  type: Functional
+  technique: EP
+  polarity: Negative
+  priority: P2
+  steps:
+  - Trigger the error condition through the API
+  expected_results:
+  - Response uses 415 with the standard error body
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043508-ep-cmp
+- id: TC-CMP-AI-002-07
+  title: 'Error contract: returns 413'
+  module: CMP
+  story: US-CMP-002
+  requirements:
+  - US-CMP-002-AC2
+  type: Functional
+  technique: EP
+  polarity: Negative
+  priority: P2
+  steps:
+  - Trigger the error condition through the API
+  expected_results:
+  - Response uses 413 with the standard error body
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043508-ep-cmp
+- id: TC-CMP-AI-002-08
+  title: 'Valid case: Only people who can see the complaint can download attachments'
+  module: CMP
+  story: US-CMP-002
+  requirements:
+  - US-CMP-002-AC3
+  type: Functional
+  technique: EP
+  polarity: Positive
+  priority: P2
+  steps:
+  - Prepare data that satisfies the rule
+  - Perform the action
+  expected_results:
+  - 'Accepted: Only people who can see the complaint can download attachments'
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043508-ep-cmp
+- id: TC-CMP-AI-002-09
+  title: 'Unauthorised role is refused: Only people who can see the complaint can
+    download attachments'
+  module: CMP
+  story: US-CMP-002
+  requirements:
+  - US-CMP-002-AC3
+  type: Functional
+  technique: DT
+  polarity: Negative
+  priority: P2
+  steps:
+  - Log in as a role the rule excludes
+  - Attempt the action
+  expected_results:
+  - HTTP 403 or 404; nothing changes; no data leaks
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043508-ep-cmp
+- id: TC-CMP-AI-002-10
+  title: 'Main flow: Student attaches photos or PDFs'
+  module: CMP
+  story: US-CMP-002
+  requirements:
+  - US-CMP-002-AC1
+  - US-CMP-002-AC2
+  - US-CMP-002-AC3
+  type: End-to-end
+  technique: UC
+  polarity: Positive
+  priority: P2
+  steps:
+  - Log in as the story's user
+  - As a student, I want to attach evidence, so that staff understand the problem.
+  expected_results:
+  - The goal in the story is reached
+  - Notifications and history are recorded
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043508-ep-cmp
+- id: TC-CMP-AI-003-01
+  title: 'Valid case: List with All / Open / Waiting for you / Closed tabs and search'
+  module: CMP
+  story: US-CMP-003
+  requirements:
+  - US-CMP-003-AC1
+  type: Functional
+  technique: EP
+  polarity: Positive
+  priority: P1
+  steps:
+  - Prepare data that satisfies the rule
+  - Perform the action
+  expected_results:
+  - 'Accepted: List with All / Open / Waiting for you / Closed tabs and search'
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043508-ep-cmp
+- id: TC-CMP-AI-003-02
+  title: 'Invalid case: List with All / Open / Waiting for you / Closed tabs and search'
+  module: CMP
+  story: US-CMP-003
+  requirements:
+  - US-CMP-003-AC1
+  type: Functional
+  technique: EP
+  polarity: Negative
+  priority: P1
+  steps:
+  - Prepare data that breaks the rule
+  - Perform the action
+  expected_results:
+  - Rejected; clear message; no partial save
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043508-ep-cmp
+- id: TC-CMP-AI-003-03
+  title: 'Valid case: Detail page shows timeline, comments, deadline progress and
+    resolution'
+  module: CMP
+  story: US-CMP-003
+  requirements:
+  - US-CMP-003-AC2
+  type: Functional
+  technique: EP
+  polarity: Positive
+  priority: P1
+  steps:
+  - Prepare data that satisfies the rule
+  - Perform the action
+  expected_results:
+  - 'Accepted: Detail page shows timeline, comments, deadline progress and resolution'
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043508-ep-cmp
+- id: TC-CMP-AI-003-04
+  title: 'Invalid case: Detail page shows timeline, comments, deadline progress and
+    resolution'
+  module: CMP
+  story: US-CMP-003
+  requirements:
+  - US-CMP-003-AC2
+  type: Functional
+  technique: EP
+  polarity: Negative
+  priority: P1
+  steps:
+  - Prepare data that breaks the rule
+  - Perform the action
+  expected_results:
+  - Rejected; clear message; no partial save
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043508-ep-cmp
+- id: TC-CMP-AI-003-05
+  title: 'Main flow: Student tracks own complaints'
+  module: CMP
+  story: US-CMP-003
+  requirements:
+  - US-CMP-003-AC1
+  - US-CMP-003-AC2
+  type: End-to-end
+  technique: UC
+  polarity: Positive
+  priority: P1
+  steps:
+  - Log in as the story's user
+  - As a student, I want to see my complaints with their status and timeline, so that
+    I know what is happening.
+  expected_results:
+  - The goal in the story is reached
+  - Notifications and history are recorded
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043508-ep-cmp
+- id: TC-CMP-AI-004-01
+  title: 'Valid case: Assignee must be active staff of the department; least busy
+    shown first'
+  module: CMP
+  story: US-CMP-004
+  requirements:
+  - US-CMP-004-AC1
+  type: Functional
+  technique: EP
+  polarity: Positive
+  priority: P1
+  steps:
+  - Prepare data that satisfies the rule
+  - Perform the action
+  expected_results:
+  - 'Accepted: Assignee must be active staff of the department; least busy shown first'
+  automation: Automated
+  source: rules
+  status: Approved
+  script: tests/unit/test_complaint_transitions.py::test_assignee_must_be_active_staff_of_department
+  approved_in: 20261212-043508-ep-cmp
+- id: TC-CMP-AI-004-02
+  title: 'Invalid case: Assignee must be active staff of the department; least busy
+    shown first'
+  module: CMP
+  story: US-CMP-004
+  requirements:
+  - US-CMP-004-AC1
+  type: Functional
+  technique: EP
+  polarity: Negative
+  priority: P1
+  steps:
+  - Prepare data that breaks the rule
+  - Perform the action
+  expected_results:
+  - Rejected; clear message; no partial save
+  automation: Automated
+  source: rules
+  status: Approved
+  script: tests/unit/test_complaint_transitions.py::test_assignee_must_be_active_staff_of_department
+  approved_in: 20261212-043508-ep-cmp
+- id: TC-CMP-AI-004-03
+  title: 'Valid case: Reassign needs a different person; reject needs a 10-500 character
+    reason'
+  module: CMP
+  story: US-CMP-004
+  requirements:
+  - US-CMP-004-AC2
+  type: Functional
+  technique: EP
+  polarity: Positive
+  priority: P1
+  steps:
+  - Prepare data that satisfies the rule
+  - Perform the action
+  expected_results:
+  - 'Accepted: Reassign needs a different person; reject needs a 10-500 character
+    reason'
+  automation: Automated
+  source: rules
+  status: Approved
+  script: tests/unit/test_complaint_transitions.py::test_reassign_needs_a_different_person
+  approved_in: 20261212-043508-ep-cmp
+- id: TC-CMP-AI-004-04
+  title: Reject needs a length bva 9 character (allowed 10-500)
+  module: CMP
+  story: US-CMP-004
+  requirements:
+  - US-CMP-004-AC2
+  type: Functional
+  technique: BVA
+  polarity: Negative
+  priority: P1
+  steps:
+  - Set reject needs a to 9 character
+  - Perform the action
+  expected_results:
+  - Rejected with a clear validation message
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043508-ep-cmp
+- id: TC-CMP-AI-004-05
+  title: Reject needs a length bva 10 character (allowed 10-500)
+  module: CMP
+  story: US-CMP-004
+  requirements:
+  - US-CMP-004-AC2
+  type: Functional
+  technique: BVA
+  polarity: Edge
+  priority: P1
+  steps:
+  - Set reject needs a to 10 character
+  - Perform the action
+  expected_results:
+  - Accepted
+  automation: Automated
+  source: rules
+  status: Approved
+  script: tests/unit/test_complaint_transitions.py::test_reject_reason_bva
+  approved_in: 20261212-043508-ep-cmp
+- id: TC-CMP-AI-004-06
+  title: Reject needs a length bva 500 character (allowed 10-500)
+  module: CMP
+  story: US-CMP-004
+  requirements:
+  - US-CMP-004-AC2
+  type: Functional
+  technique: BVA
+  polarity: Edge
+  priority: P1
+  steps:
+  - Set reject needs a to 500 character
+  - Perform the action
+  expected_results:
+  - Accepted
+  automation: Automated
+  source: rules
+  status: Approved
+  script: tests/unit/test_complaint_transitions.py::test_reject_reason_bva
+  approved_in: 20261212-043508-ep-cmp
+- id: TC-CMP-AI-004-07
+  title: Reject needs a length bva 501 character (allowed 10-500)
+  module: CMP
+  story: US-CMP-004
+  requirements:
+  - US-CMP-004-AC2
+  type: Functional
+  technique: BVA
+  polarity: Negative
+  priority: P1
+  steps:
+  - Set reject needs a to 501 character
+  - Perform the action
+  expected_results:
+  - Rejected with a clear validation message
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043508-ep-cmp
+- id: TC-CMP-AI-004-08
+  title: 'Valid case: Heads of other departments cannot act'
+  module: CMP
+  story: US-CMP-004
+  requirements:
+  - US-CMP-004-AC3
+  type: Functional
+  technique: EP
+  polarity: Positive
+  priority: P1
+  steps:
+  - Prepare data that satisfies the rule
+  - Perform the action
+  expected_results:
+  - 'Accepted: Heads of other departments cannot act'
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043508-ep-cmp
+- id: TC-CMP-AI-004-09
+  title: 'Unauthorised role is refused: Heads of other departments cannot act'
+  module: CMP
+  story: US-CMP-004
+  requirements:
+  - US-CMP-004-AC3
+  type: Functional
+  technique: DT
+  polarity: Negative
+  priority: P1
+  steps:
+  - Log in as a role the rule excludes
+  - Attempt the action
+  expected_results:
+  - HTTP 403 or 404; nothing changes; no data leaks
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043508-ep-cmp
+- id: TC-CMP-AI-004-10
+  title: 'Main flow: Department head assigns, reassigns or rejects complaints'
+  module: CMP
+  story: US-CMP-004
+  requirements:
+  - US-CMP-004-AC1
+  - US-CMP-004-AC2
+  - US-CMP-004-AC3
+  type: End-to-end
+  technique: UC
+  polarity: Positive
+  priority: P1
+  steps:
+  - Log in as the story's user
+  - As a department head, I want to route each new complaint to the right staff member,
+    so that work is shared fairly.
+  expected_results:
+  - The goal in the story is reached
+  - Notifications and history are recorded
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043508-ep-cmp
+- id: TC-CMP-AI-005-01
+  title: 'Valid case: Only the assignee can move the work'
+  module: CMP
+  story: US-CMP-005
+  requirements:
+  - US-CMP-005-AC1
+  type: Functional
+  technique: EP
+  polarity: Positive
+  priority: P1
+  steps:
+  - Prepare data that satisfies the rule
+  - Perform the action
+  expected_results:
+  - 'Accepted: Only the assignee can move the work'
+  automation: Automated
+  source: rules
+  status: Approved
+  script: tests/unit/test_complaint_transitions.py::test_only_assignee_moves_work
+  approved_in: 20261212-043508-ep-cmp
+- id: TC-CMP-AI-005-02
+  title: 'Unauthorised role is refused: Only the assignee can move the work'
+  module: CMP
+  story: US-CMP-005
+  requirements:
+  - US-CMP-005-AC1
+  type: Functional
+  technique: DT
+  polarity: Negative
+  priority: P1
+  steps:
+  - Log in as a role the rule excludes
+  - Attempt the action
+  expected_results:
+  - HTTP 403 or 404; nothing changes; no data leaks
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043508-ep-cmp
+- id: TC-CMP-AI-005-03
+  title: 'Valid case: On hold needs a reason and pauses the deadline clock'
+  module: CMP
+  story: US-CMP-005
+  requirements:
+  - US-CMP-005-AC2
+  type: Functional
+  technique: EP
+  polarity: Positive
+  priority: P1
+  steps:
+  - Prepare data that satisfies the rule
+  - Perform the action
+  expected_results:
+  - 'Accepted: On hold needs a reason and pauses the deadline clock'
+  automation: Automated
+  source: rules
+  status: Approved
+  script: tests/unit/test_complaint_transitions.py::test_on_hold_pauses_the_clock
+  approved_in: 20261212-043508-ep-cmp
+- id: TC-CMP-AI-005-04
+  title: 'Illegal state change is refused: On hold needs a reason and pauses the deadline
+    clock'
+  module: CMP
+  story: US-CMP-005
+  requirements:
+  - US-CMP-005-AC2
+  type: Functional
+  technique: ST
+  polarity: Negative
+  priority: P1
+  steps:
+  - Put the item in a status where the move is not allowed
+  - Attempt the move
+  expected_results:
+  - HTTP 409 INVALID_TRANSITION; status unchanged; history unchanged
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043508-ep-cmp
+- id: TC-CMP-AI-005-05
+  title: 'Invalid case: On hold needs a reason and pauses the deadline clock'
+  module: CMP
+  story: US-CMP-005
+  requirements:
+  - US-CMP-005-AC2
+  type: Functional
+  technique: EP
+  polarity: Negative
+  priority: P1
+  steps:
+  - Prepare data that breaks the rule
+  - Perform the action
+  expected_results:
+  - Rejected; clear message; no partial save
+  automation: Automated
+  source: rules
+  status: Approved
+  script: tests/unit/test_complaint_transitions.py::test_on_hold_pauses_the_clock
+  approved_in: 20261212-043508-ep-cmp
+- id: TC-CMP-AI-005-06
+  title: 'Valid case: Resolve needs a 20-1000 character resolution note'
+  module: CMP
+  story: US-CMP-005
+  requirements:
+  - US-CMP-005-AC3
+  type: Functional
+  technique: EP
+  polarity: Positive
+  priority: P1
+  steps:
+  - Prepare data that satisfies the rule
+  - Perform the action
+  expected_results:
+  - 'Accepted: Resolve needs a 20-1000 character resolution note'
+  automation: Automated
+  source: rules
+  status: Approved
+  script: tests/unit/test_complaint_transitions.py::test_resolution_note_bva
+  approved_in: 20261212-043508-ep-cmp
+- id: TC-CMP-AI-005-07
+  title: Resolve needs a length bva 19 character (allowed 20-1000)
+  module: CMP
+  story: US-CMP-005
+  requirements:
+  - US-CMP-005-AC3
+  type: Functional
+  technique: BVA
+  polarity: Negative
+  priority: P1
+  steps:
+  - Set Resolve needs a to 19 character
+  - Perform the action
+  expected_results:
+  - Rejected with a clear validation message
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043508-ep-cmp
+- id: TC-CMP-AI-005-08
+  title: Resolve needs a length bva 20 character (allowed 20-1000)
+  module: CMP
+  story: US-CMP-005
+  requirements:
+  - US-CMP-005-AC3
+  type: Functional
+  technique: BVA
+  polarity: Edge
+  priority: P1
+  steps:
+  - Set Resolve needs a to 20 character
+  - Perform the action
+  expected_results:
+  - Accepted
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043508-ep-cmp
+- id: TC-CMP-AI-005-09
+  title: Resolve needs a length bva 1000 character (allowed 20-1000)
+  module: CMP
+  story: US-CMP-005
+  requirements:
+  - US-CMP-005-AC3
+  type: Functional
+  technique: BVA
+  polarity: Edge
+  priority: P1
+  steps:
+  - Set Resolve needs a to 1000 character
+  - Perform the action
+  expected_results:
+  - Accepted
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043508-ep-cmp
+- id: TC-CMP-AI-005-10
+  title: Resolve needs a length bva 1001 character (allowed 20-1000)
+  module: CMP
+  story: US-CMP-005
+  requirements:
+  - US-CMP-005-AC3
+  type: Functional
+  technique: BVA
+  polarity: Negative
+  priority: P1
+  steps:
+  - Set Resolve needs a to 1001 character
+  - Perform the action
+  expected_results:
+  - Rejected with a clear validation message
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043508-ep-cmp
+- id: TC-CMP-AI-005-11
+  title: 'Illegal state change is refused: Resolve needs a 20-1000 character resolution
+    note'
+  module: CMP
+  story: US-CMP-005
+  requirements:
+  - US-CMP-005-AC3
+  type: Functional
+  technique: ST
+  polarity: Negative
+  priority: P1
+  steps:
+  - Put the item in a status where the move is not allowed
+  - Attempt the move
+  expected_results:
+  - HTTP 409 INVALID_TRANSITION; status unchanged; history unchanged
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043508-ep-cmp
+- id: TC-CMP-AI-005-12
+  title: 'Valid case: Any move not in the workflow table returns 409 INVALID_TRANSITION'
+  module: CMP
+  story: US-CMP-005
+  requirements:
+  - US-CMP-005-AC4
+  type: Functional
+  technique: EP
+  polarity: Positive
+  priority: P1
+  steps:
+  - Prepare data that satisfies the rule
+  - Perform the action
+  expected_results:
+  - 'Accepted: Any move not in the workflow table returns 409 INVALID_TRANSITION'
+  automation: Automated
+  source: rules
+  status: Approved
+  script: tests/unit/test_complaint_transitions.py::test_illegal_transitions
+  approved_in: 20261212-043508-ep-cmp
+- id: TC-CMP-AI-005-13
+  title: 'Illegal state change is refused: Any move not in the workflow table returns
+    409 INVALID_TRANSITION'
+  module: CMP
+  story: US-CMP-005
+  requirements:
+  - US-CMP-005-AC4
+  type: Functional
+  technique: ST
+  polarity: Negative
+  priority: P1
+  steps:
+  - Put the item in a status where the move is not allowed
+  - Attempt the move
+  expected_results:
+  - HTTP 409 INVALID_TRANSITION; status unchanged; history unchanged
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043508-ep-cmp
+- id: TC-CMP-AI-005-14
+  title: 'Error contract: returns 409'
+  module: CMP
+  story: US-CMP-005
+  requirements:
+  - US-CMP-005-AC4
+  type: Functional
+  technique: EP
+  polarity: Negative
+  priority: P1
+  steps:
+  - Trigger the error condition through the API
+  expected_results:
+  - Response uses 409 with the standard error body
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043508-ep-cmp
+- id: TC-CMP-AI-005-15
+  title: 'Error contract: returns INVALID_TRANSITION'
+  module: CMP
+  story: US-CMP-005
+  requirements:
+  - US-CMP-005-AC4
+  type: Functional
+  technique: EP
+  polarity: Negative
+  priority: P1
+  steps:
+  - Trigger the error condition through the API
+  expected_results:
+  - Response uses INVALID_TRANSITION with the standard error body
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043508-ep-cmp
+- id: TC-CMP-AI-005-16
+  title: 'Invalid case: Any move not in the workflow table returns 409 INVALID_TRANSITION'
+  module: CMP
+  story: US-CMP-005
+  requirements:
+  - US-CMP-005-AC4
+  type: Functional
+  technique: EP
+  polarity: Negative
+  priority: P1
+  steps:
+  - Prepare data that breaks the rule
+  - Perform the action
+  expected_results:
+  - Rejected; clear message; no partial save
+  automation: Automated
+  source: rules
+  status: Approved
+  script: tests/unit/test_complaint_transitions.py::test_illegal_transitions
+  approved_in: 20261212-043508-ep-cmp
+- id: TC-CMP-AI-005-17
+  title: 'Main flow: Staff work on and resolve complaints'
+  module: CMP
+  story: US-CMP-005
+  requirements:
+  - US-CMP-005-AC1
+  - US-CMP-005-AC2
+  - US-CMP-005-AC3
+  - US-CMP-005-AC4
+  type: End-to-end
+  technique: UC
+  polarity: Positive
+  priority: P1
+  steps:
+  - Log in as the story's user
+  - As staff, I want to start, pause and resolve my complaints, so that students see
+    progress.
+  expected_results:
+  - The goal in the story is reached
+  - Notifications and history are recorded
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043508-ep-cmp
+- id: TC-CMP-AI-006-01
+  title: 'Valid case: Rating 1-5 with optional feedback up to 500 characters'
+  module: CMP
+  story: US-CMP-006
+  requirements:
+  - US-CMP-006-AC1
+  type: Functional
+  technique: EP
+  polarity: Positive
+  priority: P1
+  steps:
+  - Prepare data that satisfies the rule
+  - Perform the action
+  expected_results:
+  - 'Accepted: Rating 1-5 with optional feedback up to 500 characters'
+  automation: Automated
+  source: rules
+  status: Approved
+  script: tests/unit/test_complaint_transitions.py::test_rating_bva
+  approved_in: 20261212-043508-ep-cmp
+- id: TC-CMP-AI-006-02
+  title: Rating length bva 0 with (allowed 1-5)
+  module: CMP
+  story: US-CMP-006
+  requirements:
+  - US-CMP-006-AC1
+  type: Functional
+  technique: BVA
+  polarity: Negative
+  priority: P1
+  steps:
+  - Set Rating to 0 with
+  - Perform the action
+  expected_results:
+  - Rejected with a clear validation message
+  automation: Automated
+  source: rules
+  status: Approved
+  script: tests/unit/test_complaint_transitions.py::test_rating_bva
+  approved_in: 20261212-043508-ep-cmp
+- id: TC-CMP-AI-006-03
+  title: Rating length bva 1 with (allowed 1-5)
+  module: CMP
+  story: US-CMP-006
+  requirements:
+  - US-CMP-006-AC1
+  type: Functional
+  technique: BVA
+  polarity: Edge
+  priority: P1
+  steps:
+  - Set Rating to 1 with
+  - Perform the action
+  expected_results:
+  - Accepted
+  automation: Automated
+  source: rules
+  status: Approved
+  script: tests/unit/test_complaint_transitions.py::test_rating_bva
+  approved_in: 20261212-043508-ep-cmp
+- id: TC-CMP-AI-006-04
+  title: Rating length bva 5 with (allowed 1-5)
+  module: CMP
+  story: US-CMP-006
+  requirements:
+  - US-CMP-006-AC1
+  type: Functional
+  technique: BVA
+  polarity: Edge
+  priority: P1
+  steps:
+  - Set Rating to 5 with
+  - Perform the action
+  expected_results:
+  - Accepted
+  automation: Automated
+  source: rules
+  status: Approved
+  script: tests/unit/test_complaint_transitions.py::test_rating_bva
+  approved_in: 20261212-043508-ep-cmp
+- id: TC-CMP-AI-006-05
+  title: Rating length bva 6 with (allowed 1-5)
+  module: CMP
+  story: US-CMP-006
+  requirements:
+  - US-CMP-006-AC1
+  type: Functional
+  technique: BVA
+  polarity: Negative
+  priority: P1
+  steps:
+  - Set Rating to 6 with
+  - Perform the action
+  expected_results:
+  - Rejected with a clear validation message
+  automation: Automated
+  source: rules
+  status: Approved
+  script: tests/unit/test_complaint_transitions.py::test_rating_bva
+  approved_in: 20261212-043508-ep-cmp
+- id: TC-CMP-AI-006-06
+  title: 'Limit reached: 500 characters'
+  module: CMP
+  story: US-CMP-006
+  requirements:
+  - US-CMP-006-AC1
+  type: Functional
+  technique: BVA
+  polarity: Edge
+  priority: P1
+  steps:
+  - Use exactly 500 characters
+  expected_results:
+  - Accepted
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043508-ep-cmp
+- id: TC-CMP-AI-006-07
+  title: 'Limit exceeded: 501 characters'
+  module: CMP
+  story: US-CMP-006
+  requirements:
+  - US-CMP-006-AC1
+  type: Functional
+  technique: BVA
+  polarity: Negative
+  priority: P1
+  steps:
+  - Use 501 characters
+  expected_results:
+  - Rejected with a clear message
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043508-ep-cmp
+- id: TC-CMP-AI-006-08
+  title: 'Valid case: Reopen within 7 days of resolution, at most twice, reason required'
+  module: CMP
+  story: US-CMP-006
+  requirements:
+  - US-CMP-006-AC2
+  type: Functional
+  technique: EP
+  polarity: Positive
+  priority: P1
+  steps:
+  - Prepare data that satisfies the rule
+  - Perform the action
+  expected_results:
+  - 'Accepted: Reopen within 7 days of resolution, at most twice, reason required'
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043508-ep-cmp
+- id: TC-CMP-AI-006-09
+  title: 'Inside the window: 7 days minus 1 minute'
+  module: CMP
+  story: US-CMP-006
+  requirements:
+  - US-CMP-006-AC2
+  type: Functional
+  technique: BVA
+  polarity: Edge
+  priority: P1
+  steps:
+  - Set the clock to just inside 7 days
+  - Perform the action
+  expected_results:
+  - Allowed
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043508-ep-cmp
+- id: TC-CMP-AI-006-10
+  title: 'Outside the window: 7 days plus 1 minute'
+  module: CMP
+  story: US-CMP-006
+  requirements:
+  - US-CMP-006-AC2
+  type: Functional
+  technique: BVA
+  polarity: Negative
+  priority: P1
+  steps:
+  - Set the clock to just after 7 days
+  - Perform the action
+  expected_results:
+  - Refused
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043508-ep-cmp
+- id: TC-CMP-AI-006-11
+  title: 'Illegal state change is refused: Reopen within 7 days of resolution, at
+    most twice, reason required'
+  module: CMP
+  story: US-CMP-006
+  requirements:
+  - US-CMP-006-AC2
+  type: Functional
+  technique: ST
+  polarity: Negative
+  priority: P1
+  steps:
+  - Put the item in a status where the move is not allowed
+  - Attempt the move
+  expected_results:
+  - HTTP 409 INVALID_TRANSITION; status unchanged; history unchanged
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043508-ep-cmp
+- id: TC-CMP-AI-006-12
+  title: 'Invalid case: Reopen within 7 days of resolution, at most twice, reason
+    required'
+  module: CMP
+  story: US-CMP-006
+  requirements:
+  - US-CMP-006-AC2
+  type: Functional
+  technique: EP
+  polarity: Negative
+  priority: P1
+  steps:
+  - Prepare data that breaks the rule
+  - Perform the action
+  expected_results:
+  - Rejected; clear message; no partial save
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043508-ep-cmp
+- id: TC-CMP-AI-006-13
+  title: 'Valid case: Withdraw only before assignment'
+  module: CMP
+  story: US-CMP-006
+  requirements:
+  - US-CMP-006-AC3
+  type: Functional
+  technique: EP
+  polarity: Positive
+  priority: P1
+  steps:
+  - Prepare data that satisfies the rule
+  - Perform the action
+  expected_results:
+  - 'Accepted: Withdraw only before assignment'
+  automation: Automated
+  source: rules
+  status: Approved
+  script: tests/unit/test_complaint_transitions.py::test_student_can_withdraw_before_assignment
+  approved_in: 20261212-043508-ep-cmp
+- id: TC-CMP-AI-006-14
+  title: 'Unauthorised role is refused: Withdraw only before assignment'
+  module: CMP
+  story: US-CMP-006
+  requirements:
+  - US-CMP-006-AC3
+  type: Functional
+  technique: DT
+  polarity: Negative
+  priority: P1
+  steps:
+  - Log in as a role the rule excludes
+  - Attempt the action
+  expected_results:
+  - HTTP 403 or 404; nothing changes; no data leaks
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043508-ep-cmp
+- id: TC-CMP-AI-006-15
+  title: 'Illegal state change is refused: Withdraw only before assignment'
+  module: CMP
+  story: US-CMP-006
+  requirements:
+  - US-CMP-006-AC3
+  type: Functional
+  technique: ST
+  polarity: Negative
+  priority: P1
+  steps:
+  - Put the item in a status where the move is not allowed
+  - Attempt the move
+  expected_results:
+  - HTTP 409 INVALID_TRANSITION; status unchanged; history unchanged
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043508-ep-cmp
+- id: TC-CMP-AI-006-16
+  title: 'Valid case: Resolved complaints close automatically after 3 days'
+  module: CMP
+  story: US-CMP-006
+  requirements:
+  - US-CMP-006-AC4
+  type: Functional
+  technique: EP
+  polarity: Positive
+  priority: P1
+  steps:
+  - Prepare data that satisfies the rule
+  - Perform the action
+  expected_results:
+  - 'Accepted: Resolved complaints close automatically after 3 days'
+  automation: Automated
+  source: rules
+  status: Approved
+  script: tests/unit/test_complaint_transitions.py::test_auto_close_after_three_days
+  approved_in: 20261212-043508-ep-cmp
+- id: TC-CMP-AI-006-17
+  title: 'Illegal state change is refused: Resolved complaints close automatically
+    after 3 days'
+  module: CMP
+  story: US-CMP-006
+  requirements:
+  - US-CMP-006-AC4
+  type: Functional
+  technique: ST
+  polarity: Negative
+  priority: P1
+  steps:
+  - Put the item in a status where the move is not allowed
+  - Attempt the move
+  expected_results:
+  - HTTP 409 INVALID_TRANSITION; status unchanged; history unchanged
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043508-ep-cmp
+- id: TC-CMP-AI-006-18
+  title: 'Invalid case: Resolved complaints close automatically after 3 days'
+  module: CMP
+  story: US-CMP-006
+  requirements:
+  - US-CMP-006-AC4
+  type: Functional
+  technique: EP
+  polarity: Negative
+  priority: P1
+  steps:
+  - Prepare data that breaks the rule
+  - Perform the action
+  expected_results:
+  - Rejected; clear message; no partial save
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043508-ep-cmp
+- id: TC-CMP-AI-006-19
+  title: 'Main flow: Student confirms, rates, reopens or withdraws'
+  module: CMP
+  story: US-CMP-006
+  requirements:
+  - US-CMP-006-AC1
+  - US-CMP-006-AC2
+  - US-CMP-006-AC3
+  - US-CMP-006-AC4
+  type: End-to-end
+  technique: UC
+  polarity: Positive
+  priority: P1
+  steps:
+  - Log in as the story's user
+  - As a student, I want to confirm a fix and rate it, or reopen it if it is not fixed.
+  expected_results:
+  - The goal in the story is reached
+  - Notifications and history are recorded
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043508-ep-cmp
+- id: TC-CMP-AI-007-01
+  title: 'Valid case: Comments 2-1000 characters'
+  module: CMP
+  story: US-CMP-007
+  requirements:
+  - US-CMP-007-AC1
+  type: Functional
+  technique: EP
+  polarity: Positive
+  priority: P2
+  steps:
+  - Prepare data that satisfies the rule
+  - Perform the action
+  expected_results:
+  - 'Accepted: Comments 2-1000 characters'
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043508-ep-cmp
+- id: TC-CMP-AI-007-02
+  title: Comments length bva 1 characters (allowed 2-1000)
+  module: CMP
+  story: US-CMP-007
+  requirements:
+  - US-CMP-007-AC1
+  type: Functional
+  technique: BVA
+  polarity: Negative
+  priority: P2
+  steps:
+  - Set Comments to 1 characters
+  - Perform the action
+  expected_results:
+  - Rejected with a clear validation message
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043508-ep-cmp
+- id: TC-CMP-AI-007-03
+  title: Comments length bva 2 characters (allowed 2-1000)
+  module: CMP
+  story: US-CMP-007
+  requirements:
+  - US-CMP-007-AC1
+  type: Functional
+  technique: BVA
+  polarity: Edge
+  priority: P2
+  steps:
+  - Set Comments to 2 characters
+  - Perform the action
+  expected_results:
+  - Accepted
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043508-ep-cmp
+- id: TC-CMP-AI-007-04
+  title: Comments length bva 1000 characters (allowed 2-1000)
+  module: CMP
+  story: US-CMP-007
+  requirements:
+  - US-CMP-007-AC1
+  type: Functional
+  technique: BVA
+  polarity: Edge
+  priority: P2
+  steps:
+  - Set Comments to 1000 characters
+  - Perform the action
+  expected_results:
+  - Accepted
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043508-ep-cmp
+- id: TC-CMP-AI-007-05
+  title: Comments length bva 1001 characters (allowed 2-1000)
+  module: CMP
+  story: US-CMP-007
+  requirements:
+  - US-CMP-007-AC1
+  type: Functional
+  technique: BVA
+  polarity: Negative
+  priority: P2
+  steps:
+  - Set Comments to 1001 characters
+  - Perform the action
+  expected_results:
+  - Rejected with a clear validation message
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043508-ep-cmp
+- id: TC-CMP-AI-007-06
+  title: 'Valid case: Internal notes are never shown to students'
+  module: CMP
+  story: US-CMP-007
+  requirements:
+  - US-CMP-007-AC2
+  type: Functional
+  technique: EP
+  polarity: Positive
+  priority: P2
+  steps:
+  - Prepare data that satisfies the rule
+  - Perform the action
+  expected_results:
+  - 'Accepted: Internal notes are never shown to students'
+  automation: Automated
+  source: rules
+  status: Approved
+  script: tests/api/test_complaints_api.py::test_comments_hide_internal_notes_from_students
+  approved_in: 20261212-043508-ep-cmp
+- id: TC-CMP-AI-007-07
+  title: 'Unauthorised role is refused: Internal notes are never shown to students'
+  module: CMP
+  story: US-CMP-007
+  requirements:
+  - US-CMP-007-AC2
+  type: Functional
+  technique: DT
+  polarity: Negative
+  priority: P2
+  steps:
+  - Log in as a role the rule excludes
+  - Attempt the action
+  expected_results:
+  - HTTP 403 or 404; nothing changes; no data leaks
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043508-ep-cmp
+- id: TC-CMP-AI-007-08
+  title: 'Main flow: Comments and internal staff notes'
+  module: CMP
+  story: US-CMP-007
+  requirements:
+  - US-CMP-007-AC1
+  - US-CMP-007-AC2
+  type: End-to-end
+  technique: UC
+  polarity: Positive
+  priority: P2
+  steps:
+  - Log in as the story's user
+  - As staff, I want to talk with the student and leave internal notes, so that context
+    is kept in one place.
+  expected_results:
+  - The goal in the story is reached
+  - Notifications and history are recorded
+  automation: Automated
+  source: rules
+  status: Approved
+  script: tests/api/test_complaints_api.py::test_comments_hide_internal_notes_from_students
+  approved_in: 20261212-043508-ep-cmp
+- id: TC-CMP-AI-008-01
+  title: 'Valid case: Harassment complaints are always confidential'
+  module: CMP
+  story: US-CMP-008
+  requirements:
+  - US-CMP-008-AC1
+  type: Functional
+  technique: EP
+  polarity: Positive
+  priority: P1
+  steps:
+  - Prepare data that satisfies the rule
+  - Perform the action
+  expected_results:
+  - 'Accepted: Harassment complaints are always confidential'
+  automation: Automated
+  source: rules
+  status: Approved
+  script: tests/unit/test_complaint_services.py::test_harassment_forced_confidential
+  approved_in: 20261212-043508-ep-cmp
+- id: TC-CMP-AI-008-02
+  title: 'Invalid case: Harassment complaints are always confidential'
+  module: CMP
+  story: US-CMP-008
+  requirements:
+  - US-CMP-008-AC1
+  type: Functional
+  technique: EP
+  polarity: Negative
+  priority: P1
+  steps:
+  - Prepare data that breaks the rule
+  - Perform the action
+  expected_results:
+  - Rejected; clear message; no partial save
+  automation: Automated
+  source: rules
+  status: Approved
+  script: tests/unit/test_complaint_services.py::test_harassment_forced_confidential
+  approved_in: 20261212-043508-ep-cmp
+- id: TC-CMP-AI-008-03
+  title: 'Valid case: Confidential complaints are visible only to the assignee, head
+    and admin'
+  module: CMP
+  story: US-CMP-008
+  requirements:
+  - US-CMP-008-AC2
+  type: Functional
+  technique: EP
+  polarity: Positive
+  priority: P1
+  steps:
+  - Prepare data that satisfies the rule
+  - Perform the action
+  expected_results:
+  - 'Accepted: Confidential complaints are visible only to the assignee, head and
+    admin'
+  automation: Automated
+  source: rules
+  status: Approved
+  script: tests/unit/test_complaint_transitions.py::test_only_head_or_admin_can_assign
+  approved_in: 20261212-043508-ep-cmp
+- id: TC-CMP-AI-008-04
+  title: 'Unauthorised role is refused: Confidential complaints are visible only to
+    the assignee, head and admin'
+  module: CMP
+  story: US-CMP-008
+  requirements:
+  - US-CMP-008-AC2
+  type: Functional
+  technique: DT
+  polarity: Negative
+  priority: P1
+  steps:
+  - Log in as a role the rule excludes
+  - Attempt the action
+  expected_results:
+  - HTTP 403 or 404; nothing changes; no data leaks
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043508-ep-cmp
+- id: TC-CMP-AI-008-05
+  title: 'Valid case: Anonymous hides the student''s name from staff; not allowed
+    for Accounts / Fees'
+  module: CMP
+  story: US-CMP-008
+  requirements:
+  - US-CMP-008-AC3
+  type: Functional
+  technique: EP
+  polarity: Positive
+  priority: P1
+  steps:
+  - Prepare data that satisfies the rule
+  - Perform the action
+  expected_results:
+  - 'Accepted: Anonymous hides the student''s name from staff; not allowed for Accounts
+    / Fees'
+  automation: Automated
+  source: rules
+  status: Approved
+  script: tests/unit/test_complaint_views.py::test_anonymous_complaint_hides_student_name
+  approved_in: 20261212-043508-ep-cmp
+- id: TC-CMP-AI-008-06
+  title: 'Unauthorised role is refused: Anonymous hides the student''s name from staff;
+    not allowed for Accounts / Fees'
+  module: CMP
+  story: US-CMP-008
+  requirements:
+  - US-CMP-008-AC3
+  type: Functional
+  technique: DT
+  polarity: Negative
+  priority: P1
+  steps:
+  - Log in as a role the rule excludes
+  - Attempt the action
+  expected_results:
+  - HTTP 403 or 404; nothing changes; no data leaks
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043508-ep-cmp
+- id: TC-CMP-AI-008-07
+  title: 'Main flow: Confidential and anonymous complaints'
+  module: CMP
+  story: US-CMP-008
+  requirements:
+  - US-CMP-008-AC1
+  - US-CMP-008-AC2
+  - US-CMP-008-AC3
+  type: End-to-end
+  technique: UC
+  polarity: Positive
+  priority: P1
+  steps:
+  - Log in as the story's user
+  - As a student, I want sensitive complaints to stay private, so that I feel safe
+    reporting them.
+  expected_results:
+  - The goal in the story is reached
+  - Notifications and history are recorded
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043508-ep-cmp
+- id: TC-CMP-AI-009-01
+  title: 'Valid case: Deadlines in working hours (Mon-Fri 09-17, holidays excluded);
+    Critical counts 24x7'
+  module: CMP
+  story: US-CMP-009
+  requirements:
+  - US-CMP-009-AC1
+  type: Functional
+  technique: EP
+  polarity: Positive
+  priority: P1
+  steps:
+  - Prepare data that satisfies the rule
+  - Perform the action
+  expected_results:
+  - 'Accepted: Deadlines in working hours (Mon-Fri 09-17, holidays excluded); Critical
+    counts 24x7'
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043508-ep-cmp
+- id: TC-CMP-AI-009-02
+  title: Fri length bva 8 characters (allowed 9-17)
+  module: CMP
+  story: US-CMP-009
+  requirements:
+  - US-CMP-009-AC1
+  type: Functional
+  technique: BVA
+  polarity: Negative
+  priority: P1
+  steps:
+  - Set Fri to 8 characters
+  - Perform the action
+  expected_results:
+  - Rejected with a clear validation message
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043508-ep-cmp
+- id: TC-CMP-AI-009-03
+  title: Fri length bva 9 characters (allowed 9-17)
+  module: CMP
+  story: US-CMP-009
+  requirements:
+  - US-CMP-009-AC1
+  type: Functional
+  technique: BVA
+  polarity: Edge
+  priority: P1
+  steps:
+  - Set Fri to 9 characters
+  - Perform the action
+  expected_results:
+  - Accepted
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043508-ep-cmp
+- id: TC-CMP-AI-009-04
+  title: Fri length bva 17 characters (allowed 9-17)
+  module: CMP
+  story: US-CMP-009
+  requirements:
+  - US-CMP-009-AC1
+  type: Functional
+  technique: BVA
+  polarity: Edge
+  priority: P1
+  steps:
+  - Set Fri to 17 characters
+  - Perform the action
+  expected_results:
+  - Accepted
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043508-ep-cmp
+- id: TC-CMP-AI-009-05
+  title: Fri length bva 18 characters (allowed 9-17)
+  module: CMP
+  story: US-CMP-009
+  requirements:
+  - US-CMP-009-AC1
+  type: Functional
+  technique: BVA
+  polarity: Negative
+  priority: P1
+  steps:
+  - Set Fri to 18 characters
+  - Perform the action
+  expected_results:
+  - Rejected with a clear validation message
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043508-ep-cmp
+- id: TC-CMP-AI-009-06
+  title: 'Valid case: Warning at 80 %, escalate to head at 100 %, to admin at 150
+    %'
+  module: CMP
+  story: US-CMP-009
+  requirements:
+  - US-CMP-009-AC2
+  type: Functional
+  technique: EP
+  polarity: Positive
+  priority: P1
+  steps:
+  - Prepare data that satisfies the rule
+  - Perform the action
+  expected_results:
+  - 'Accepted: Warning at 80 %, escalate to head at 100 %, to admin at 150 %'
+  automation: Automated
+  source: rules
+  status: Approved
+  script: tests/unit/test_complaint_transitions.py::test_only_head_or_admin_can_assign
+  approved_in: 20261212-043508-ep-cmp
+- id: TC-CMP-AI-009-07
+  title: 'Invalid case: Warning at 80 %, escalate to head at 100 %, to admin at 150
+    %'
+  module: CMP
+  story: US-CMP-009
+  requirements:
+  - US-CMP-009-AC2
+  type: Functional
+  technique: EP
+  polarity: Negative
+  priority: P1
+  steps:
+  - Prepare data that breaks the rule
+  - Perform the action
+  expected_results:
+  - Rejected; clear message; no partial save
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043508-ep-cmp
+- id: TC-CMP-AI-009-08
+  title: 'Valid case: On-hold time does not count'
+  module: CMP
+  story: US-CMP-009
+  requirements:
+  - US-CMP-009-AC3
+  type: Functional
+  technique: EP
+  polarity: Positive
+  priority: P1
+  steps:
+  - Prepare data that satisfies the rule
+  - Perform the action
+  expected_results:
+  - 'Accepted: On-hold time does not count'
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043508-ep-cmp
+- id: TC-CMP-AI-009-09
+  title: 'Illegal state change is refused: On-hold time does not count'
+  module: CMP
+  story: US-CMP-009
+  requirements:
+  - US-CMP-009-AC3
+  type: Functional
+  technique: ST
+  polarity: Negative
+  priority: P1
+  steps:
+  - Put the item in a status where the move is not allowed
+  - Attempt the move
+  expected_results:
+  - HTTP 409 INVALID_TRANSITION; status unchanged; history unchanged
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043508-ep-cmp
+- id: TC-CMP-AI-009-10
+  title: 'Invalid case: On-hold time does not count'
+  module: CMP
+  story: US-CMP-009
+  requirements:
+  - US-CMP-009-AC3
+  type: Functional
+  technique: EP
+  polarity: Negative
+  priority: P1
+  steps:
+  - Prepare data that breaks the rule
+  - Perform the action
+  expected_results:
+  - Rejected; clear message; no partial save
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043508-ep-cmp
+- id: TC-CMP-AI-009-11
+  title: 'Main flow: Deadlines and escalation'
+  module: CMP
+  story: US-CMP-009
+  requirements:
+  - US-CMP-009-AC1
+  - US-CMP-009-AC2
+  - US-CMP-009-AC3
+  type: End-to-end
+  technique: UC
+  polarity: Positive
+  priority: P1
+  steps:
+  - Log in as the story's user
+  - As the university, I want every complaint to have a deadline and escalate when
+    late, so that nothing is forgotten.
+  expected_results:
+  - The goal in the story is reached
+  - Notifications and history are recorded
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043508-ep-cmp
+- id: TC-CMP-AI-010-01
+  title: 'Valid case: Filter by status, priority, category; sort by date or deadline'
+  module: CMP
+  story: US-CMP-010
+  requirements:
+  - US-CMP-010-AC1
+  type: Functional
+  technique: EP
+  polarity: Positive
+  priority: P2
+  steps:
+  - Prepare data that satisfies the rule
+  - Perform the action
+  expected_results:
+  - 'Accepted: Filter by status, priority, category; sort by date or deadline'
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043508-ep-cmp
+- id: TC-CMP-AI-010-02
+  title: 'Illegal state change is refused: Filter by status, priority, category; sort
+    by date or deadline'
+  module: CMP
+  story: US-CMP-010
+  requirements:
+  - US-CMP-010-AC1
+  type: Functional
+  technique: ST
+  polarity: Negative
+  priority: P2
+  steps:
+  - Put the item in a status where the move is not allowed
+  - Attempt the move
+  expected_results:
+  - HTTP 409 INVALID_TRANSITION; status unchanged; history unchanged
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043508-ep-cmp
+- id: TC-CMP-AI-010-03
+  title: 'Invalid case: Filter by status, priority, category; sort by date or deadline'
+  module: CMP
+  story: US-CMP-010
+  requirements:
+  - US-CMP-010-AC1
+  type: Functional
+  technique: EP
+  polarity: Negative
+  priority: P2
+  steps:
+  - Prepare data that breaks the rule
+  - Perform the action
+  expected_results:
+  - Rejected; clear message; no partial save
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043508-ep-cmp
+- id: TC-CMP-AI-010-04
+  title: 'Valid case: Top bar search by reference number or title'
+  module: CMP
+  story: US-CMP-010
+  requirements:
+  - US-CMP-010-AC2
+  type: Functional
+  technique: EP
+  polarity: Positive
+  priority: P2
+  steps:
+  - Prepare data that satisfies the rule
+  - Perform the action
+  expected_results:
+  - 'Accepted: Top bar search by reference number or title'
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043508-ep-cmp
+- id: TC-CMP-AI-010-05
+  title: 'Invalid case: Top bar search by reference number or title'
+  module: CMP
+  story: US-CMP-010
+  requirements:
+  - US-CMP-010-AC2
+  type: Functional
+  technique: EP
+  polarity: Negative
+  priority: P2
+  steps:
+  - Prepare data that breaks the rule
+  - Perform the action
+  expected_results:
+  - Rejected; clear message; no partial save
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043508-ep-cmp
+- id: TC-CMP-AI-010-06
+  title: 'Main flow: Complaint queue, filters and search'
+  module: CMP
+  story: US-CMP-010
+  requirements:
+  - US-CMP-010-AC1
+  - US-CMP-010-AC2
+  type: End-to-end
+  technique: UC
+  polarity: Positive
+  priority: P2
+  steps:
+  - Log in as the story's user
+  - As staff or a head, I want to filter and search the complaint list, so that I
+    find work quickly.
+  expected_results:
+  - The goal in the story is reached
+  - Notifications and history are recorded
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043508-ep-cmp
+- id: TC-CMP-AI-011-01
+  title: 'Valid case: List, create (201 + Location), detail, transition, comments,
+    suggest'
+  module: CMP
+  story: US-CMP-011
+  requirements:
+  - US-CMP-011-AC1
+  type: Functional
+  technique: EP
+  polarity: Positive
+  priority: P2
+  steps:
+  - Prepare data that satisfies the rule
+  - Perform the action
+  expected_results:
+  - 'Accepted: List, create (201 + Location), detail, transition, comments, suggest'
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043508-ep-cmp
+- id: TC-CMP-AI-011-02
+  title: 'Illegal state change is refused: List, create (201 + Location), detail,
+    transition, comments, suggest'
+  module: CMP
+  story: US-CMP-011
+  requirements:
+  - US-CMP-011-AC1
+  type: Functional
+  technique: ST
+  polarity: Negative
+  priority: P2
+  steps:
+  - Put the item in a status where the move is not allowed
+  - Attempt the move
+  expected_results:
+  - HTTP 409 INVALID_TRANSITION; status unchanged; history unchanged
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043508-ep-cmp
+- id: TC-CMP-AI-011-03
+  title: 'Invalid case: List, create (201 + Location), detail, transition, comments,
+    suggest'
+  module: CMP
+  story: US-CMP-011
+  requirements:
+  - US-CMP-011-AC1
+  type: Functional
+  technique: EP
+  polarity: Negative
+  priority: P2
+  steps:
+  - Prepare data that breaks the rule
+  - Perform the action
+  expected_results:
+  - Rejected; clear message; no partial save
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043508-ep-cmp
+- id: TC-CMP-AI-011-04
+  title: 'Valid case: Standard error body with code and request ID'
+  module: CMP
+  story: US-CMP-011
+  requirements:
+  - US-CMP-011-AC2
+  type: Functional
+  technique: EP
+  polarity: Positive
+  priority: P2
+  steps:
+  - Prepare data that satisfies the rule
+  - Perform the action
+  expected_results:
+  - 'Accepted: Standard error body with code and request ID'
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043508-ep-cmp
+- id: TC-CMP-AI-011-05
+  title: 'Invalid case: Standard error body with code and request ID'
+  module: CMP
+  story: US-CMP-011
+  requirements:
+  - US-CMP-011-AC2
+  type: Functional
+  technique: EP
+  polarity: Negative
+  priority: P2
+  steps:
+  - Prepare data that breaks the rule
+  - Perform the action
+  expected_results:
+  - Rejected; clear message; no partial save
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043508-ep-cmp
+- id: TC-CMP-AI-011-06
+  title: 'Main flow: Complaints REST API'
+  module: CMP
+  story: US-CMP-011
+  requirements:
+  - US-CMP-011-AC1
+  - US-CMP-011-AC2
+  type: End-to-end
+  technique: UC
+  polarity: Positive
+  priority: P2
+  steps:
+  - Log in as the story's user
+  - As a developer, I want a documented API for complaints, so that other clients
+    can integrate.
+  expected_results:
+  - The goal in the story is reached
+  - Notifications and history are recorded
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043508-ep-cmp

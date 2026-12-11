@@ -1,0 +1,307 @@
+# EP-ADM: test cases designed by the AI workflow and approved at Gate 2 (20261212-043625-ep-adm).
+- id: TC-ADM-AI-001-01
+  title: 'Valid case: Open by status, average resolution time, deadline compliance
+    %, by category and department, weekly trend'
+  module: ADM
+  story: US-ADM-001
+  requirements:
+  - US-ADM-001-AC1
+  type: Functional
+  technique: EP
+  polarity: Positive
+  priority: P1
+  steps:
+  - Prepare data that satisfies the rule
+  - Perform the action
+  expected_results:
+  - 'Accepted: Open by status, average resolution time, deadline compliance %, by
+    category and department, weekly trend'
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043625-ep-adm
+- id: TC-ADM-AI-001-02
+  title: 'Illegal state change is refused: Open by status, average resolution time,
+    deadline compliance %, by category and departm'
+  module: ADM
+  story: US-ADM-001
+  requirements:
+  - US-ADM-001-AC1
+  type: Functional
+  technique: ST
+  polarity: Negative
+  priority: P1
+  steps:
+  - Put the item in a status where the move is not allowed
+  - Attempt the move
+  expected_results:
+  - HTTP 409 INVALID_TRANSITION; status unchanged; history unchanged
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043625-ep-adm
+- id: TC-ADM-AI-001-03
+  title: 'Invalid case: Open by status, average resolution time, deadline compliance
+    %, by category and department, weekly trend'
+  module: ADM
+  story: US-ADM-001
+  requirements:
+  - US-ADM-001-AC1
+  type: Functional
+  technique: EP
+  polarity: Negative
+  priority: P1
+  steps:
+  - Prepare data that breaks the rule
+  - Perform the action
+  expected_results:
+  - Rejected; clear message; no partial save
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043625-ep-adm
+- id: TC-ADM-AI-001-04
+  title: 'Valid case: Average rating, appointments booked vs completed vs no-show,
+    staff workload'
+  module: ADM
+  story: US-ADM-001
+  requirements:
+  - US-ADM-001-AC2
+  type: Functional
+  technique: EP
+  polarity: Positive
+  priority: P1
+  steps:
+  - Prepare data that satisfies the rule
+  - Perform the action
+  expected_results:
+  - 'Accepted: Average rating, appointments booked vs completed vs no-show, staff
+    workload'
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043625-ep-adm
+- id: TC-ADM-AI-001-05
+  title: 'Invalid case: Average rating, appointments booked vs completed vs no-show,
+    staff workload'
+  module: ADM
+  story: US-ADM-001
+  requirements:
+  - US-ADM-001-AC2
+  type: Functional
+  technique: EP
+  polarity: Negative
+  priority: P1
+  steps:
+  - Prepare data that breaks the rule
+  - Perform the action
+  expected_results:
+  - Rejected; clear message; no partial save
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043625-ep-adm
+- id: TC-ADM-AI-001-06
+  title: 'Main flow: Admin analytics dashboard'
+  module: ADM
+  story: US-ADM-001
+  requirements:
+  - US-ADM-001-AC1
+  - US-ADM-001-AC2
+  type: End-to-end
+  technique: UC
+  polarity: Positive
+  priority: P1
+  steps:
+  - Log in as the story's user
+  - As an admin, I want charts of complaints and appointments, so that I can spot
+    recurring problems.
+  expected_results:
+  - The goal in the story is reached
+  - Notifications and history are recorded
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043625-ep-adm
+- id: TC-ADM-AI-002-01
+  title: 'Valid case: Create, edit, activate and deactivate users; role changes are
+    audited'
+  module: ADM
+  story: US-ADM-002
+  requirements:
+  - US-ADM-002-AC1
+  type: Functional
+  technique: EP
+  polarity: Positive
+  priority: P1
+  steps:
+  - Prepare data that satisfies the rule
+  - Perform the action
+  expected_results:
+  - 'Accepted: Create, edit, activate and deactivate users; role changes are audited'
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043625-ep-adm
+- id: TC-ADM-AI-002-02
+  title: 'Invalid case: Create, edit, activate and deactivate users; role changes
+    are audited'
+  module: ADM
+  story: US-ADM-002
+  requirements:
+  - US-ADM-002-AC1
+  type: Functional
+  technique: EP
+  polarity: Negative
+  priority: P1
+  steps:
+  - Prepare data that breaks the rule
+  - Perform the action
+  expected_results:
+  - Rejected; clear message; no partial save
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043625-ep-adm
+- id: TC-ADM-AI-002-03
+  title: 'Main flow: Admin manages users, departments and categories'
+  module: ADM
+  story: US-ADM-002
+  requirements:
+  - US-ADM-002-AC1
+  type: End-to-end
+  technique: UC
+  polarity: Positive
+  priority: P1
+  steps:
+  - Log in as the story's user
+  - As an admin, I want to create staff accounts and manage departments, so that routing
+    stays correct.
+  expected_results:
+  - The goal in the story is reached
+  - Notifications and history are recorded
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043625-ep-adm
+- id: TC-ADM-AI-003-01
+  title: 'Valid case: Changes apply to new complaints and are written to the audit
+    log'
+  module: ADM
+  story: US-ADM-003
+  requirements:
+  - US-ADM-003-AC1
+  type: Functional
+  technique: EP
+  polarity: Positive
+  priority: P2
+  steps:
+  - Prepare data that satisfies the rule
+  - Perform the action
+  expected_results:
+  - 'Accepted: Changes apply to new complaints and are written to the audit log'
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043625-ep-adm
+- id: TC-ADM-AI-003-02
+  title: 'Invalid case: Changes apply to new complaints and are written to the audit
+    log'
+  module: ADM
+  story: US-ADM-003
+  requirements:
+  - US-ADM-003-AC1
+  type: Functional
+  technique: EP
+  polarity: Negative
+  priority: P2
+  steps:
+  - Prepare data that breaks the rule
+  - Perform the action
+  expected_results:
+  - Rejected; clear message; no partial save
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043625-ep-adm
+- id: TC-ADM-AI-003-03
+  title: 'Main flow: Admin manages deadline rules and holidays'
+  module: ADM
+  story: US-ADM-003
+  requirements:
+  - US-ADM-003-AC1
+  type: End-to-end
+  technique: UC
+  polarity: Positive
+  priority: P2
+  steps:
+  - Log in as the story's user
+  - As an admin, I want to change deadline hours and holidays, so that SLAs match
+    university policy.
+  expected_results:
+  - The goal in the story is reached
+  - Notifications and history are recorded
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043625-ep-adm
+- id: TC-ADM-AI-004-01
+  title: 'Valid case: Filter by user, event and date; export to CSV; records cannot
+    be edited'
+  module: ADM
+  story: US-ADM-004
+  requirements:
+  - US-ADM-004-AC1
+  type: Functional
+  technique: EP
+  polarity: Positive
+  priority: P2
+  steps:
+  - Prepare data that satisfies the rule
+  - Perform the action
+  expected_results:
+  - 'Accepted: Filter by user, event and date; export to CSV; records cannot be edited'
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043625-ep-adm
+- id: TC-ADM-AI-004-02
+  title: 'Unauthorised role is refused: Filter by user, event and date; export to
+    CSV; records cannot be edited'
+  module: ADM
+  story: US-ADM-004
+  requirements:
+  - US-ADM-004-AC1
+  type: Functional
+  technique: DT
+  polarity: Negative
+  priority: P2
+  steps:
+  - Log in as a role the rule excludes
+  - Attempt the action
+  expected_results:
+  - HTTP 403 or 404; nothing changes; no data leaks
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043625-ep-adm
+- id: TC-ADM-AI-004-03
+  title: 'Main flow: Admin views and exports the audit log'
+  module: ADM
+  story: US-ADM-004
+  requirements:
+  - US-ADM-004-AC1
+  type: End-to-end
+  technique: UC
+  polarity: Positive
+  priority: P2
+  steps:
+  - Log in as the story's user
+  - As an admin, I want to search the audit log, so that I can investigate incidents.
+  expected_results:
+  - The goal in the story is reached
+  - Notifications and history are recorded
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043625-ep-adm

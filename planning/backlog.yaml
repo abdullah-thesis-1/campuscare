@@ -1,0 +1,510 @@
+# CampusCare product backlog: Epics and user stories (constitution Art. 2, Art. 9).
+# scripts/jira_sync.py creates these in the Jira CC project. IDs are stable; the script uses them
+# as labels (us-auth-001) so running it twice never creates duplicates.
+# status: done = delivered and tested; todo = not started.
+
+epics:
+  - id: EP-AUTH
+    summary: Accounts, sign-in and role-based access
+    description: Registration with campus email, verification, login with lockout, password reset, profile, roles.
+  - id: EP-CMP
+    summary: Complaint management
+    description: Submit, track, assign, work, resolve, confirm, reopen complaints with SLA deadlines and escalation.
+  - id: EP-AI
+    summary: AI assistance
+    description: Category and priority suggestion, duplicate detection, prediction logging for accuracy reports.
+  - id: EP-NOT
+    summary: Notifications
+    description: In-app and email notifications for every account, complaint and appointment event.
+  - id: EP-APT
+    summary: Appointment booking
+    description: Staff availability, slot booking, cancel, reschedule, waitlist, reminders and attendance.
+  - id: EP-ADM
+    summary: Administration and analytics
+    description: Admin screens for users, departments, deadline rules and audit log; analytics dashboards.
+  - id: EP-QA
+    summary: Quality engineering and AI testing workflow
+    description: Test design, automation, AI agents, orchestration, RTM, defects, quality dashboard, NFR testing.
+  - id: EP-OPS
+    summary: Engineering platform
+    description: Git, Docker, CI pipeline, quality gates.
+
+stories:
+  # ---------------------------------------------------------------- Sprint 1 (done)
+  - id: US-AUTH-001
+    epic: EP-AUTH
+    sprint: 1
+    status: done
+    points: 5
+    priority: High
+    summary: Student registers with a campus email
+    story: As a student, I want to create an account with my university email and student ID, so that I can use CampusCare.
+    acceptance:
+      - Full name 3-50 letters; email must end with the campus domain and be unique (case-insensitive)
+      - Student ID format 22BSCS-0456 and unique; phone optional 03XXXXXXXXX
+      - Password 8-64 chars with upper, lower, number and special character, not similar to the email
+      - New accounts start unverified and receive a verification email
+  - id: US-AUTH-002
+    epic: EP-AUTH
+    sprint: 1
+    status: done
+    points: 3
+    priority: High
+    summary: Student verifies email before first login
+    story: As a student, I want to confirm my email with a link, so that nobody can register with my address.
+    acceptance:
+      - Link is single use and expires after 24 hours
+      - Resend allowed at most 3 times per hour
+      - Unverified accounts cannot log in and see a clear message
+  - id: US-AUTH-003
+    epic: EP-AUTH
+    sprint: 1
+    status: done
+    points: 3
+    priority: Highest
+    summary: User logs in and lands on a role dashboard
+    story: As a user, I want to log in with my email and password, so that I reach the dashboard for my role.
+    acceptance:
+      - Wrong credentials show a generic error
+      - Session expires after 30 minutes idle; Remember me keeps it 14 days
+      - Student, staff, department head and admin each see their own navigation
+  - id: US-AUTH-004
+    epic: EP-AUTH
+    sprint: 1
+    status: done
+    points: 3
+    priority: High
+    summary: Account locks after 5 failed logins
+    story: As the university, I want accounts to lock after repeated wrong passwords, so that guessing attacks fail.
+    acceptance:
+      - Warning after the 3rd failure; lock for 15 minutes after the 5th
+      - Lock and failures are written to the audit log
+  - id: US-AUTH-005
+    epic: EP-AUTH
+    sprint: 1
+    status: done
+    points: 3
+    priority: High
+    summary: User resets a forgotten password
+    story: As a user, I want to reset my password by email, so that I can get back into my account.
+    acceptance:
+      - Same response whether or not the email exists
+      - Reset link single use, valid 30 minutes
+      - The last 3 passwords cannot be reused
+  - id: US-AUTH-006
+    epic: EP-AUTH
+    sprint: 1
+    status: done
+    points: 3
+    priority: Medium
+    summary: User manages profile, password, data export and deactivation
+    story: As a user, I want to update my details, change my password, export my data and deactivate my account.
+    acceptance:
+      - Email and ID are read-only
+      - Export returns my data as JSON
+      - Deactivation needs explicit confirmation and logs me out
+  - id: US-AUTH-007
+    epic: EP-AUTH
+    sprint: 1
+    status: done
+    points: 5
+    priority: Highest
+    summary: Pages and API are protected by role
+    story: As the university, I want each role to reach only its own pages and data, so that information stays private.
+    acceptance:
+      - Wrong role gets HTTP 403 page; anonymous users are sent to login
+      - REST API uses JWT with refresh-token blacklist on logout
+      - Students cannot open the Django admin site
+  - id: US-NOT-001
+    epic: EP-NOT
+    sprint: 1
+    status: done
+    points: 3
+    priority: Medium
+    summary: User receives in-app and email notifications
+    story: As a user, I want notifications in the app and by email, so that I never miss an update.
+    acceptance:
+      - Bell shows unread count; mark one or all as read
+      - Emails are sent in the background with 3 retries
+  - id: US-OPS-001
+    epic: EP-OPS
+    sprint: 1
+    status: done
+    points: 5
+    priority: High
+    summary: Docker environment, CI pipeline and quality gates
+    story: As the team, I want one-command local services, CI on every push and pre-commit checks, so that quality is automatic.
+    acceptance:
+      - PostgreSQL 18, Redis and Mailpit start with docker compose
+      - GitHub Actions runs lint, security scan, migrations check, tests and builds the Allure report
+      - Pre-commit runs Ruff, Bandit and detect-secrets on every commit
+
+  # ---------------------------------------------------------------- Sprint 2 (done)
+  - id: US-CMP-001
+    epic: EP-CMP
+    sprint: 2
+    status: done
+    points: 5
+    priority: Highest
+    summary: Student submits a complaint
+    story: As a student, I want to submit a complaint with a category and priority, so that the right department fixes it.
+    acceptance:
+      - Title 10-100, description 30-2000, location optional 3-100 characters
+      - Student can choose Low, Medium or High; only staff can set Critical
+      - At most 5 open complaints per student
+      - Reference number CMP-YYYY-NNNNNN; routed to the category's department
+  - id: US-CMP-002
+    epic: EP-CMP
+    sprint: 2
+    status: done
+    points: 3
+    priority: Medium
+    summary: Student attaches photos or PDFs
+    story: As a student, I want to attach evidence, so that staff understand the problem.
+    acceptance:
+      - Up to 3 files, JPG/PNG/PDF, 5 MB each
+      - File content must match its type; other files are refused (415/413)
+      - Only people who can see the complaint can download attachments
+  - id: US-CMP-003
+    epic: EP-CMP
+    sprint: 2
+    status: done
+    points: 3
+    priority: High
+    summary: Student tracks own complaints
+    story: As a student, I want to see my complaints with their status and timeline, so that I know what is happening.
+    acceptance:
+      - List with All / Open / Waiting for you / Closed tabs and search
+      - Detail page shows timeline, comments, deadline progress and resolution
+  - id: US-CMP-004
+    epic: EP-CMP
+    sprint: 2
+    status: done
+    points: 5
+    priority: Highest
+    summary: Department head assigns, reassigns or rejects complaints
+    story: As a department head, I want to route each new complaint to the right staff member, so that work is shared fairly.
+    acceptance:
+      - Assignee must be active staff of the department; least busy shown first
+      - Reassign needs a different person; reject needs a 10-500 character reason
+      - Heads of other departments cannot act
+  - id: US-CMP-005
+    epic: EP-CMP
+    sprint: 2
+    status: done
+    points: 5
+    priority: Highest
+    summary: Staff work on and resolve complaints
+    story: As staff, I want to start, pause and resolve my complaints, so that students see progress.
+    acceptance:
+      - Only the assignee can move the work
+      - On hold needs a reason and pauses the deadline clock
+      - Resolve needs a 20-1000 character resolution note
+      - Any move not in the workflow table returns 409 INVALID_TRANSITION
+  - id: US-CMP-006
+    epic: EP-CMP
+    sprint: 2
+    status: done
+    points: 3
+    priority: High
+    summary: Student confirms, rates, reopens or withdraws
+    story: As a student, I want to confirm a fix and rate it, or reopen it if it is not fixed.
+    acceptance:
+      - Rating 1-5 with optional feedback up to 500 characters
+      - Reopen within 7 days of resolution, at most twice, reason required
+      - Withdraw only before assignment
+      - Resolved complaints close automatically after 3 days
+  - id: US-CMP-007
+    epic: EP-CMP
+    sprint: 2
+    status: done
+    points: 2
+    priority: Medium
+    summary: Comments and internal staff notes
+    story: As staff, I want to talk with the student and leave internal notes, so that context is kept in one place.
+    acceptance:
+      - Comments 2-1000 characters
+      - Internal notes are never shown to students
+  - id: US-CMP-008
+    epic: EP-CMP
+    sprint: 2
+    status: done
+    points: 3
+    priority: High
+    summary: Confidential and anonymous complaints
+    story: As a student, I want sensitive complaints to stay private, so that I feel safe reporting them.
+    acceptance:
+      - Harassment complaints are always confidential
+      - Confidential complaints are visible only to the assignee, head and admin
+      - Anonymous hides the student's name from staff; not allowed for Accounts / Fees
+  - id: US-CMP-009
+    epic: EP-CMP
+    sprint: 2
+    status: done
+    points: 5
+    priority: High
+    summary: Deadlines and escalation
+    story: As the university, I want every complaint to have a deadline and escalate when late, so that nothing is forgotten.
+    acceptance:
+      - Deadlines in working hours (Mon-Fri 09-17, holidays excluded); Critical counts 24x7
+      - Warning at 80 %, escalate to head at 100 %, to admin at 150 %
+      - On-hold time does not count
+  - id: US-CMP-010
+    epic: EP-CMP
+    sprint: 2
+    status: done
+    points: 3
+    priority: Medium
+    summary: Complaint queue, filters and search
+    story: As staff or a head, I want to filter and search the complaint list, so that I find work quickly.
+    acceptance:
+      - Filter by status, priority, category; sort by date or deadline
+      - Top bar search by reference number or title
+  - id: US-CMP-011
+    epic: EP-CMP
+    sprint: 2
+    status: done
+    points: 3
+    priority: Medium
+    summary: Complaints REST API
+    story: As a developer, I want a documented API for complaints, so that other clients can integrate.
+    acceptance:
+      - List, create (201 + Location), detail, transition, comments, suggest
+      - Standard error body with code and request ID
+  - id: US-AI-001
+    epic: EP-AI
+    sprint: 2
+    status: done
+    points: 5
+    priority: High
+    summary: AI suggests category and priority
+    story: As a student, I want the form to suggest a category and priority, so that my complaint reaches the right team.
+    acceptance:
+      - No suggestion below 60 % confidence
+      - Never suggests Critical
+      - Failure of the AI never blocks the form
+  - id: US-AI-002
+    epic: EP-AI
+    sprint: 2
+    status: done
+    points: 3
+    priority: Medium
+    summary: Duplicate complaint warning
+    story: As a student, I want to be warned if I already reported the same thing, so that the team is not flooded.
+    acceptance:
+      - Warn when similarity is at least 0.85 with my open complaint from the last 7 days
+      - I can confirm it is a different issue and submit anyway
+  - id: US-AI-003
+    epic: EP-AI
+    sprint: 2
+    status: done
+    points: 2
+    priority: Medium
+    summary: AI predictions are logged for accuracy reports
+    story: As an admin, I want every AI prediction stored, so that we can measure accuracy.
+    acceptance:
+      - Store input hash, output, model version, latency and whether it was accepted
+      - Confidential complaints are not sent to the model
+
+  # ---------------------------------------------------------------- Sprint 3 (to do)
+  - id: US-APT-001
+    epic: EP-APT
+    sprint: 3
+    status: todo
+    points: 5
+    priority: High
+    summary: Staff publish availability slots
+    story: As staff, I want to set the times I am available, so that students can book me.
+    acceptance:
+      - Slot length 15/20/30/45 minutes per office; Mon-Fri 09-17, lunch 13-14 and holidays excluded
+  - id: US-APT-002
+    epic: EP-APT
+    sprint: 3
+    status: todo
+    points: 8
+    priority: Highest
+    summary: Student books an appointment
+    story: As a student, I want to book a free slot with a service office, so that I do not wait in a queue.
+    acceptance:
+      - Book from 2 hours to 14 days ahead; purpose 10-300 characters
+      - Max 1 per office per day and 3 upcoming in total
+      - Two people booking the same slot at once - exactly one succeeds, the other gets 409
+  - id: US-APT-003
+    epic: EP-APT
+    sprint: 3
+    status: todo
+    points: 3
+    priority: High
+    summary: Student cancels or reschedules
+    story: As a student, I want to cancel or move my appointment, so that the slot is freed for others.
+    acceptance:
+      - Cancel until 1 hour before start; reschedule until 2 hours before, at most twice
+  - id: US-APT-004
+    epic: EP-APT
+    sprint: 3
+    status: todo
+    points: 5
+    priority: Medium
+    summary: Waitlist for full days
+    story: As a student, I want to join a waitlist, so that I get a slot when someone cancels.
+    acceptance:
+      - Max 10 per office per day; first in line gets 30 minutes to confirm
+  - id: US-APT-005
+    epic: EP-APT
+    sprint: 3
+    status: todo
+    points: 3
+    priority: Medium
+    summary: Staff schedule, attendance and no-shows
+    story: As staff, I want to see my day and mark attendance, so that no-shows are tracked.
+    acceptance:
+      - Staff can cancel with a reason; mark no-show up to 30 minutes after start
+      - 3 no-shows in 30 days blocks booking for 7 days
+  - id: US-APT-006
+    epic: EP-APT
+    sprint: 3
+    status: todo
+    points: 2
+    priority: Medium
+    summary: Appointment reminders
+    story: As a student, I want reminders before my appointment, so that I do not forget it.
+    acceptance:
+      - Email and in-app reminder 24 hours and 1 hour before
+
+  # ---------------------------------------------------------------- Sprint 4 (to do)
+  - id: US-ADM-001
+    epic: EP-ADM
+    sprint: 4
+    status: todo
+    points: 8
+    priority: High
+    summary: Admin analytics dashboard
+    story: As an admin, I want charts of complaints and appointments, so that I can spot recurring problems.
+    acceptance:
+      - Open by status, average resolution time, deadline compliance %, by category and department, weekly trend
+      - Average rating, appointments booked vs completed vs no-show, staff workload
+  - id: US-ADM-002
+    epic: EP-ADM
+    sprint: 4
+    status: todo
+    points: 5
+    priority: High
+    summary: Admin manages users, departments and categories
+    story: As an admin, I want to create staff accounts and manage departments, so that routing stays correct.
+    acceptance:
+      - Create, edit, activate and deactivate users; role changes are audited
+  - id: US-ADM-003
+    epic: EP-ADM
+    sprint: 4
+    status: todo
+    points: 3
+    priority: Medium
+    summary: Admin manages deadline rules and holidays
+    story: As an admin, I want to change deadline hours and holidays, so that SLAs match university policy.
+    acceptance:
+      - Changes apply to new complaints and are written to the audit log
+  - id: US-ADM-004
+    epic: EP-ADM
+    sprint: 4
+    status: todo
+    points: 3
+    priority: Medium
+    summary: Admin views and exports the audit log
+    story: As an admin, I want to search the audit log, so that I can investigate incidents.
+    acceptance:
+      - Filter by user, event and date; export to CSV; records cannot be edited
+  - id: US-NOT-002
+    epic: EP-NOT
+    sprint: 4
+    status: todo
+    points: 2
+    priority: Low
+    summary: Notification preferences
+    story: As a user, I want to choose which emails I receive, so that I am not overloaded.
+    acceptance:
+      - Per-event email on/off; security emails cannot be turned off
+
+  # ---------------------------------------------------------------- Quality engineering (to do)
+  - id: US-QA-001
+    epic: EP-QA
+    sprint: 5
+    status: todo
+    points: 8
+    priority: Highest
+    summary: AI agent pipeline for testing
+    story: As the QA team, I want specialised AI agents (requirement, test design, review, automation, execution, failure analysis, defect, reporting), so that testing is faster and consistent.
+    acceptance:
+      - Each agent has a written role, inputs, outputs and guardrails
+      - Agents use Jira and Playwright through MCP
+  - id: US-QA-002
+    epic: EP-QA
+    sprint: 5
+    status: todo
+    points: 5
+    priority: Highest
+    summary: Orchestrated end-to-end testing workflow with human gates
+    story: As the QA lead, I want one workflow from spec to report with approval gates, so that AI output is checked by people.
+    acceptance:
+      - Gates at open questions, test cases and defect drafts
+      - One full run recorded for the demo
+  - id: US-QA-003
+    epic: EP-QA
+    sprint: 5
+    status: todo
+    points: 3
+    priority: High
+    summary: Requirements traceability matrix
+    story: As the QA lead, I want every requirement linked to stories, test cases, scripts and results, so that coverage gaps are visible.
+    acceptance:
+      - RTM generated from the backlog, test case catalogues and Allure results
+  - id: US-QA-004
+    epic: EP-QA
+    sprint: 5
+    status: todo
+    points: 3
+    priority: High
+    summary: Defect management in Jira
+    story: As the QA lead, I want defects logged in Jira with steps, evidence and severity, so that they are fixed and analysed.
+    acceptance:
+      - Defect agent drafts, a person approves, then the bug is created
+      - Defect analysis by module, severity and root cause
+  - id: US-QA-005
+    epic: EP-QA
+    sprint: 5
+    status: todo
+    points: 3
+    priority: High
+    summary: Quality dashboard
+    story: As the team, I want one dashboard of pass rate, coverage, failures and defects, so that quality is visible at a glance.
+    acceptance:
+      - Shows pass rate, code coverage, failures by category, open defects and RTM coverage
+  - id: US-QA-006
+    epic: EP-QA
+    sprint: 5
+    status: todo
+    points: 5
+    priority: High
+    summary: Non-functional testing
+    story: As the QA team, I want performance, security, accessibility, API fuzz and cross-browser tests, so that the app is fast, safe and usable.
+    acceptance:
+      - Locust load test with response-time targets; OWASP checks; axe on key pages; schemathesis; Firefox and WebKit runs
+  - id: US-QA-007
+    epic: EP-QA
+    sprint: 5
+    status: todo
+    points: 5
+    priority: Medium
+    summary: SRS, SDS and diagrams
+    story: As the team, I want the requirements and design documents, so that the system is documented to IEEE standards.
+    acceptance:
+      - SRS (IEEE 29148), SDS (IEEE 1016) and the 25 diagrams from the constitution
+  - id: US-QA-008
+    epic: EP-QA
+    sprint: 5
+    status: todo
+    points: 3
+    priority: High
+    summary: Reach 570 documented test cases
+    story: As the QA lead, I want the full test case set from the constitution, so that every module is covered.
+    acceptance:
+      - Test case catalogue per module with ID, technique, priority, steps and expected results

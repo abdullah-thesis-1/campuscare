@@ -1,0 +1,1425 @@
+{
+  "total": 202,
+  "passed": 201,
+  "failed": 1,
+  "error": 0,
+  "skipped": 0,
+  "results": [
+    {
+      "nodeid": "tests/api/test_complaints_api.py::test_create_returns_201_with_location",
+      "outcome": "passed",
+      "time": 4.637,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/api/test_complaints_api.py::test_suggest_endpoint",
+      "outcome": "passed",
+      "time": 4.613,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_services.py::test_title_length_bva[9-False]",
+      "outcome": "passed",
+      "time": 3.722,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_services.py::test_duplicate_requires_confirmation",
+      "outcome": "passed",
+      "time": 4.498,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_services.py::test_student_priority_range[HIGH-True]",
+      "outcome": "passed",
+      "time": 3.727,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_services.py::test_location_optional_bva[abc-True]",
+      "outcome": "passed",
+      "time": 3.738,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_services.py::test_other_category_needs_label[abcde-True]",
+      "outcome": "passed",
+      "time": 3.788,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_services.py::test_description_length_bva[30-True]",
+      "outcome": "passed",
+      "time": 3.778,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_services.py::test_title_length_bva[10-True]",
+      "outcome": "passed",
+      "time": 0.097,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_services.py::test_student_priority_range[CRITICAL-False]",
+      "outcome": "passed",
+      "time": 0.101,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_services.py::test_location_optional_bva[xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx-True]",
+      "outcome": "passed",
+      "time": 0.093,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_services.py::test_description_length_bva[2000-True]",
+      "outcome": "passed",
+      "time": 0.098,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_services.py::test_other_category_needs_label[yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy-True]",
+      "outcome": "passed",
+      "time": 0.11,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_services.py::test_harassment_forced_confidential",
+      "outcome": "passed",
+      "time": 4.608,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_services.py::test_student_priority_range[URGENT-False]",
+      "outcome": "passed",
+      "time": 0.119,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_services.py::test_title_length_bva[100-True]",
+      "outcome": "passed",
+      "time": 0.116,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_services.py::test_location_optional_bva[location4-False]",
+      "outcome": "passed",
+      "time": 0.13,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_services.py::test_description_length_bva[2001-False]",
+      "outcome": "passed",
+      "time": 0.099,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_services.py::test_other_category_needs_label[yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy-False]",
+      "outcome": "passed",
+      "time": 0.113,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_services.py::test_title_length_bva[101-False]",
+      "outcome": "passed",
+      "time": 0.092,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_services.py::test_other_category_needs_label[-False]",
+      "outcome": "passed",
+      "time": 0.095,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_services.py::test_student_priority_range[LOW-True]",
+      "outcome": "passed",
+      "time": 0.099,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/api/test_complaints_api.py::test_other_student_gets_404",
+      "outcome": "passed",
+      "time": 4.325,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_services.py::test_fees_cannot_be_anonymous",
+      "outcome": "passed",
+      "time": 0.088,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_services.py::test_location_optional_bva[-True]",
+      "outcome": "passed",
+      "time": 0.155,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_services.py::test_description_length_bva[29-False]",
+      "outcome": "passed",
+      "time": 0.098,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_services.py::test_other_category_needs_label[abcd-False]",
+      "outcome": "passed",
+      "time": 0.107,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_services.py::test_student_priority_range[MEDIUM-True]",
+      "outcome": "passed",
+      "time": 0.11,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_services.py::test_missing_category_is_an_error",
+      "outcome": "passed",
+      "time": 0.089,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_services.py::test_location_optional_bva[ab-False]",
+      "outcome": "passed",
+      "time": 0.107,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_services.py::test_allowed_attachments[d.pdf-content3]",
+      "outcome": "passed",
+      "time": 0.758,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_services.py::test_sla_deadlines_are_set",
+      "outcome": "passed",
+      "time": 0.554,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/api/test_complaints_api.py::test_transition_assign_and_illegal",
+      "outcome": "passed",
+      "time": 0.241,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_services.py::test_other_students_text_is_not_a_duplicate",
+      "outcome": "passed",
+      "time": 0.161,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/api/test_complaints_api.py::test_suggest_with_too_little_text",
+      "outcome": "passed",
+      "time": 0.068,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_services.py::test_invalid_fields_raise_validation_error",
+      "outcome": "passed",
+      "time": 0.098,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/api/test_complaints_api.py::test_transition_forbidden_for_student",
+      "outcome": "passed",
+      "time": 0.18,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/api/test_complaints_api.py::test_create_validation_error_body",
+      "outcome": "passed",
+      "time": 0.158,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_services.py::test_allowed_attachments[a.png-content0]",
+      "outcome": "passed",
+      "time": 0.167,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/api/test_complaints_api.py::test_staff_cannot_create",
+      "outcome": "passed",
+      "time": 0.145,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_services.py::test_only_students_can_submit",
+      "outcome": "passed",
+      "time": 0.134,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/api/test_complaints_api.py::test_filters_and_search",
+      "outcome": "passed",
+      "time": 0.342,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/api/test_complaints_api.py::test_duplicate_returns_409",
+      "outcome": "passed",
+      "time": 0.281,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_services.py::test_submit_records_history_and_notifies",
+      "outcome": "passed",
+      "time": 0.19,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_services.py::test_submit_creates_complaint",
+      "outcome": "passed",
+      "time": 0.162,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_services.py::test_open_complaint_limit",
+      "outcome": "failed",
+      "time": 0.317,
+      "message": "Failed: DID NOT RAISE OpenLimitReached",
+      "detail": "make_complaint = <function make_complaint.<locals>.make at 0x0000017C2AC62840>\n\n    @allure.title(\"TC-CMP-013: Fifth open complaint allowed, sixth refused (BVA)\")\n    @pytest.mark.tc(\"TC-CMP-013\")\n    @pytest.mark.p1\n    def test_open_complaint_limit(make_complaint):\n        topics = [\"printer\", \"projector\", \"router\", \"laptop\", \"scanner\", \"speaker\"]\n        for t in topics[:5]:\n            make_complaint(\n                title=f\"The {t} in lab 3 is broken\",\n                description=f\"Since last week the {t} in computer lab 3 has stopped working completely.\",\n                confirm_duplicate=True,\n            )\n>       with pytest.raises(OpenLimitReached):\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       Failed: DID NOT RAISE OpenLimitReached\n\ntests\\unit\\test_complaint_services.py:161: Failed"
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_services.py::test_allowed_attachments[b.jpg-content1]",
+      "outcome": "passed",
+      "time": 0.152,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_transitions.py::test_illegal_transitions[SUBMITTED-IN_PROGRESS]",
+      "outcome": "passed",
+      "time": 0.921,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_transitions.py::test_illegal_transitions[IN_PROGRESS-ASSIGNED]",
+      "outcome": "passed",
+      "time": 0.855,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_services.py::test_rejected_attachments[x.exe-MZ00000000000000000000000000000000000000000000000000]",
+      "outcome": "passed",
+      "time": 0.188,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_services.py::test_ai_prediction_stored_but_not_for_confidential",
+      "outcome": "passed",
+      "time": 0.226,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_services.py::test_allowed_attachments[c.JPEG-content2]",
+      "outcome": "passed",
+      "time": 0.215,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_services.py::test_reference_numbers_are_sequential",
+      "outcome": "passed",
+      "time": 0.226,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_transitions.py::test_illegal_transitions[ASSIGNED-RESOLVED]",
+      "outcome": "passed",
+      "time": 1.001,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/api/test_complaints_api.py::test_requires_authentication",
+      "outcome": "passed",
+      "time": 0.132,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_services.py::test_rejected_attachments[x.gif-GIF89a]",
+      "outcome": "passed",
+      "time": 0.181,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_transitions.py::test_illegal_transitions[IN_PROGRESS-IN_PROGRESS]",
+      "outcome": "passed",
+      "time": 0.32,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_services.py::test_record_suggestion_logs_prediction",
+      "outcome": "passed",
+      "time": 0.12,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/api/test_complaints_api.py::test_comments_hide_internal_notes_from_students",
+      "outcome": "passed",
+      "time": 0.339,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_transitions.py::test_illegal_transitions[SUBMITTED-ON_HOLD]",
+      "outcome": "passed",
+      "time": 0.29,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_transitions.py::test_illegal_transitions[ON_HOLD-SUBMITTED]",
+      "outcome": "passed",
+      "time": 0.281,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_transitions.py::test_illegal_transitions[ASSIGNED-CLOSED]",
+      "outcome": "passed",
+      "time": 0.299,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_transitions.py::test_illegal_transitions[ON_HOLD-REOPENED]",
+      "outcome": "passed",
+      "time": 0.317,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/api/test_complaints_api.py::test_list_is_scoped_to_the_viewer",
+      "outcome": "passed",
+      "time": 0.331,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_services.py::test_rejected_attachments[fake.png-<script>alert(1)</script>]",
+      "outcome": "passed",
+      "time": 0.199,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_services.py::test_no_audit_entry_on_submit",
+      "outcome": "passed",
+      "time": 0.197,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_transitions.py::test_illegal_transitions[SUBMITTED-RESOLVED]",
+      "outcome": "passed",
+      "time": 0.204,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_transitions.py::test_illegal_transitions[IN_PROGRESS-CLOSED]",
+      "outcome": "passed",
+      "time": 0.196,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_services.py::test_attachment_size_bva",
+      "outcome": "passed",
+      "time": 0.2,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_transitions.py::test_illegal_transitions[RESOLVED-IN_PROGRESS]",
+      "outcome": "passed",
+      "time": 0.222,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_transitions.py::test_illegal_transitions[ON_HOLD-ASSIGNED]",
+      "outcome": "passed",
+      "time": 0.207,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_transitions.py::test_illegal_transitions[ASSIGNED-REOPENED]",
+      "outcome": "passed",
+      "time": 0.237,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_transitions.py::test_illegal_transitions[SUBMITTED-SUBMITTED]",
+      "outcome": "passed",
+      "time": 0.259,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_transitions.py::test_illegal_transitions[CLOSED-SUBMITTED]",
+      "outcome": "passed",
+      "time": 0.267,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_transitions.py::test_illegal_transitions[ON_HOLD-REJECTED]",
+      "outcome": "passed",
+      "time": 0.296,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_transitions.py::test_illegal_transitions[SUBMITTED-REOPENED]",
+      "outcome": "passed",
+      "time": 0.267,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_transitions.py::test_illegal_transitions[IN_PROGRESS-REOPENED]",
+      "outcome": "passed",
+      "time": 0.27,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_services.py::test_at_most_three_attachments",
+      "outcome": "passed",
+      "time": 0.155,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_transitions.py::test_illegal_transitions[RESOLVED-ON_HOLD]",
+      "outcome": "passed",
+      "time": 0.25,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_transitions.py::test_illegal_transitions[ON_HOLD-ON_HOLD]",
+      "outcome": "passed",
+      "time": 0.261,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_transitions.py::test_illegal_transitions[ASSIGNED-REJECTED]",
+      "outcome": "passed",
+      "time": 0.252,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_transitions.py::test_illegal_transitions[CLOSED-RESOLVED]",
+      "outcome": "passed",
+      "time": 0.266,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_transitions.py::test_illegal_transitions[CLOSED-ASSIGNED]",
+      "outcome": "passed",
+      "time": 0.274,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_transitions.py::test_illegal_transitions[RESOLVED-SUBMITTED]",
+      "outcome": "passed",
+      "time": 0.323,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_transitions.py::test_illegal_transitions[REOPENED-SUBMITTED]",
+      "outcome": "passed",
+      "time": 0.282,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_transitions.py::test_illegal_transitions[ASSIGNED-SUBMITTED]",
+      "outcome": "passed",
+      "time": 0.302,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_transitions.py::test_illegal_transitions[IN_PROGRESS-REJECTED]",
+      "outcome": "passed",
+      "time": 0.284,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_transitions.py::test_illegal_transitions[RESOLVED-RESOLVED]",
+      "outcome": "passed",
+      "time": 0.263,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_transitions.py::test_illegal_transitions[ON_HOLD-RESOLVED]",
+      "outcome": "passed",
+      "time": 0.23,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_transitions.py::test_illegal_transitions[IN_PROGRESS-SUBMITTED]",
+      "outcome": "passed",
+      "time": 0.232,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_transitions.py::test_illegal_transitions[CLOSED-CLOSED]",
+      "outcome": "passed",
+      "time": 0.216,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_transitions.py::test_illegal_transitions[CLOSED-IN_PROGRESS]",
+      "outcome": "passed",
+      "time": 0.26,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_transitions.py::test_illegal_transitions[RESOLVED-ASSIGNED]",
+      "outcome": "passed",
+      "time": 0.26,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_transitions.py::test_illegal_transitions[REOPENED-ASSIGNED]",
+      "outcome": "passed",
+      "time": 0.275,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_transitions.py::test_illegal_transitions[ASSIGNED-ON_HOLD]",
+      "outcome": "passed",
+      "time": 0.296,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_transitions.py::test_illegal_transitions[REOPENED-CLOSED]",
+      "outcome": "passed",
+      "time": 0.286,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_transitions.py::test_illegal_transitions[RESOLVED-REJECTED]",
+      "outcome": "passed",
+      "time": 0.288,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_transitions.py::test_illegal_transitions[ON_HOLD-CLOSED]",
+      "outcome": "passed",
+      "time": 0.3,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_transitions.py::test_illegal_transitions[REJECTED-SUBMITTED]",
+      "outcome": "passed",
+      "time": 0.259,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_transitions.py::test_illegal_transitions[CLOSED-REOPENED]",
+      "outcome": "passed",
+      "time": 0.27,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_services.py::test_closed_complaints_do_not_count_toward_limit",
+      "outcome": "passed",
+      "time": 0.348,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_transitions.py::test_illegal_transitions[CLOSED-ON_HOLD]",
+      "outcome": "passed",
+      "time": 0.259,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_transitions.py::test_illegal_transitions[REJECTED-ON_HOLD]",
+      "outcome": "passed",
+      "time": 0.328,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_transitions.py::test_illegal_transitions[REOPENED-ON_HOLD]",
+      "outcome": "passed",
+      "time": 0.341,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_transitions.py::test_illegal_transitions[REJECTED-REOPENED]",
+      "outcome": "passed",
+      "time": 0.254,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_transitions.py::test_illegal_transitions[REOPENED-REOPENED]",
+      "outcome": "passed",
+      "time": 0.236,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_transitions.py::test_rating_bva[6-False]",
+      "outcome": "passed",
+      "time": 0.372,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_transitions.py::test_illegal_transitions[REJECTED-ASSIGNED]",
+      "outcome": "passed",
+      "time": 0.24,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_transitions.py::test_illegal_transitions[CLOSED-REJECTED]",
+      "outcome": "passed",
+      "time": 0.295,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_transitions.py::test_rating_bva[0-False]",
+      "outcome": "passed",
+      "time": 0.613,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_transitions.py::test_only_head_or_admin_can_assign[staff_user]",
+      "outcome": "passed",
+      "time": 0.306,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_transitions.py::test_head_of_other_department_cannot_assign",
+      "outcome": "passed",
+      "time": 0.272,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_transitions.py::test_illegal_transitions[REOPENED-RESOLVED]",
+      "outcome": "passed",
+      "time": 0.316,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_transitions.py::test_illegal_transitions[REOPENED-REJECTED]",
+      "outcome": "passed",
+      "time": 0.355,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_transitions.py::test_illegal_transitions[REJECTED-RESOLVED]",
+      "outcome": "passed",
+      "time": 0.301,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_transitions.py::test_illegal_transitions[REJECTED-REJECTED]",
+      "outcome": "passed",
+      "time": 0.279,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_transitions.py::test_illegal_transitions[REJECTED-IN_PROGRESS]",
+      "outcome": "passed",
+      "time": 0.282,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_transitions.py::test_assign_sets_first_response_and_notifies",
+      "outcome": "passed",
+      "time": 0.3,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_transitions.py::test_reassign_needs_a_different_person",
+      "outcome": "passed",
+      "time": 0.362,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_transitions.py::test_only_head_or_admin_can_assign[student2]",
+      "outcome": "passed",
+      "time": 0.251,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_transitions.py::test_assignee_must_be_active_staff_of_department",
+      "outcome": "passed",
+      "time": 0.223,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_transitions.py::test_illegal_transitions[REJECTED-CLOSED]",
+      "outcome": "passed",
+      "time": 0.223,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_transitions.py::test_reject_reason_bva[10-True]",
+      "outcome": "passed",
+      "time": 0.22,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_transitions.py::test_reject_reason_bva[0-False]",
+      "outcome": "passed",
+      "time": 0.414,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_transitions.py::test_happy_path_to_closed_with_rating",
+      "outcome": "passed",
+      "time": 0.309,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_transitions.py::test_reject_reason_bva[501-False]",
+      "outcome": "passed",
+      "time": 0.323,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_transitions.py::test_admin_can_assign",
+      "outcome": "passed",
+      "time": 0.334,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_transitions.py::test_rating_bva[1-True]",
+      "outcome": "passed",
+      "time": 0.412,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_transitions.py::test_only_head_or_admin_can_assign[student]",
+      "outcome": "passed",
+      "time": 0.394,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_transitions.py::test_only_assignee_moves_work",
+      "outcome": "passed",
+      "time": 0.283,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_transitions.py::test_reject_reason_bva[500-True]",
+      "outcome": "passed",
+      "time": 0.309,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_transitions.py::test_resolution_note_bva[20-True]",
+      "outcome": "passed",
+      "time": 0.365,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_transitions.py::test_student_can_withdraw_before_assignment",
+      "outcome": "passed",
+      "time": 0.264,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_transitions.py::test_on_hold_pauses_the_clock",
+      "outcome": "passed",
+      "time": 0.438,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_transitions.py::test_reject_reason_bva[9-False]",
+      "outcome": "passed",
+      "time": 0.214,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_transitions.py::test_resolution_note_bva[19-False]",
+      "outcome": "passed",
+      "time": 0.26,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_transitions.py::test_reopen_then_work_again",
+      "outcome": "passed",
+      "time": 0.355,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_transitions.py::test_auto_close_after_three_days",
+      "outcome": "passed",
+      "time": 0.393,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_transitions.py::test_other_student_cannot_withdraw",
+      "outcome": "passed",
+      "time": 0.251,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_transitions.py::test_rating_bva[5-True]",
+      "outcome": "passed",
+      "time": 0.42,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_transitions.py::test_resolution_note_bva[1000-True]",
+      "outcome": "passed",
+      "time": 0.408,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_transitions.py::test_reopen_window_seven_days[8-False]",
+      "outcome": "passed",
+      "time": 0.422,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_transitions.py::test_auto_close_leaves_recent_ones",
+      "outcome": "passed",
+      "time": 0.357,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_transitions.py::test_every_transition_is_audited",
+      "outcome": "passed",
+      "time": 0.288,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_transitions.py::test_sla_sweep_thresholds[10-False-False-0]",
+      "outcome": "passed",
+      "time": 0.402,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_transitions.py::test_sla_sweep_thresholds[20-True-False-0]",
+      "outcome": "passed",
+      "time": 0.292,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_transitions.py::test_reopen_window_seven_days[6-True]",
+      "outcome": "passed",
+      "time": 0.328,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_transitions.py::test_sla_sweep_is_idempotent",
+      "outcome": "passed",
+      "time": 0.313,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_transitions.py::test_hold_needs_reason",
+      "outcome": "passed",
+      "time": 0.346,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_views.py::test_submit_form_redirects_to_detail",
+      "outcome": "passed",
+      "time": 1.499,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_transitions.py::test_sla_sweep_thresholds[37-True-True-2]",
+      "outcome": "passed",
+      "time": 0.35,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_transitions.py::test_third_reopen_refused",
+      "outcome": "passed",
+      "time": 0.399,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_transitions.py::test_on_hold_complaints_skip_the_sweep",
+      "outcome": "passed",
+      "time": 0.314,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_transitions.py::test_sla_sweep_thresholds[25-True-True-1]",
+      "outcome": "passed",
+      "time": 0.341,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_transitions.py::test_available_actions_per_role",
+      "outcome": "passed",
+      "time": 0.253,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_views.py::test_duplicate_warning_then_confirm",
+      "outcome": "passed",
+      "time": 1.254,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_views.py::test_upload_through_form",
+      "outcome": "passed",
+      "time": 0.844,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_views.py::test_page_access_by_role[student-complaints:queue-403]",
+      "outcome": "passed",
+      "time": 0.447,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_views.py::test_submit_form_shows_field_errors",
+      "outcome": "passed",
+      "time": 0.878,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_views.py::test_page_access_by_role[student-complaints:mine-200]",
+      "outcome": "passed",
+      "time": 0.672,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_views.py::test_page_access_by_role[staff_user-complaints:mine-403]",
+      "outcome": "passed",
+      "time": 0.751,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_views.py::test_page_access_by_role[admin_user-complaints:queue-200]",
+      "outcome": "passed",
+      "time": 1.483,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_views.py::test_page_access_by_role[staff_user-complaints:queue-200]",
+      "outcome": "passed",
+      "time": 0.634,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_views.py::test_page_access_by_role[staff_user-complaints:new-403]",
+      "outcome": "passed",
+      "time": 0.528,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_views.py::test_anonymous_complaint_hides_student_name",
+      "outcome": "passed",
+      "time": 0.729,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_views.py::test_topbar_search_routes_by_role",
+      "outcome": "passed",
+      "time": 0.337,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_views.py::test_illegal_status_post_shows_error",
+      "outcome": "passed",
+      "time": 0.31,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_views.py::test_student_internal_flag_is_ignored",
+      "outcome": "passed",
+      "time": 0.279,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_views.py::test_confidential_hidden_from_unassigned_staff",
+      "outcome": "passed",
+      "time": 0.984,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_views.py::test_status_buttons_follow_the_workflow",
+      "outcome": "passed",
+      "time": 0.349,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_views.py::test_queue_filters[priority=HIGH-False]",
+      "outcome": "passed",
+      "time": 0.237,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_views.py::test_queue_filters[priority=MEDIUM-True]",
+      "outcome": "passed",
+      "time": 0.31,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_views.py::test_student_confirms_and_rates",
+      "outcome": "passed",
+      "time": 0.558,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_views.py::test_page_access_by_role[dh_it-complaints:queue-200]",
+      "outcome": "passed",
+      "time": 0.252,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_views.py::test_student_dashboard_counts",
+      "outcome": "passed",
+      "time": 0.312,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_views.py::test_detail_hidden_from_other_students",
+      "outcome": "passed",
+      "time": 0.267,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_views.py::test_queue_filters[status=SUBMITTED-True]",
+      "outcome": "passed",
+      "time": 0.331,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_views.py::test_attachment_hidden_from_other_students",
+      "outcome": "passed",
+      "time": 0.3,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_views.py::test_queue_filters[status=CLOSED-False]",
+      "outcome": "passed",
+      "time": 0.585,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_sla.py::test_business_deadline[start1-1-expected1]",
+      "outcome": "passed",
+      "time": 0.084,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_views.py::test_queue_filters[q=zzz-False]",
+      "outcome": "passed",
+      "time": 0.404,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_sla.py::test_business_deadline[start0-8-expected0]",
+      "outcome": "passed",
+      "time": 0.122,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_views.py::test_withdraw_via_service_shows_in_list",
+      "outcome": "passed",
+      "time": 0.34,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_views.py::test_resolve_via_page",
+      "outcome": "passed",
+      "time": 0.481,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_sla.py::test_business_deadline[start2-8-expected2]",
+      "outcome": "passed",
+      "time": 0.098,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_sla.py::test_business_deadline[start3-8-expected3]",
+      "outcome": "passed",
+      "time": 0.09,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_views.py::test_staff_home_redirects_to_queue",
+      "outcome": "passed",
+      "time": 0.196,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_sla.py::test_business_deadline[start7-40-expected7]",
+      "outcome": "passed",
+      "time": 0.125,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_sla.py::test_holiday_is_skipped",
+      "outcome": "passed",
+      "time": 0.114,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_views.py::test_comment_post_and_internal_note_visibility",
+      "outcome": "passed",
+      "time": 0.418,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_sla.py::test_business_seconds_between[start2-end2-0]",
+      "outcome": "passed",
+      "time": 0.136,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_sla.py::test_business_seconds_between[start0-end0-8]",
+      "outcome": "passed",
+      "time": 0.151,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_sla.py::test_business_seconds_between[start3-end3-0]",
+      "outcome": "passed",
+      "time": 0.239,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_sla.py::test_business_seconds_between[start4-end4-0]",
+      "outcome": "passed",
+      "time": 0.225,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_sla.py::test_business_seconds_between[start1-end1-2]",
+      "outcome": "passed",
+      "time": 0.237,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_sla.py::test_business_deadline[start6-1-expected6]",
+      "outcome": "passed",
+      "time": 0.233,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_sla.py::test_business_deadline[start5-1-expected5]",
+      "outcome": "passed",
+      "time": 0.216,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_sla.py::test_paused_time_extends_deadline",
+      "outcome": "passed",
+      "time": 0.194,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_sla.py::test_elapsed_wall_clock_for_critical",
+      "outcome": "passed",
+      "time": 0.187,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_complaint_views.py::test_queue_filters[q=library-True]",
+      "outcome": "passed",
+      "time": 0.405,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_sla.py::test_critical_counts_round_the_clock",
+      "outcome": "passed",
+      "time": 0.119,
+      "message": "",
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/unit/test_sla.py::test_business_deadline[start4-1-expected4]",
+      "outcome": "passed",
+      "time": 0.434,
+      "message": "",
+      "detail": ""
+    }
+  ],
+  "flaky": [],
+  "pass_rate": 99.5
+}

@@ -1,0 +1,27 @@
+[
+  {
+    "id": "DEF-20261212-041518-01",
+    "title": "TC-CMP-013: Fifth open complaint allowed, sixth refused (BVA) - Failed: DID NOT RAISE OpenLimitReached",
+    "story": "US-CMP-001",
+    "test_cases": [
+      "TC-CMP-013"
+    ],
+    "severity": "S2",
+    "priority": "High",
+    "steps": [
+      "Use exactly 5 open complaints per student",
+      "Run: pytest \"tests/unit/test_complaint_services.py::test_open_complaint_limit\""
+    ],
+    "expected": [
+      "Accepted"
+    ],
+    "actual": "Failed: DID NOT RAISE OpenLimitReached",
+    "evidence": {
+      "test": "tests/unit/test_complaint_services.py::test_open_complaint_limit",
+      "junit": "D:\\Projects\\campuscare\\qa\\runs\\20261212-041518-ep-cmp\\05_execution\\junit.xml",
+      "allure": "D:\\Projects\\campuscare\\qa\\runs\\20261212-041518-ep-cmp\\05_execution\\allure-results"
+    },
+    "category": "PRODUCT_BUG",
+    "status": "Approved"
+  }
+]

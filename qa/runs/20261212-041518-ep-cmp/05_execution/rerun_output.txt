@@ -1,0 +1,25 @@
+F                                                                        [100%]
+================================== FAILURES ===================================
+__________________________ test_open_complaint_limit __________________________
+
+make_complaint = <function make_complaint.<locals>.make at 0x000002C2B0B6ECA0>
+
+    @allure.title("TC-CMP-013: Fifth open complaint allowed, sixth refused (BVA)")
+    @pytest.mark.tc("TC-CMP-013")
+    @pytest.mark.p1
+    def test_open_complaint_limit(make_complaint):
+        topics = ["printer", "projector", "router", "laptop", "scanner", "speaker"]
+        for t in topics[:5]:
+            make_complaint(
+                title=f"The {t} in lab 3 is broken",
+                description=f"Since last week the {t} in computer lab 3 has stopped working completely.",
+                confirm_duplicate=True,
+            )
+>       with pytest.raises(OpenLimitReached):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE OpenLimitReached
+
+tests\unit\test_complaint_services.py:161: Failed
+=========================== short test summary info ===========================
+FAILED tests/unit/test_complaint_services.py::test_open_complaint_limit - Fai...
+1 failed in 2.60s

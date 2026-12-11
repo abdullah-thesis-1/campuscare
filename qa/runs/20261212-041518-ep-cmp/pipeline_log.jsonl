@@ -1,0 +1,15 @@
+{"time": "2026-12-12T04:15:18", "agent": "orchestrator", "event": "start", "target": "EP-CMP", "llm": false, "e2e": false, "jira": true}
+{"time": "2026-12-12T04:15:18", "agent": "requirement-agent", "event": "done", "summary": "11 stories, 32 requirements, 13 open questions"}
+{"time": "2026-12-12T04:15:27", "agent": "orchestrator", "event": "gate 1 approved", "gate": "Open questions"}
+{"time": "2026-12-12T04:15:28", "agent": "test-design-agent", "event": "done", "summary": "120 test cases {'EP': 51, 'BVA': 40, 'DT': 9, 'UC': 11, 'ST': 9}"}
+{"time": "2026-12-12T04:15:28", "agent": "test-review-agent", "event": "done", "summary": "score 90/100, 5 findings"}
+{"time": "2026-12-12T04:15:31", "agent": "orchestrator", "event": "gate 2 approved", "gate": "Test cases"}
+{"time": "2026-12-12T04:15:31", "agent": "automation-agent", "event": "done", "summary": "38/120 mapped to existing tests, 82 skeletons generated"}
+{"time": "2026-12-12T04:15:31", "agent": "execution-agent", "event": "running pytest", "markers": "complaints and not e2e"}
+{"time": "2026-12-12T04:16:08", "agent": "execution-agent", "event": "done", "summary": "202 run, 201 passed, 1 failed, 0 flaky, pass rate 99.5%"}
+{"time": "2026-12-12T04:16:08", "agent": "failure-analysis-agent", "event": "done", "summary": "1 failures {'PRODUCT_BUG': 1}"}
+{"time": "2026-12-12T04:16:09", "agent": "defect-agent", "event": "done", "summary": "1 defect drafts"}
+{"time": "2026-12-12T04:16:35", "agent": "orchestrator", "event": "gate 3 approved 1 of 1"}
+{"time": "2026-12-12T04:16:38", "agent": "defect-agent", "event": "bug created", "key": "CC-51", "story": "CC-18"}
+{"time": "2026-12-12T04:16:38", "agent": "reporting-agent", "event": "done", "summary": "pass rate 99.5%, RTM 141 rows"}
+{"time": "2026-12-12T04:16:38", "agent": "orchestrator", "event": "finished", "pass_rate": 99.5}

@@ -1,0 +1,739 @@
+# EP-APT: test cases designed by the AI workflow and approved at Gate 2 (20261212-043604-ep-apt).
+- id: TC-APT-AI-001-01
+  title: 'Valid case: Slot length 15/20/30/45 minutes per office; Mon-Fri 09-17, lunch
+    13-14 and holidays excluded'
+  module: APT
+  story: US-APT-001
+  requirements:
+  - US-APT-001-AC1
+  type: Functional
+  technique: EP
+  polarity: Positive
+  priority: P1
+  steps:
+  - Prepare data that satisfies the rule
+  - Perform the action
+  expected_results:
+  - 'Accepted: Slot length 15/20/30/45 minutes per office; Mon-Fri 09-17, lunch 13-14
+    and holidays excluded'
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043604-ep-apt
+- id: TC-APT-AI-001-02
+  title: Fri length bva 8 characters (allowed 9-17)
+  module: APT
+  story: US-APT-001
+  requirements:
+  - US-APT-001-AC1
+  type: Functional
+  technique: BVA
+  polarity: Negative
+  priority: P1
+  steps:
+  - Set Fri to 8 characters
+  - Perform the action
+  expected_results:
+  - Rejected with a clear validation message
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043604-ep-apt
+- id: TC-APT-AI-001-03
+  title: Fri length bva 9 characters (allowed 9-17)
+  module: APT
+  story: US-APT-001
+  requirements:
+  - US-APT-001-AC1
+  type: Functional
+  technique: BVA
+  polarity: Edge
+  priority: P1
+  steps:
+  - Set Fri to 9 characters
+  - Perform the action
+  expected_results:
+  - Accepted
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043604-ep-apt
+- id: TC-APT-AI-001-04
+  title: Fri length bva 17 characters (allowed 9-17)
+  module: APT
+  story: US-APT-001
+  requirements:
+  - US-APT-001-AC1
+  type: Functional
+  technique: BVA
+  polarity: Edge
+  priority: P1
+  steps:
+  - Set Fri to 17 characters
+  - Perform the action
+  expected_results:
+  - Accepted
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043604-ep-apt
+- id: TC-APT-AI-001-05
+  title: Fri length bva 18 characters (allowed 9-17)
+  module: APT
+  story: US-APT-001
+  requirements:
+  - US-APT-001-AC1
+  type: Functional
+  technique: BVA
+  polarity: Negative
+  priority: P1
+  steps:
+  - Set Fri to 18 characters
+  - Perform the action
+  expected_results:
+  - Rejected with a clear validation message
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043604-ep-apt
+- id: TC-APT-AI-001-06
+  title: Lunch length bva 12 and (allowed 13-14)
+  module: APT
+  story: US-APT-001
+  requirements:
+  - US-APT-001-AC1
+  type: Functional
+  technique: BVA
+  polarity: Negative
+  priority: P1
+  steps:
+  - Set lunch to 12 and
+  - Perform the action
+  expected_results:
+  - Rejected with a clear validation message
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043604-ep-apt
+- id: TC-APT-AI-001-07
+  title: Lunch length bva 13 and (allowed 13-14)
+  module: APT
+  story: US-APT-001
+  requirements:
+  - US-APT-001-AC1
+  type: Functional
+  technique: BVA
+  polarity: Edge
+  priority: P1
+  steps:
+  - Set lunch to 13 and
+  - Perform the action
+  expected_results:
+  - Accepted
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043604-ep-apt
+- id: TC-APT-AI-001-08
+  title: Lunch length bva 14 and (allowed 13-14)
+  module: APT
+  story: US-APT-001
+  requirements:
+  - US-APT-001-AC1
+  type: Functional
+  technique: BVA
+  polarity: Edge
+  priority: P1
+  steps:
+  - Set lunch to 14 and
+  - Perform the action
+  expected_results:
+  - Accepted
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043604-ep-apt
+- id: TC-APT-AI-001-09
+  title: Lunch length bva 15 and (allowed 13-14)
+  module: APT
+  story: US-APT-001
+  requirements:
+  - US-APT-001-AC1
+  type: Functional
+  technique: BVA
+  polarity: Negative
+  priority: P1
+  steps:
+  - Set lunch to 15 and
+  - Perform the action
+  expected_results:
+  - Rejected with a clear validation message
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043604-ep-apt
+- id: TC-APT-AI-001-10
+  title: 'Main flow: Staff publish availability slots'
+  module: APT
+  story: US-APT-001
+  requirements:
+  - US-APT-001-AC1
+  type: End-to-end
+  technique: UC
+  polarity: Positive
+  priority: P1
+  steps:
+  - Log in as the story's user
+  - As staff, I want to set the times I am available, so that students can book me.
+  expected_results:
+  - The goal in the story is reached
+  - Notifications and history are recorded
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043604-ep-apt
+- id: TC-APT-AI-002-01
+  title: 'Valid case: Book from 2 hours to 14 days ahead; purpose 10-300 characters'
+  module: APT
+  story: US-APT-002
+  requirements:
+  - US-APT-002-AC1
+  type: Functional
+  technique: EP
+  polarity: Positive
+  priority: P1
+  steps:
+  - Prepare data that satisfies the rule
+  - Perform the action
+  expected_results:
+  - 'Accepted: Book from 2 hours to 14 days ahead; purpose 10-300 characters'
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043604-ep-apt
+- id: TC-APT-AI-002-02
+  title: Purpose length bva 9 characters (allowed 10-300)
+  module: APT
+  story: US-APT-002
+  requirements:
+  - US-APT-002-AC1
+  type: Functional
+  technique: BVA
+  polarity: Negative
+  priority: P1
+  steps:
+  - Set purpose to 9 characters
+  - Perform the action
+  expected_results:
+  - Rejected with a clear validation message
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043604-ep-apt
+- id: TC-APT-AI-002-03
+  title: Purpose length bva 10 characters (allowed 10-300)
+  module: APT
+  story: US-APT-002
+  requirements:
+  - US-APT-002-AC1
+  type: Functional
+  technique: BVA
+  polarity: Edge
+  priority: P1
+  steps:
+  - Set purpose to 10 characters
+  - Perform the action
+  expected_results:
+  - Accepted
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043604-ep-apt
+- id: TC-APT-AI-002-04
+  title: Purpose length bva 300 characters (allowed 10-300)
+  module: APT
+  story: US-APT-002
+  requirements:
+  - US-APT-002-AC1
+  type: Functional
+  technique: BVA
+  polarity: Edge
+  priority: P1
+  steps:
+  - Set purpose to 300 characters
+  - Perform the action
+  expected_results:
+  - Accepted
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043604-ep-apt
+- id: TC-APT-AI-002-05
+  title: Purpose length bva 301 characters (allowed 10-300)
+  module: APT
+  story: US-APT-002
+  requirements:
+  - US-APT-002-AC1
+  type: Functional
+  technique: BVA
+  polarity: Negative
+  priority: P1
+  steps:
+  - Set purpose to 301 characters
+  - Perform the action
+  expected_results:
+  - Rejected with a clear validation message
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043604-ep-apt
+- id: TC-APT-AI-002-06
+  title: 'Valid case: Max 1 per office per day and 3 upcoming in total'
+  module: APT
+  story: US-APT-002
+  requirements:
+  - US-APT-002-AC2
+  type: Functional
+  technique: EP
+  polarity: Positive
+  priority: P1
+  steps:
+  - Prepare data that satisfies the rule
+  - Perform the action
+  expected_results:
+  - 'Accepted: Max 1 per office per day and 3 upcoming in total'
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043604-ep-apt
+- id: TC-APT-AI-002-07
+  title: 'Limit reached: 1 per office per day and'
+  module: APT
+  story: US-APT-002
+  requirements:
+  - US-APT-002-AC2
+  type: Functional
+  technique: BVA
+  polarity: Edge
+  priority: P1
+  steps:
+  - Use exactly 1 per office per day and
+  expected_results:
+  - Accepted
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043604-ep-apt
+- id: TC-APT-AI-002-08
+  title: 'Limit exceeded: 2 per office per day and'
+  module: APT
+  story: US-APT-002
+  requirements:
+  - US-APT-002-AC2
+  type: Functional
+  technique: BVA
+  polarity: Negative
+  priority: P1
+  steps:
+  - Use 2 per office per day and
+  expected_results:
+  - Rejected with a clear message
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043604-ep-apt
+- id: TC-APT-AI-002-09
+  title: 'Valid case: Two people booking the same slot at once - exactly one succeeds,
+    the other gets 409'
+  module: APT
+  story: US-APT-002
+  requirements:
+  - US-APT-002-AC3
+  type: Functional
+  technique: EP
+  polarity: Positive
+  priority: P1
+  steps:
+  - Prepare data that satisfies the rule
+  - Perform the action
+  expected_results:
+  - 'Accepted: Two people booking the same slot at once - exactly one succeeds, the
+    other gets 409'
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043604-ep-apt
+- id: TC-APT-AI-002-10
+  title: 'Unauthorised role is refused: Two people booking the same slot at once -
+    exactly one succeeds, the other gets 409'
+  module: APT
+  story: US-APT-002
+  requirements:
+  - US-APT-002-AC3
+  type: Functional
+  technique: DT
+  polarity: Negative
+  priority: P1
+  steps:
+  - Log in as a role the rule excludes
+  - Attempt the action
+  expected_results:
+  - HTTP 403 or 404; nothing changes; no data leaks
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043604-ep-apt
+- id: TC-APT-AI-002-11
+  title: 'Error contract: returns 409'
+  module: APT
+  story: US-APT-002
+  requirements:
+  - US-APT-002-AC3
+  type: Functional
+  technique: EP
+  polarity: Negative
+  priority: P1
+  steps:
+  - Trigger the error condition through the API
+  expected_results:
+  - Response uses 409 with the standard error body
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043604-ep-apt
+- id: TC-APT-AI-002-12
+  title: 'Main flow: Student books an appointment'
+  module: APT
+  story: US-APT-002
+  requirements:
+  - US-APT-002-AC1
+  - US-APT-002-AC2
+  - US-APT-002-AC3
+  type: End-to-end
+  technique: UC
+  polarity: Positive
+  priority: P1
+  steps:
+  - Log in as the story's user
+  - As a student, I want to book a free slot with a service office, so that I do not
+    wait in a queue.
+  expected_results:
+  - The goal in the story is reached
+  - Notifications and history are recorded
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043604-ep-apt
+- id: TC-APT-AI-003-01
+  title: 'Valid case: Cancel until 1 hour before start; reschedule until 2 hours before,
+    at most twice'
+  module: APT
+  story: US-APT-003
+  requirements:
+  - US-APT-003-AC1
+  type: Functional
+  technique: EP
+  polarity: Positive
+  priority: P1
+  steps:
+  - Prepare data that satisfies the rule
+  - Perform the action
+  expected_results:
+  - 'Accepted: Cancel until 1 hour before start; reschedule until 2 hours before,
+    at most twice'
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043604-ep-apt
+- id: TC-APT-AI-003-02
+  title: 'Invalid case: Cancel until 1 hour before start; reschedule until 2 hours
+    before, at most twice'
+  module: APT
+  story: US-APT-003
+  requirements:
+  - US-APT-003-AC1
+  type: Functional
+  technique: EP
+  polarity: Negative
+  priority: P1
+  steps:
+  - Prepare data that breaks the rule
+  - Perform the action
+  expected_results:
+  - Rejected; clear message; no partial save
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043604-ep-apt
+- id: TC-APT-AI-003-03
+  title: 'Main flow: Student cancels or reschedules'
+  module: APT
+  story: US-APT-003
+  requirements:
+  - US-APT-003-AC1
+  type: End-to-end
+  technique: UC
+  polarity: Positive
+  priority: P1
+  steps:
+  - Log in as the story's user
+  - As a student, I want to cancel or move my appointment, so that the slot is freed
+    for others.
+  expected_results:
+  - The goal in the story is reached
+  - Notifications and history are recorded
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043604-ep-apt
+- id: TC-APT-AI-004-01
+  title: 'Valid case: Max 10 per office per day; first in line gets 30 minutes to
+    confirm'
+  module: APT
+  story: US-APT-004
+  requirements:
+  - US-APT-004-AC1
+  type: Functional
+  technique: EP
+  polarity: Positive
+  priority: P2
+  steps:
+  - Prepare data that satisfies the rule
+  - Perform the action
+  expected_results:
+  - 'Accepted: Max 10 per office per day; first in line gets 30 minutes to confirm'
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043604-ep-apt
+- id: TC-APT-AI-004-02
+  title: 'Limit reached: 10 per office per day'
+  module: APT
+  story: US-APT-004
+  requirements:
+  - US-APT-004-AC1
+  type: Functional
+  technique: BVA
+  polarity: Edge
+  priority: P2
+  steps:
+  - Use exactly 10 per office per day
+  expected_results:
+  - Accepted
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043604-ep-apt
+- id: TC-APT-AI-004-03
+  title: 'Limit exceeded: 11 per office per day'
+  module: APT
+  story: US-APT-004
+  requirements:
+  - US-APT-004-AC1
+  type: Functional
+  technique: BVA
+  polarity: Negative
+  priority: P2
+  steps:
+  - Use 11 per office per day
+  expected_results:
+  - Rejected with a clear message
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043604-ep-apt
+- id: TC-APT-AI-004-04
+  title: 'Main flow: Waitlist for full days'
+  module: APT
+  story: US-APT-004
+  requirements:
+  - US-APT-004-AC1
+  type: End-to-end
+  technique: UC
+  polarity: Positive
+  priority: P2
+  steps:
+  - Log in as the story's user
+  - As a student, I want to join a waitlist, so that I get a slot when someone cancels.
+  expected_results:
+  - The goal in the story is reached
+  - Notifications and history are recorded
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043604-ep-apt
+- id: TC-APT-AI-005-01
+  title: 'Valid case: Staff can cancel with a reason; mark no-show up to 30 minutes
+    after start'
+  module: APT
+  story: US-APT-005
+  requirements:
+  - US-APT-005-AC1
+  type: Functional
+  technique: EP
+  polarity: Positive
+  priority: P2
+  steps:
+  - Prepare data that satisfies the rule
+  - Perform the action
+  expected_results:
+  - 'Accepted: Staff can cancel with a reason; mark no-show up to 30 minutes after
+    start'
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043604-ep-apt
+- id: TC-APT-AI-005-02
+  title: 'Limit reached: 30 minutes after start'
+  module: APT
+  story: US-APT-005
+  requirements:
+  - US-APT-005-AC1
+  type: Functional
+  technique: BVA
+  polarity: Edge
+  priority: P2
+  steps:
+  - Use exactly 30 minutes after start
+  expected_results:
+  - Accepted
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043604-ep-apt
+- id: TC-APT-AI-005-03
+  title: 'Limit exceeded: 31 minutes after start'
+  module: APT
+  story: US-APT-005
+  requirements:
+  - US-APT-005-AC1
+  type: Functional
+  technique: BVA
+  polarity: Negative
+  priority: P2
+  steps:
+  - Use 31 minutes after start
+  expected_results:
+  - Rejected with a clear message
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043604-ep-apt
+- id: TC-APT-AI-005-04
+  title: 'Valid case: 3 no-shows in 30 days blocks booking for 7 days'
+  module: APT
+  story: US-APT-005
+  requirements:
+  - US-APT-005-AC2
+  type: Functional
+  technique: EP
+  polarity: Positive
+  priority: P2
+  steps:
+  - Prepare data that satisfies the rule
+  - Perform the action
+  expected_results:
+  - 'Accepted: 3 no-shows in 30 days blocks booking for 7 days'
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043604-ep-apt
+- id: TC-APT-AI-005-05
+  title: 'Invalid case: 3 no-shows in 30 days blocks booking for 7 days'
+  module: APT
+  story: US-APT-005
+  requirements:
+  - US-APT-005-AC2
+  type: Functional
+  technique: EP
+  polarity: Negative
+  priority: P2
+  steps:
+  - Prepare data that breaks the rule
+  - Perform the action
+  expected_results:
+  - Rejected; clear message; no partial save
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043604-ep-apt
+- id: TC-APT-AI-005-06
+  title: 'Main flow: Staff schedule, attendance and no-shows'
+  module: APT
+  story: US-APT-005
+  requirements:
+  - US-APT-005-AC1
+  - US-APT-005-AC2
+  type: End-to-end
+  technique: UC
+  polarity: Positive
+  priority: P2
+  steps:
+  - Log in as the story's user
+  - As staff, I want to see my day and mark attendance, so that no-shows are tracked.
+  expected_results:
+  - The goal in the story is reached
+  - Notifications and history are recorded
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043604-ep-apt
+- id: TC-APT-AI-006-01
+  title: 'Valid case: Email and in-app reminder 24 hours and 1 hour before'
+  module: APT
+  story: US-APT-006
+  requirements:
+  - US-APT-006-AC1
+  type: Functional
+  technique: EP
+  polarity: Positive
+  priority: P2
+  steps:
+  - Prepare data that satisfies the rule
+  - Perform the action
+  expected_results:
+  - 'Accepted: Email and in-app reminder 24 hours and 1 hour before'
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043604-ep-apt
+- id: TC-APT-AI-006-02
+  title: 'Invalid case: Email and in-app reminder 24 hours and 1 hour before'
+  module: APT
+  story: US-APT-006
+  requirements:
+  - US-APT-006-AC1
+  type: Functional
+  technique: EP
+  polarity: Negative
+  priority: P2
+  steps:
+  - Prepare data that breaks the rule
+  - Perform the action
+  expected_results:
+  - Rejected; clear message; no partial save
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043604-ep-apt
+- id: TC-APT-AI-006-03
+  title: 'Main flow: Appointment reminders'
+  module: APT
+  story: US-APT-006
+  requirements:
+  - US-APT-006-AC1
+  type: End-to-end
+  technique: UC
+  polarity: Positive
+  priority: P2
+  steps:
+  - Log in as the story's user
+  - As a student, I want reminders before my appointment, so that I do not forget
+    it.
+  expected_results:
+  - The goal in the story is reached
+  - Notifications and history are recorded
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043604-ep-apt

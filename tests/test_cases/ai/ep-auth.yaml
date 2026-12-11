@@ -1,0 +1,1142 @@
+# EP-AUTH: test cases designed by the AI workflow and approved at Gate 2 (20261212-043400-ep-auth).
+- id: TC-AUTH-AI-001-01
+  title: 'Valid case: Full name 3-50 letters; email must end with the campus domain
+    and be unique (case-insensitive)'
+  module: AUTH
+  story: US-AUTH-001
+  requirements:
+  - US-AUTH-001-AC1
+  type: Functional
+  technique: EP
+  polarity: Positive
+  priority: P1
+  steps:
+  - Prepare data that satisfies the rule
+  - Perform the action
+  expected_results:
+  - 'Accepted: Full name 3-50 letters; email must end with the campus domain and be
+    unique (case-insensitive)'
+  automation: Automated
+  source: rules
+  status: Approved
+  script: tests/unit/test_validators.py::test_campus_email
+  approved_in: 20261212-043400-ep-auth
+- id: TC-AUTH-AI-001-02
+  title: Full name length bva 2 letters (allowed 3-50)
+  module: AUTH
+  story: US-AUTH-001
+  requirements:
+  - US-AUTH-001-AC1
+  type: Functional
+  technique: BVA
+  polarity: Negative
+  priority: P1
+  steps:
+  - Set Full name to 2 letters
+  - Perform the action
+  expected_results:
+  - Rejected with a clear validation message
+  automation: Automated
+  source: rules
+  status: Approved
+  script: tests/unit/test_validators.py::test_full_name
+  approved_in: 20261212-043400-ep-auth
+- id: TC-AUTH-AI-001-03
+  title: Full name length bva 3 letters (allowed 3-50)
+  module: AUTH
+  story: US-AUTH-001
+  requirements:
+  - US-AUTH-001-AC1
+  type: Functional
+  technique: BVA
+  polarity: Edge
+  priority: P1
+  steps:
+  - Set Full name to 3 letters
+  - Perform the action
+  expected_results:
+  - Accepted
+  automation: Automated
+  source: rules
+  status: Approved
+  script: tests/unit/test_validators.py::test_full_name
+  approved_in: 20261212-043400-ep-auth
+- id: TC-AUTH-AI-001-04
+  title: Full name length bva 50 letters (allowed 3-50)
+  module: AUTH
+  story: US-AUTH-001
+  requirements:
+  - US-AUTH-001-AC1
+  type: Functional
+  technique: BVA
+  polarity: Edge
+  priority: P1
+  steps:
+  - Set Full name to 50 letters
+  - Perform the action
+  expected_results:
+  - Accepted
+  automation: Automated
+  source: rules
+  status: Approved
+  script: tests/unit/test_validators.py::test_full_name
+  approved_in: 20261212-043400-ep-auth
+- id: TC-AUTH-AI-001-05
+  title: Full name length bva 51 letters (allowed 3-50)
+  module: AUTH
+  story: US-AUTH-001
+  requirements:
+  - US-AUTH-001-AC1
+  type: Functional
+  technique: BVA
+  polarity: Negative
+  priority: P1
+  steps:
+  - Set Full name to 51 letters
+  - Perform the action
+  expected_results:
+  - Rejected with a clear validation message
+  automation: Automated
+  source: rules
+  status: Approved
+  script: tests/unit/test_validators.py::test_full_name
+  approved_in: 20261212-043400-ep-auth
+- id: TC-AUTH-AI-001-06
+  title: 'Valid case: Student ID format 22BSCS-0456 and unique; phone optional 03XXXXXXXXX'
+  module: AUTH
+  story: US-AUTH-001
+  requirements:
+  - US-AUTH-001-AC2
+  type: Functional
+  technique: EP
+  polarity: Positive
+  priority: P1
+  steps:
+  - Prepare data that satisfies the rule
+  - Perform the action
+  expected_results:
+  - 'Accepted: Student ID format 22BSCS-0456 and unique; phone optional 03XXXXXXXXX'
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043400-ep-auth
+- id: TC-AUTH-AI-001-07
+  title: 'Invalid case: Student ID format 22BSCS-0456 and unique; phone optional 03XXXXXXXXX'
+  module: AUTH
+  story: US-AUTH-001
+  requirements:
+  - US-AUTH-001-AC2
+  type: Functional
+  technique: EP
+  polarity: Negative
+  priority: P1
+  steps:
+  - Prepare data that breaks the rule
+  - Perform the action
+  expected_results:
+  - Rejected; clear message; no partial save
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043400-ep-auth
+- id: TC-AUTH-AI-001-08
+  title: 'Valid case: Password 8-64 chars with upper, lower, number and special character,
+    not similar to the email'
+  module: AUTH
+  story: US-AUTH-001
+  requirements:
+  - US-AUTH-001-AC3
+  type: Functional
+  technique: EP
+  polarity: Positive
+  priority: P1
+  steps:
+  - Prepare data that satisfies the rule
+  - Perform the action
+  expected_results:
+  - 'Accepted: Password 8-64 chars with upper, lower, number and special character,
+    not similar to the email'
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043400-ep-auth
+- id: TC-AUTH-AI-001-09
+  title: Password length bva 7 chars (allowed 8-64)
+  module: AUTH
+  story: US-AUTH-001
+  requirements:
+  - US-AUTH-001-AC3
+  type: Functional
+  technique: BVA
+  polarity: Negative
+  priority: P1
+  steps:
+  - Set Password to 7 chars
+  - Perform the action
+  expected_results:
+  - Rejected with a clear validation message
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043400-ep-auth
+- id: TC-AUTH-AI-001-10
+  title: Password length bva 8 chars (allowed 8-64)
+  module: AUTH
+  story: US-AUTH-001
+  requirements:
+  - US-AUTH-001-AC3
+  type: Functional
+  technique: BVA
+  polarity: Edge
+  priority: P1
+  steps:
+  - Set Password to 8 chars
+  - Perform the action
+  expected_results:
+  - Accepted
+  automation: Automated
+  source: rules
+  status: Approved
+  script: tests/unit/test_validators.py::test_password_max_length
+  approved_in: 20261212-043400-ep-auth
+- id: TC-AUTH-AI-001-11
+  title: Password length bva 64 chars (allowed 8-64)
+  module: AUTH
+  story: US-AUTH-001
+  requirements:
+  - US-AUTH-001-AC3
+  type: Functional
+  technique: BVA
+  polarity: Edge
+  priority: P1
+  steps:
+  - Set Password to 64 chars
+  - Perform the action
+  expected_results:
+  - Accepted
+  automation: Automated
+  source: rules
+  status: Approved
+  script: tests/unit/test_validators.py::test_password_max_length
+  approved_in: 20261212-043400-ep-auth
+- id: TC-AUTH-AI-001-12
+  title: Password length bva 65 chars (allowed 8-64)
+  module: AUTH
+  story: US-AUTH-001
+  requirements:
+  - US-AUTH-001-AC3
+  type: Functional
+  technique: BVA
+  polarity: Negative
+  priority: P1
+  steps:
+  - Set Password to 65 chars
+  - Perform the action
+  expected_results:
+  - Rejected with a clear validation message
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043400-ep-auth
+- id: TC-AUTH-AI-001-13
+  title: 'Valid case: New accounts start unverified and receive a verification email'
+  module: AUTH
+  story: US-AUTH-001
+  requirements:
+  - US-AUTH-001-AC4
+  type: Functional
+  technique: EP
+  polarity: Positive
+  priority: P1
+  steps:
+  - Prepare data that satisfies the rule
+  - Perform the action
+  expected_results:
+  - 'Accepted: New accounts start unverified and receive a verification email'
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043400-ep-auth
+- id: TC-AUTH-AI-001-14
+  title: 'Invalid case: New accounts start unverified and receive a verification email'
+  module: AUTH
+  story: US-AUTH-001
+  requirements:
+  - US-AUTH-001-AC4
+  type: Functional
+  technique: EP
+  polarity: Negative
+  priority: P1
+  steps:
+  - Prepare data that breaks the rule
+  - Perform the action
+  expected_results:
+  - Rejected; clear message; no partial save
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043400-ep-auth
+- id: TC-AUTH-AI-001-15
+  title: 'Main flow: Student registers with a campus email'
+  module: AUTH
+  story: US-AUTH-001
+  requirements:
+  - US-AUTH-001-AC1
+  - US-AUTH-001-AC2
+  - US-AUTH-001-AC3
+  - US-AUTH-001-AC4
+  type: End-to-end
+  technique: UC
+  polarity: Positive
+  priority: P1
+  steps:
+  - Log in as the story's user
+  - As a student, I want to create an account with my university email and student
+    ID, so that I can use CampusCare.
+  expected_results:
+  - The goal in the story is reached
+  - Notifications and history are recorded
+  automation: Automated
+  source: rules
+  status: Approved
+  script: tests/e2e/specs/test_register_and_reset.py::test_register_verify_login
+  approved_in: 20261212-043400-ep-auth
+- id: TC-AUTH-AI-002-01
+  title: 'Valid case: Link is single use and expires after 24 hours'
+  module: AUTH
+  story: US-AUTH-002
+  requirements:
+  - US-AUTH-002-AC1
+  type: Functional
+  technique: EP
+  polarity: Positive
+  priority: P1
+  steps:
+  - Prepare data that satisfies the rule
+  - Perform the action
+  expected_results:
+  - 'Accepted: Link is single use and expires after 24 hours'
+  automation: Automated
+  source: rules
+  status: Approved
+  script: tests/unit/test_account_services.py::test_verify_link_expires_after_24_hours
+  approved_in: 20261212-043400-ep-auth
+- id: TC-AUTH-AI-002-02
+  title: 'Invalid case: Link is single use and expires after 24 hours'
+  module: AUTH
+  story: US-AUTH-002
+  requirements:
+  - US-AUTH-002-AC1
+  type: Functional
+  technique: EP
+  polarity: Negative
+  priority: P1
+  steps:
+  - Prepare data that breaks the rule
+  - Perform the action
+  expected_results:
+  - Rejected; clear message; no partial save
+  automation: Automated
+  source: rules
+  status: Approved
+  script: tests/unit/test_account_services.py::test_verify_link_expires_after_24_hours
+  approved_in: 20261212-043400-ep-auth
+- id: TC-AUTH-AI-002-03
+  title: 'Valid case: Resend allowed at most 3 times per hour'
+  module: AUTH
+  story: US-AUTH-002
+  requirements:
+  - US-AUTH-002-AC2
+  type: Functional
+  technique: EP
+  polarity: Positive
+  priority: P1
+  steps:
+  - Prepare data that satisfies the rule
+  - Perform the action
+  expected_results:
+  - 'Accepted: Resend allowed at most 3 times per hour'
+  automation: Automated
+  source: rules
+  status: Approved
+  script: tests/unit/test_account_services.py::test_resend_limit_three_per_hour
+  approved_in: 20261212-043400-ep-auth
+- id: TC-AUTH-AI-002-04
+  title: 'Limit reached: 3 times per hour'
+  module: AUTH
+  story: US-AUTH-002
+  requirements:
+  - US-AUTH-002-AC2
+  type: Functional
+  technique: BVA
+  polarity: Edge
+  priority: P1
+  steps:
+  - Use exactly 3 times per hour
+  expected_results:
+  - Accepted
+  automation: Automated
+  source: rules
+  status: Approved
+  script: tests/unit/test_account_services.py::test_resend_limit_three_per_hour
+  approved_in: 20261212-043400-ep-auth
+- id: TC-AUTH-AI-002-05
+  title: 'Limit exceeded: 4 times per hour'
+  module: AUTH
+  story: US-AUTH-002
+  requirements:
+  - US-AUTH-002-AC2
+  type: Functional
+  technique: BVA
+  polarity: Negative
+  priority: P1
+  steps:
+  - Use 4 times per hour
+  expected_results:
+  - Rejected with a clear message
+  automation: Automated
+  source: rules
+  status: Approved
+  script: tests/unit/test_account_services.py::test_resend_limit_three_per_hour
+  approved_in: 20261212-043400-ep-auth
+- id: TC-AUTH-AI-002-06
+  title: 'Valid case: Unverified accounts cannot log in and see a clear message'
+  module: AUTH
+  story: US-AUTH-002
+  requirements:
+  - US-AUTH-002-AC3
+  type: Functional
+  technique: EP
+  polarity: Positive
+  priority: P1
+  steps:
+  - Prepare data that satisfies the rule
+  - Perform the action
+  expected_results:
+  - 'Accepted: Unverified accounts cannot log in and see a clear message'
+  automation: Automated
+  source: rules
+  status: Approved
+  script: tests/unit/test_account_services.py::test_unverified_user_cannot_log_in
+  approved_in: 20261212-043400-ep-auth
+- id: TC-AUTH-AI-002-07
+  title: 'Unauthorised role is refused: Unverified accounts cannot log in and see
+    a clear message'
+  module: AUTH
+  story: US-AUTH-002
+  requirements:
+  - US-AUTH-002-AC3
+  type: Functional
+  technique: DT
+  polarity: Negative
+  priority: P1
+  steps:
+  - Log in as a role the rule excludes
+  - Attempt the action
+  expected_results:
+  - HTTP 403 or 404; nothing changes; no data leaks
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043400-ep-auth
+- id: TC-AUTH-AI-002-08
+  title: 'Main flow: Student verifies email before first login'
+  module: AUTH
+  story: US-AUTH-002
+  requirements:
+  - US-AUTH-002-AC1
+  - US-AUTH-002-AC2
+  - US-AUTH-002-AC3
+  type: End-to-end
+  technique: UC
+  polarity: Positive
+  priority: P1
+  steps:
+  - Log in as the story's user
+  - As a student, I want to confirm my email with a link, so that nobody can register
+    with my address.
+  expected_results:
+  - The goal in the story is reached
+  - Notifications and history are recorded
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043400-ep-auth
+- id: TC-AUTH-AI-003-01
+  title: 'Valid case: Wrong credentials show a generic error'
+  module: AUTH
+  story: US-AUTH-003
+  requirements:
+  - US-AUTH-003-AC1
+  type: Functional
+  technique: EP
+  polarity: Positive
+  priority: P1
+  steps:
+  - Prepare data that satisfies the rule
+  - Perform the action
+  expected_results:
+  - 'Accepted: Wrong credentials show a generic error'
+  automation: Automated
+  source: rules
+  status: Approved
+  script: tests/e2e/specs/test_login.py::test_login_wrong_password
+  approved_in: 20261212-043400-ep-auth
+- id: TC-AUTH-AI-003-02
+  title: 'Invalid case: Wrong credentials show a generic error'
+  module: AUTH
+  story: US-AUTH-003
+  requirements:
+  - US-AUTH-003-AC1
+  type: Functional
+  technique: EP
+  polarity: Negative
+  priority: P1
+  steps:
+  - Prepare data that breaks the rule
+  - Perform the action
+  expected_results:
+  - Rejected; clear message; no partial save
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043400-ep-auth
+- id: TC-AUTH-AI-003-03
+  title: 'Valid case: Session expires after 30 minutes idle; Remember me keeps it
+    14 days'
+  module: AUTH
+  story: US-AUTH-003
+  requirements:
+  - US-AUTH-003-AC2
+  type: Functional
+  technique: EP
+  polarity: Positive
+  priority: P1
+  steps:
+  - Prepare data that satisfies the rule
+  - Perform the action
+  expected_results:
+  - 'Accepted: Session expires after 30 minutes idle; Remember me keeps it 14 days'
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043400-ep-auth
+- id: TC-AUTH-AI-003-04
+  title: 'Invalid case: Session expires after 30 minutes idle; Remember me keeps it
+    14 days'
+  module: AUTH
+  story: US-AUTH-003
+  requirements:
+  - US-AUTH-003-AC2
+  type: Functional
+  technique: EP
+  polarity: Negative
+  priority: P1
+  steps:
+  - Prepare data that breaks the rule
+  - Perform the action
+  expected_results:
+  - Rejected; clear message; no partial save
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043400-ep-auth
+- id: TC-AUTH-AI-003-05
+  title: 'Valid case: Student, staff, department head and admin each see their own
+    navigation'
+  module: AUTH
+  story: US-AUTH-003
+  requirements:
+  - US-AUTH-003-AC3
+  type: Functional
+  technique: EP
+  polarity: Positive
+  priority: P1
+  steps:
+  - Prepare data that satisfies the rule
+  - Perform the action
+  expected_results:
+  - 'Accepted: Student, staff, department head and admin each see their own navigation'
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043400-ep-auth
+- id: TC-AUTH-AI-003-06
+  title: 'Invalid case: Student, staff, department head and admin each see their own
+    navigation'
+  module: AUTH
+  story: US-AUTH-003
+  requirements:
+  - US-AUTH-003-AC3
+  type: Functional
+  technique: EP
+  polarity: Negative
+  priority: P1
+  steps:
+  - Prepare data that breaks the rule
+  - Perform the action
+  expected_results:
+  - Rejected; clear message; no partial save
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043400-ep-auth
+- id: TC-AUTH-AI-003-07
+  title: 'Main flow: User logs in and lands on a role dashboard'
+  module: AUTH
+  story: US-AUTH-003
+  requirements:
+  - US-AUTH-003-AC1
+  - US-AUTH-003-AC2
+  - US-AUTH-003-AC3
+  type: End-to-end
+  technique: UC
+  polarity: Positive
+  priority: P1
+  steps:
+  - Log in as the story's user
+  - As a user, I want to log in with my email and password, so that I reach the dashboard
+    for my role.
+  expected_results:
+  - The goal in the story is reached
+  - Notifications and history are recorded
+  automation: Automated
+  source: rules
+  status: Approved
+  script: tests/e2e/specs/test_login.py::test_login_success
+  approved_in: 20261212-043400-ep-auth
+- id: TC-AUTH-AI-004-01
+  title: 'Valid case: Warning after the 3rd failure; lock for 15 minutes after the
+    5th'
+  module: AUTH
+  story: US-AUTH-004
+  requirements:
+  - US-AUTH-004-AC1
+  type: Functional
+  technique: EP
+  polarity: Positive
+  priority: P1
+  steps:
+  - Prepare data that satisfies the rule
+  - Perform the action
+  expected_results:
+  - 'Accepted: Warning after the 3rd failure; lock for 15 minutes after the 5th'
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043400-ep-auth
+- id: TC-AUTH-AI-004-02
+  title: 'Invalid case: Warning after the 3rd failure; lock for 15 minutes after the
+    5th'
+  module: AUTH
+  story: US-AUTH-004
+  requirements:
+  - US-AUTH-004-AC1
+  type: Functional
+  technique: EP
+  polarity: Negative
+  priority: P1
+  steps:
+  - Prepare data that breaks the rule
+  - Perform the action
+  expected_results:
+  - Rejected; clear message; no partial save
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043400-ep-auth
+- id: TC-AUTH-AI-004-03
+  title: 'Valid case: Lock and failures are written to the audit log'
+  module: AUTH
+  story: US-AUTH-004
+  requirements:
+  - US-AUTH-004-AC2
+  type: Functional
+  technique: EP
+  polarity: Positive
+  priority: P1
+  steps:
+  - Prepare data that satisfies the rule
+  - Perform the action
+  expected_results:
+  - 'Accepted: Lock and failures are written to the audit log'
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043400-ep-auth
+- id: TC-AUTH-AI-004-04
+  title: 'Invalid case: Lock and failures are written to the audit log'
+  module: AUTH
+  story: US-AUTH-004
+  requirements:
+  - US-AUTH-004-AC2
+  type: Functional
+  technique: EP
+  polarity: Negative
+  priority: P1
+  steps:
+  - Prepare data that breaks the rule
+  - Perform the action
+  expected_results:
+  - Rejected; clear message; no partial save
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043400-ep-auth
+- id: TC-AUTH-AI-004-05
+  title: 'Main flow: Account locks after 5 failed logins'
+  module: AUTH
+  story: US-AUTH-004
+  requirements:
+  - US-AUTH-004-AC1
+  - US-AUTH-004-AC2
+  type: End-to-end
+  technique: UC
+  polarity: Positive
+  priority: P1
+  steps:
+  - Log in as the story's user
+  - As the university, I want accounts to lock after repeated wrong passwords, so
+    that guessing attacks fail.
+  expected_results:
+  - The goal in the story is reached
+  - Notifications and history are recorded
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043400-ep-auth
+- id: TC-AUTH-AI-005-01
+  title: 'Valid case: Same response whether or not the email exists'
+  module: AUTH
+  story: US-AUTH-005
+  requirements:
+  - US-AUTH-005-AC1
+  type: Functional
+  technique: EP
+  polarity: Positive
+  priority: P1
+  steps:
+  - Prepare data that satisfies the rule
+  - Perform the action
+  expected_results:
+  - 'Accepted: Same response whether or not the email exists'
+  automation: Automated
+  source: rules
+  status: Approved
+  script: tests/api/test_auth_api.py::test_forgot_password_same_response_for_unknown_email
+  approved_in: 20261212-043400-ep-auth
+- id: TC-AUTH-AI-005-02
+  title: 'Invalid case: Same response whether or not the email exists'
+  module: AUTH
+  story: US-AUTH-005
+  requirements:
+  - US-AUTH-005-AC1
+  type: Functional
+  technique: EP
+  polarity: Negative
+  priority: P1
+  steps:
+  - Prepare data that breaks the rule
+  - Perform the action
+  expected_results:
+  - Rejected; clear message; no partial save
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043400-ep-auth
+- id: TC-AUTH-AI-005-03
+  title: 'Valid case: Reset link single use, valid 30 minutes'
+  module: AUTH
+  story: US-AUTH-005
+  requirements:
+  - US-AUTH-005-AC2
+  type: Functional
+  technique: EP
+  polarity: Positive
+  priority: P1
+  steps:
+  - Prepare data that satisfies the rule
+  - Perform the action
+  expected_results:
+  - 'Accepted: Reset link single use, valid 30 minutes'
+  automation: Automated
+  source: rules
+  status: Approved
+  script: tests/unit/test_account_services.py::test_reset_link_expires_after_30_minutes
+  approved_in: 20261212-043400-ep-auth
+- id: TC-AUTH-AI-005-04
+  title: 'Invalid case: Reset link single use, valid 30 minutes'
+  module: AUTH
+  story: US-AUTH-005
+  requirements:
+  - US-AUTH-005-AC2
+  type: Functional
+  technique: EP
+  polarity: Negative
+  priority: P1
+  steps:
+  - Prepare data that breaks the rule
+  - Perform the action
+  expected_results:
+  - Rejected; clear message; no partial save
+  automation: Automated
+  source: rules
+  status: Approved
+  script: tests/unit/test_account_services.py::test_reset_link_expires_after_30_minutes
+  approved_in: 20261212-043400-ep-auth
+- id: TC-AUTH-AI-005-05
+  title: 'Valid case: The last 3 passwords cannot be reused'
+  module: AUTH
+  story: US-AUTH-005
+  requirements:
+  - US-AUTH-005-AC3
+  type: Functional
+  technique: EP
+  polarity: Positive
+  priority: P1
+  steps:
+  - Prepare data that satisfies the rule
+  - Perform the action
+  expected_results:
+  - 'Accepted: The last 3 passwords cannot be reused'
+  automation: Automated
+  source: rules
+  status: Approved
+  script: tests/unit/test_account_services.py::test_cannot_reuse_last_three_passwords
+  approved_in: 20261212-043400-ep-auth
+- id: TC-AUTH-AI-005-06
+  title: 'Unauthorised role is refused: The last 3 passwords cannot be reused'
+  module: AUTH
+  story: US-AUTH-005
+  requirements:
+  - US-AUTH-005-AC3
+  type: Functional
+  technique: DT
+  polarity: Negative
+  priority: P1
+  steps:
+  - Log in as a role the rule excludes
+  - Attempt the action
+  expected_results:
+  - HTTP 403 or 404; nothing changes; no data leaks
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043400-ep-auth
+- id: TC-AUTH-AI-005-07
+  title: 'Main flow: User resets a forgotten password'
+  module: AUTH
+  story: US-AUTH-005
+  requirements:
+  - US-AUTH-005-AC1
+  - US-AUTH-005-AC2
+  - US-AUTH-005-AC3
+  type: End-to-end
+  technique: UC
+  polarity: Positive
+  priority: P1
+  steps:
+  - Log in as the story's user
+  - As a user, I want to reset my password by email, so that I can get back into my
+    account.
+  expected_results:
+  - The goal in the story is reached
+  - Notifications and history are recorded
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043400-ep-auth
+- id: TC-AUTH-AI-006-01
+  title: 'Valid case: Email and ID are read-only'
+  module: AUTH
+  story: US-AUTH-006
+  requirements:
+  - US-AUTH-006-AC1
+  type: Functional
+  technique: EP
+  polarity: Positive
+  priority: P2
+  steps:
+  - Prepare data that satisfies the rule
+  - Perform the action
+  expected_results:
+  - 'Accepted: Email and ID are read-only'
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043400-ep-auth
+- id: TC-AUTH-AI-006-02
+  title: 'Unauthorised role is refused: Email and ID are read-only'
+  module: AUTH
+  story: US-AUTH-006
+  requirements:
+  - US-AUTH-006-AC1
+  type: Functional
+  technique: DT
+  polarity: Negative
+  priority: P2
+  steps:
+  - Log in as a role the rule excludes
+  - Attempt the action
+  expected_results:
+  - HTTP 403 or 404; nothing changes; no data leaks
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043400-ep-auth
+- id: TC-AUTH-AI-006-03
+  title: 'Valid case: Export returns my data as JSON'
+  module: AUTH
+  story: US-AUTH-006
+  requirements:
+  - US-AUTH-006-AC2
+  type: Functional
+  technique: EP
+  polarity: Positive
+  priority: P2
+  steps:
+  - Prepare data that satisfies the rule
+  - Perform the action
+  expected_results:
+  - 'Accepted: Export returns my data as JSON'
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043400-ep-auth
+- id: TC-AUTH-AI-006-04
+  title: 'Invalid case: Export returns my data as JSON'
+  module: AUTH
+  story: US-AUTH-006
+  requirements:
+  - US-AUTH-006-AC2
+  type: Functional
+  technique: EP
+  polarity: Negative
+  priority: P2
+  steps:
+  - Prepare data that breaks the rule
+  - Perform the action
+  expected_results:
+  - Rejected; clear message; no partial save
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043400-ep-auth
+- id: TC-AUTH-AI-006-05
+  title: 'Valid case: Deactivation needs explicit confirmation and logs me out'
+  module: AUTH
+  story: US-AUTH-006
+  requirements:
+  - US-AUTH-006-AC3
+  type: Functional
+  technique: EP
+  polarity: Positive
+  priority: P2
+  steps:
+  - Prepare data that satisfies the rule
+  - Perform the action
+  expected_results:
+  - 'Accepted: Deactivation needs explicit confirmation and logs me out'
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043400-ep-auth
+- id: TC-AUTH-AI-006-06
+  title: 'Invalid case: Deactivation needs explicit confirmation and logs me out'
+  module: AUTH
+  story: US-AUTH-006
+  requirements:
+  - US-AUTH-006-AC3
+  type: Functional
+  technique: EP
+  polarity: Negative
+  priority: P2
+  steps:
+  - Prepare data that breaks the rule
+  - Perform the action
+  expected_results:
+  - Rejected; clear message; no partial save
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043400-ep-auth
+- id: TC-AUTH-AI-006-07
+  title: 'Main flow: User manages profile, password, data export and deactivation'
+  module: AUTH
+  story: US-AUTH-006
+  requirements:
+  - US-AUTH-006-AC1
+  - US-AUTH-006-AC2
+  - US-AUTH-006-AC3
+  type: End-to-end
+  technique: UC
+  polarity: Positive
+  priority: P2
+  steps:
+  - Log in as the story's user
+  - As a user, I want to update my details, change my password, export my data and
+    deactivate my account.
+  expected_results:
+  - The goal in the story is reached
+  - Notifications and history are recorded
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043400-ep-auth
+- id: TC-AUTH-AI-007-01
+  title: 'Valid case: Wrong role gets HTTP 403 page; anonymous users are sent to login'
+  module: AUTH
+  story: US-AUTH-007
+  requirements:
+  - US-AUTH-007-AC1
+  type: Functional
+  technique: EP
+  polarity: Positive
+  priority: P1
+  steps:
+  - Prepare data that satisfies the rule
+  - Perform the action
+  expected_results:
+  - 'Accepted: Wrong role gets HTTP 403 page; anonymous users are sent to login'
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043400-ep-auth
+- id: TC-AUTH-AI-007-02
+  title: 'Error contract: returns 403'
+  module: AUTH
+  story: US-AUTH-007
+  requirements:
+  - US-AUTH-007-AC1
+  type: Functional
+  technique: EP
+  polarity: Negative
+  priority: P1
+  steps:
+  - Trigger the error condition through the API
+  expected_results:
+  - Response uses 403 with the standard error body
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043400-ep-auth
+- id: TC-AUTH-AI-007-03
+  title: 'Invalid case: Wrong role gets HTTP 403 page; anonymous users are sent to
+    login'
+  module: AUTH
+  story: US-AUTH-007
+  requirements:
+  - US-AUTH-007-AC1
+  type: Functional
+  technique: EP
+  polarity: Negative
+  priority: P1
+  steps:
+  - Prepare data that breaks the rule
+  - Perform the action
+  expected_results:
+  - Rejected; clear message; no partial save
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043400-ep-auth
+- id: TC-AUTH-AI-007-04
+  title: 'Valid case: REST API uses JWT with refresh-token blacklist on logout'
+  module: AUTH
+  story: US-AUTH-007
+  requirements:
+  - US-AUTH-007-AC2
+  type: Functional
+  technique: EP
+  polarity: Positive
+  priority: P1
+  steps:
+  - Prepare data that satisfies the rule
+  - Perform the action
+  expected_results:
+  - 'Accepted: REST API uses JWT with refresh-token blacklist on logout'
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043400-ep-auth
+- id: TC-AUTH-AI-007-05
+  title: 'Invalid case: REST API uses JWT with refresh-token blacklist on logout'
+  module: AUTH
+  story: US-AUTH-007
+  requirements:
+  - US-AUTH-007-AC2
+  type: Functional
+  technique: EP
+  polarity: Negative
+  priority: P1
+  steps:
+  - Prepare data that breaks the rule
+  - Perform the action
+  expected_results:
+  - Rejected; clear message; no partial save
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043400-ep-auth
+- id: TC-AUTH-AI-007-06
+  title: 'Valid case: Students cannot open the Django admin site'
+  module: AUTH
+  story: US-AUTH-007
+  requirements:
+  - US-AUTH-007-AC3
+  type: Functional
+  technique: EP
+  polarity: Positive
+  priority: P1
+  steps:
+  - Prepare data that satisfies the rule
+  - Perform the action
+  expected_results:
+  - 'Accepted: Students cannot open the Django admin site'
+  automation: Automated
+  source: rules
+  status: Approved
+  script: tests/unit/test_web_views.py::test_student_cannot_open_django_admin
+  approved_in: 20261212-043400-ep-auth
+- id: TC-AUTH-AI-007-07
+  title: 'Unauthorised role is refused: Students cannot open the Django admin site'
+  module: AUTH
+  story: US-AUTH-007
+  requirements:
+  - US-AUTH-007-AC3
+  type: Functional
+  technique: DT
+  polarity: Negative
+  priority: P1
+  steps:
+  - Log in as a role the rule excludes
+  - Attempt the action
+  expected_results:
+  - HTTP 403 or 404; nothing changes; no data leaks
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043400-ep-auth
+- id: TC-AUTH-AI-007-08
+  title: 'Main flow: Pages and API are protected by role'
+  module: AUTH
+  story: US-AUTH-007
+  requirements:
+  - US-AUTH-007-AC1
+  - US-AUTH-007-AC2
+  - US-AUTH-007-AC3
+  type: End-to-end
+  technique: UC
+  polarity: Positive
+  priority: P1
+  steps:
+  - Log in as the story's user
+  - As the university, I want each role to reach only its own pages and data, so that
+    information stays private.
+  expected_results:
+  - The goal in the story is reached
+  - Notifications and history are recorded
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043400-ep-auth

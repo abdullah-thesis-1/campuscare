@@ -1,0 +1,604 @@
+# EP-QA: test cases designed by the AI workflow and approved at Gate 2 (20261212-043645-ep-qa).
+- id: TC-QA-AI-001-01
+  title: 'Valid case: Each agent has a written role, inputs, outputs and guardrails'
+  module: QA
+  story: US-QA-001
+  requirements:
+  - US-QA-001-AC1
+  type: Functional
+  technique: EP
+  polarity: Positive
+  priority: P1
+  steps:
+  - Prepare data that satisfies the rule
+  - Perform the action
+  expected_results:
+  - 'Accepted: Each agent has a written role, inputs, outputs and guardrails'
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043645-ep-qa
+- id: TC-QA-AI-001-02
+  title: 'Invalid case: Each agent has a written role, inputs, outputs and guardrails'
+  module: QA
+  story: US-QA-001
+  requirements:
+  - US-QA-001-AC1
+  type: Functional
+  technique: EP
+  polarity: Negative
+  priority: P1
+  steps:
+  - Prepare data that breaks the rule
+  - Perform the action
+  expected_results:
+  - Rejected; clear message; no partial save
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043645-ep-qa
+- id: TC-QA-AI-001-03
+  title: 'Valid case: Agents use Jira and Playwright through MCP'
+  module: QA
+  story: US-QA-001
+  requirements:
+  - US-QA-001-AC2
+  type: Functional
+  technique: EP
+  polarity: Positive
+  priority: P1
+  steps:
+  - Prepare data that satisfies the rule
+  - Perform the action
+  expected_results:
+  - 'Accepted: Agents use Jira and Playwright through MCP'
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043645-ep-qa
+- id: TC-QA-AI-001-04
+  title: 'Invalid case: Agents use Jira and Playwright through MCP'
+  module: QA
+  story: US-QA-001
+  requirements:
+  - US-QA-001-AC2
+  type: Functional
+  technique: EP
+  polarity: Negative
+  priority: P1
+  steps:
+  - Prepare data that breaks the rule
+  - Perform the action
+  expected_results:
+  - Rejected; clear message; no partial save
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043645-ep-qa
+- id: TC-QA-AI-001-05
+  title: 'Main flow: AI agent pipeline for testing'
+  module: QA
+  story: US-QA-001
+  requirements:
+  - US-QA-001-AC1
+  - US-QA-001-AC2
+  type: End-to-end
+  technique: UC
+  polarity: Positive
+  priority: P1
+  steps:
+  - Log in as the story's user
+  - As the QA team, I want specialised AI agents (requirement, test design, review,
+    automation, execution, failure analysis, defect, reporting), so that testing is
+    faster and consistent.
+  expected_results:
+  - The goal in the story is reached
+  - Notifications and history are recorded
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043645-ep-qa
+- id: TC-QA-AI-002-01
+  title: 'Valid case: Gates at open questions, test cases and defect drafts'
+  module: QA
+  story: US-QA-002
+  requirements:
+  - US-QA-002-AC1
+  type: Functional
+  technique: EP
+  polarity: Positive
+  priority: P1
+  steps:
+  - Prepare data that satisfies the rule
+  - Perform the action
+  expected_results:
+  - 'Accepted: Gates at open questions, test cases and defect drafts'
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043645-ep-qa
+- id: TC-QA-AI-002-02
+  title: 'Invalid case: Gates at open questions, test cases and defect drafts'
+  module: QA
+  story: US-QA-002
+  requirements:
+  - US-QA-002-AC1
+  type: Functional
+  technique: EP
+  polarity: Negative
+  priority: P1
+  steps:
+  - Prepare data that breaks the rule
+  - Perform the action
+  expected_results:
+  - Rejected; clear message; no partial save
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043645-ep-qa
+- id: TC-QA-AI-002-03
+  title: 'Valid case: One full run recorded for the demo'
+  module: QA
+  story: US-QA-002
+  requirements:
+  - US-QA-002-AC2
+  type: Functional
+  technique: EP
+  polarity: Positive
+  priority: P1
+  steps:
+  - Prepare data that satisfies the rule
+  - Perform the action
+  expected_results:
+  - 'Accepted: One full run recorded for the demo'
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043645-ep-qa
+- id: TC-QA-AI-002-04
+  title: 'Invalid case: One full run recorded for the demo'
+  module: QA
+  story: US-QA-002
+  requirements:
+  - US-QA-002-AC2
+  type: Functional
+  technique: EP
+  polarity: Negative
+  priority: P1
+  steps:
+  - Prepare data that breaks the rule
+  - Perform the action
+  expected_results:
+  - Rejected; clear message; no partial save
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043645-ep-qa
+- id: TC-QA-AI-002-05
+  title: 'Main flow: Orchestrated end-to-end testing workflow with human gates'
+  module: QA
+  story: US-QA-002
+  requirements:
+  - US-QA-002-AC1
+  - US-QA-002-AC2
+  type: End-to-end
+  technique: UC
+  polarity: Positive
+  priority: P1
+  steps:
+  - Log in as the story's user
+  - As the QA lead, I want one workflow from spec to report with approval gates, so
+    that AI output is checked by people.
+  expected_results:
+  - The goal in the story is reached
+  - Notifications and history are recorded
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043645-ep-qa
+- id: TC-QA-AI-003-01
+  title: 'Valid case: RTM generated from the backlog, test case catalogues and Allure
+    results'
+  module: QA
+  story: US-QA-003
+  requirements:
+  - US-QA-003-AC1
+  type: Functional
+  technique: EP
+  polarity: Positive
+  priority: P1
+  steps:
+  - Prepare data that satisfies the rule
+  - Perform the action
+  expected_results:
+  - 'Accepted: RTM generated from the backlog, test case catalogues and Allure results'
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043645-ep-qa
+- id: TC-QA-AI-003-02
+  title: 'Invalid case: RTM generated from the backlog, test case catalogues and Allure
+    results'
+  module: QA
+  story: US-QA-003
+  requirements:
+  - US-QA-003-AC1
+  type: Functional
+  technique: EP
+  polarity: Negative
+  priority: P1
+  steps:
+  - Prepare data that breaks the rule
+  - Perform the action
+  expected_results:
+  - Rejected; clear message; no partial save
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043645-ep-qa
+- id: TC-QA-AI-003-03
+  title: 'Main flow: Requirements traceability matrix'
+  module: QA
+  story: US-QA-003
+  requirements:
+  - US-QA-003-AC1
+  type: End-to-end
+  technique: UC
+  polarity: Positive
+  priority: P1
+  steps:
+  - Log in as the story's user
+  - As the QA lead, I want every requirement linked to stories, test cases, scripts
+    and results, so that coverage gaps are visible.
+  expected_results:
+  - The goal in the story is reached
+  - Notifications and history are recorded
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043645-ep-qa
+- id: TC-QA-AI-004-01
+  title: 'Valid case: Defect agent drafts, a person approves, then the bug is created'
+  module: QA
+  story: US-QA-004
+  requirements:
+  - US-QA-004-AC1
+  type: Functional
+  technique: EP
+  polarity: Positive
+  priority: P1
+  steps:
+  - Prepare data that satisfies the rule
+  - Perform the action
+  expected_results:
+  - 'Accepted: Defect agent drafts, a person approves, then the bug is created'
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043645-ep-qa
+- id: TC-QA-AI-004-02
+  title: 'Invalid case: Defect agent drafts, a person approves, then the bug is created'
+  module: QA
+  story: US-QA-004
+  requirements:
+  - US-QA-004-AC1
+  type: Functional
+  technique: EP
+  polarity: Negative
+  priority: P1
+  steps:
+  - Prepare data that breaks the rule
+  - Perform the action
+  expected_results:
+  - Rejected; clear message; no partial save
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043645-ep-qa
+- id: TC-QA-AI-004-03
+  title: 'Valid case: Defect analysis by module, severity and root cause'
+  module: QA
+  story: US-QA-004
+  requirements:
+  - US-QA-004-AC2
+  type: Functional
+  technique: EP
+  polarity: Positive
+  priority: P1
+  steps:
+  - Prepare data that satisfies the rule
+  - Perform the action
+  expected_results:
+  - 'Accepted: Defect analysis by module, severity and root cause'
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043645-ep-qa
+- id: TC-QA-AI-004-04
+  title: 'Invalid case: Defect analysis by module, severity and root cause'
+  module: QA
+  story: US-QA-004
+  requirements:
+  - US-QA-004-AC2
+  type: Functional
+  technique: EP
+  polarity: Negative
+  priority: P1
+  steps:
+  - Prepare data that breaks the rule
+  - Perform the action
+  expected_results:
+  - Rejected; clear message; no partial save
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043645-ep-qa
+- id: TC-QA-AI-004-05
+  title: 'Main flow: Defect management in Jira'
+  module: QA
+  story: US-QA-004
+  requirements:
+  - US-QA-004-AC1
+  - US-QA-004-AC2
+  type: End-to-end
+  technique: UC
+  polarity: Positive
+  priority: P1
+  steps:
+  - Log in as the story's user
+  - As the QA lead, I want defects logged in Jira with steps, evidence and severity,
+    so that they are fixed and analysed.
+  expected_results:
+  - The goal in the story is reached
+  - Notifications and history are recorded
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043645-ep-qa
+- id: TC-QA-AI-005-01
+  title: 'Valid case: Shows pass rate, code coverage, failures by category, open defects
+    and RTM coverage'
+  module: QA
+  story: US-QA-005
+  requirements:
+  - US-QA-005-AC1
+  type: Functional
+  technique: EP
+  polarity: Positive
+  priority: P1
+  steps:
+  - Prepare data that satisfies the rule
+  - Perform the action
+  expected_results:
+  - 'Accepted: Shows pass rate, code coverage, failures by category, open defects
+    and RTM coverage'
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043645-ep-qa
+- id: TC-QA-AI-005-02
+  title: 'Invalid case: Shows pass rate, code coverage, failures by category, open
+    defects and RTM coverage'
+  module: QA
+  story: US-QA-005
+  requirements:
+  - US-QA-005-AC1
+  type: Functional
+  technique: EP
+  polarity: Negative
+  priority: P1
+  steps:
+  - Prepare data that breaks the rule
+  - Perform the action
+  expected_results:
+  - Rejected; clear message; no partial save
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043645-ep-qa
+- id: TC-QA-AI-005-03
+  title: 'Main flow: Quality dashboard'
+  module: QA
+  story: US-QA-005
+  requirements:
+  - US-QA-005-AC1
+  type: End-to-end
+  technique: UC
+  polarity: Positive
+  priority: P1
+  steps:
+  - Log in as the story's user
+  - As the team, I want one dashboard of pass rate, coverage, failures and defects,
+    so that quality is visible at a glance.
+  expected_results:
+  - The goal in the story is reached
+  - Notifications and history are recorded
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043645-ep-qa
+- id: TC-QA-AI-006-01
+  title: 'Valid case: Locust load test with response-time targets; OWASP checks; axe
+    on key pages; schemathesis; Firefox and WebKi'
+  module: QA
+  story: US-QA-006
+  requirements:
+  - US-QA-006-AC1
+  type: Functional
+  technique: EP
+  polarity: Positive
+  priority: P1
+  steps:
+  - Prepare data that satisfies the rule
+  - Perform the action
+  expected_results:
+  - 'Accepted: Locust load test with response-time targets; OWASP checks; axe on key
+    pages; schemathesis; Firefox and WebKit runs'
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043645-ep-qa
+- id: TC-QA-AI-006-02
+  title: 'Invalid case: Locust load test with response-time targets; OWASP checks;
+    axe on key pages; schemathesis; Firefox and Web'
+  module: QA
+  story: US-QA-006
+  requirements:
+  - US-QA-006-AC1
+  type: Functional
+  technique: EP
+  polarity: Negative
+  priority: P1
+  steps:
+  - Prepare data that breaks the rule
+  - Perform the action
+  expected_results:
+  - Rejected; clear message; no partial save
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043645-ep-qa
+- id: TC-QA-AI-006-03
+  title: 'Main flow: Non-functional testing'
+  module: QA
+  story: US-QA-006
+  requirements:
+  - US-QA-006-AC1
+  type: End-to-end
+  technique: UC
+  polarity: Positive
+  priority: P1
+  steps:
+  - Log in as the story's user
+  - As the QA team, I want performance, security, accessibility, API fuzz and cross-browser
+    tests, so that the app is fast, safe and usable.
+  expected_results:
+  - The goal in the story is reached
+  - Notifications and history are recorded
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043645-ep-qa
+- id: TC-QA-AI-007-01
+  title: 'Valid case: SRS (IEEE 29148), SDS (IEEE 1016) and the 25 diagrams from the
+    constitution'
+  module: QA
+  story: US-QA-007
+  requirements:
+  - US-QA-007-AC1
+  type: Functional
+  technique: EP
+  polarity: Positive
+  priority: P2
+  steps:
+  - Prepare data that satisfies the rule
+  - Perform the action
+  expected_results:
+  - 'Accepted: SRS (IEEE 29148), SDS (IEEE 1016) and the 25 diagrams from the constitution'
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043645-ep-qa
+- id: TC-QA-AI-007-02
+  title: 'Invalid case: SRS (IEEE 29148), SDS (IEEE 1016) and the 25 diagrams from
+    the constitution'
+  module: QA
+  story: US-QA-007
+  requirements:
+  - US-QA-007-AC1
+  type: Functional
+  technique: EP
+  polarity: Negative
+  priority: P2
+  steps:
+  - Prepare data that breaks the rule
+  - Perform the action
+  expected_results:
+  - Rejected; clear message; no partial save
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043645-ep-qa
+- id: TC-QA-AI-007-03
+  title: 'Main flow: SRS, SDS and diagrams'
+  module: QA
+  story: US-QA-007
+  requirements:
+  - US-QA-007-AC1
+  type: End-to-end
+  technique: UC
+  polarity: Positive
+  priority: P2
+  steps:
+  - Log in as the story's user
+  - As the team, I want the requirements and design documents, so that the system
+    is documented to IEEE standards.
+  expected_results:
+  - The goal in the story is reached
+  - Notifications and history are recorded
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043645-ep-qa
+- id: TC-QA-AI-008-01
+  title: 'Valid case: Test case catalogue per module with ID, technique, priority,
+    steps and expected results'
+  module: QA
+  story: US-QA-008
+  requirements:
+  - US-QA-008-AC1
+  type: Functional
+  technique: EP
+  polarity: Positive
+  priority: P1
+  steps:
+  - Prepare data that satisfies the rule
+  - Perform the action
+  expected_results:
+  - 'Accepted: Test case catalogue per module with ID, technique, priority, steps
+    and expected results'
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043645-ep-qa
+- id: TC-QA-AI-008-02
+  title: 'Invalid case: Test case catalogue per module with ID, technique, priority,
+    steps and expected results'
+  module: QA
+  story: US-QA-008
+  requirements:
+  - US-QA-008-AC1
+  type: Functional
+  technique: EP
+  polarity: Negative
+  priority: P1
+  steps:
+  - Prepare data that breaks the rule
+  - Perform the action
+  expected_results:
+  - Rejected; clear message; no partial save
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043645-ep-qa
+- id: TC-QA-AI-008-03
+  title: 'Main flow: Reach 570 documented test cases'
+  module: QA
+  story: US-QA-008
+  requirements:
+  - US-QA-008-AC1
+  type: End-to-end
+  technique: UC
+  polarity: Positive
+  priority: P1
+  steps:
+  - Log in as the story's user
+  - As the QA lead, I want the full test case set from the constitution, so that every
+    module is covered.
+  expected_results:
+  - The goal in the story is reached
+  - Notifications and history are recorded
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043645-ep-qa

@@ -22,3 +22,9 @@ node_modules/
 .DS_Store
 Thumbs.db
 .idea/
+
+# AI testing workflow run folders (commit a demo run with git add -f if needed)
+qa/runs/
+
+# Generated quality dashboard and RTM (rebuild with python -m qa.dashboard)
+reports/

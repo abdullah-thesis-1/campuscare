@@ -1,0 +1,13 @@
+{
+  "failures": [
+    {
+      "nodeid": "tests/unit/test_complaint_services.py::test_open_complaint_limit",
+      "category": "PRODUCT_BUG",
+      "error": "Failed: DID NOT RAISE OpenLimitReached",
+      "advice": "The app behaved differently from the expected result. Draft a defect."
+    }
+  ],
+  "by_category": {
+    "PRODUCT_BUG": 1
+  }
+}

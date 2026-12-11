@@ -1,0 +1,343 @@
+# EP-AI: test cases designed by the AI workflow and approved at Gate 2 (20261212-043445-ep-ai).
+- id: TC-AI-AI-001-01
+  title: 'Valid case: No suggestion below 60 % confidence'
+  module: AI
+  story: US-AI-001
+  requirements:
+  - US-AI-001-AC1
+  type: Functional
+  technique: EP
+  polarity: Positive
+  priority: P1
+  steps:
+  - Prepare data that satisfies the rule
+  - Perform the action
+  expected_results:
+  - 'Accepted: No suggestion below 60 % confidence'
+  automation: Automated
+  source: rules
+  status: Approved
+  script: tests/unit/test_ai.py::test_no_suggestion_below_confidence_threshold
+  approved_in: 20261212-043445-ep-ai
+- id: TC-AI-AI-001-02
+  title: 'Invalid case: No suggestion below 60 % confidence'
+  module: AI
+  story: US-AI-001
+  requirements:
+  - US-AI-001-AC1
+  type: Functional
+  technique: EP
+  polarity: Negative
+  priority: P1
+  steps:
+  - Prepare data that breaks the rule
+  - Perform the action
+  expected_results:
+  - Rejected; clear message; no partial save
+  automation: Automated
+  source: rules
+  status: Approved
+  script: tests/unit/test_ai.py::test_no_suggestion_below_confidence_threshold
+  approved_in: 20261212-043445-ep-ai
+- id: TC-AI-AI-001-03
+  title: 'Valid case: Never suggests Critical'
+  module: AI
+  story: US-AI-001
+  requirements:
+  - US-AI-001-AC2
+  type: Functional
+  technique: EP
+  polarity: Positive
+  priority: P1
+  steps:
+  - Prepare data that satisfies the rule
+  - Perform the action
+  expected_results:
+  - 'Accepted: Never suggests Critical'
+  automation: Automated
+  source: rules
+  status: Approved
+  script: tests/unit/test_ai.py::test_never_suggests_critical
+  approved_in: 20261212-043445-ep-ai
+- id: TC-AI-AI-001-04
+  title: 'Unauthorised role is refused: Never suggests Critical'
+  module: AI
+  story: US-AI-001
+  requirements:
+  - US-AI-001-AC2
+  type: Functional
+  technique: DT
+  polarity: Negative
+  priority: P1
+  steps:
+  - Log in as a role the rule excludes
+  - Attempt the action
+  expected_results:
+  - HTTP 403 or 404; nothing changes; no data leaks
+  automation: Automated
+  source: rules
+  status: Approved
+  script: tests/unit/test_ai.py::test_never_suggests_critical
+  approved_in: 20261212-043445-ep-ai
+- id: TC-AI-AI-001-05
+  title: 'Valid case: Failure of the AI never blocks the form'
+  module: AI
+  story: US-AI-001
+  requirements:
+  - US-AI-001-AC3
+  type: Functional
+  technique: EP
+  polarity: Positive
+  priority: P1
+  steps:
+  - Prepare data that satisfies the rule
+  - Perform the action
+  expected_results:
+  - 'Accepted: Failure of the AI never blocks the form'
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043445-ep-ai
+- id: TC-AI-AI-001-06
+  title: 'Unauthorised role is refused: Failure of the AI never blocks the form'
+  module: AI
+  story: US-AI-001
+  requirements:
+  - US-AI-001-AC3
+  type: Functional
+  technique: DT
+  polarity: Negative
+  priority: P1
+  steps:
+  - Log in as a role the rule excludes
+  - Attempt the action
+  expected_results:
+  - HTTP 403 or 404; nothing changes; no data leaks
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043445-ep-ai
+- id: TC-AI-AI-001-07
+  title: 'Main flow: AI suggests category and priority'
+  module: AI
+  story: US-AI-001
+  requirements:
+  - US-AI-001-AC1
+  - US-AI-001-AC2
+  - US-AI-001-AC3
+  type: End-to-end
+  technique: UC
+  polarity: Positive
+  priority: P1
+  steps:
+  - Log in as the story's user
+  - As a student, I want the form to suggest a category and priority, so that my complaint
+    reaches the right team.
+  expected_results:
+  - The goal in the story is reached
+  - Notifications and history are recorded
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043445-ep-ai
+- id: TC-AI-AI-002-01
+  title: 'Valid case: Warn when similarity is at least 0.85 with my open complaint
+    from the last 7 days'
+  module: AI
+  story: US-AI-002
+  requirements:
+  - US-AI-002-AC1
+  type: Functional
+  technique: EP
+  polarity: Positive
+  priority: P2
+  steps:
+  - Prepare data that satisfies the rule
+  - Perform the action
+  expected_results:
+  - 'Accepted: Warn when similarity is at least 0.85 with my open complaint from the
+    last 7 days'
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043445-ep-ai
+- id: TC-AI-AI-002-02
+  title: 'Invalid case: Warn when similarity is at least 0.85 with my open complaint
+    from the last 7 days'
+  module: AI
+  story: US-AI-002
+  requirements:
+  - US-AI-002-AC1
+  type: Functional
+  technique: EP
+  polarity: Negative
+  priority: P2
+  steps:
+  - Prepare data that breaks the rule
+  - Perform the action
+  expected_results:
+  - Rejected; clear message; no partial save
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043445-ep-ai
+- id: TC-AI-AI-002-03
+  title: 'Valid case: I can confirm it is a different issue and submit anyway'
+  module: AI
+  story: US-AI-002
+  requirements:
+  - US-AI-002-AC2
+  type: Functional
+  technique: EP
+  polarity: Positive
+  priority: P2
+  steps:
+  - Prepare data that satisfies the rule
+  - Perform the action
+  expected_results:
+  - 'Accepted: I can confirm it is a different issue and submit anyway'
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043445-ep-ai
+- id: TC-AI-AI-002-04
+  title: 'Invalid case: I can confirm it is a different issue and submit anyway'
+  module: AI
+  story: US-AI-002
+  requirements:
+  - US-AI-002-AC2
+  type: Functional
+  technique: EP
+  polarity: Negative
+  priority: P2
+  steps:
+  - Prepare data that breaks the rule
+  - Perform the action
+  expected_results:
+  - Rejected; clear message; no partial save
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043445-ep-ai
+- id: TC-AI-AI-002-05
+  title: 'Main flow: Duplicate complaint warning'
+  module: AI
+  story: US-AI-002
+  requirements:
+  - US-AI-002-AC1
+  - US-AI-002-AC2
+  type: End-to-end
+  technique: UC
+  polarity: Positive
+  priority: P2
+  steps:
+  - Log in as the story's user
+  - As a student, I want to be warned if I already reported the same thing, so that
+    the team is not flooded.
+  expected_results:
+  - The goal in the story is reached
+  - Notifications and history are recorded
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043445-ep-ai
+- id: TC-AI-AI-003-01
+  title: 'Valid case: Store input hash, output, model version, latency and whether
+    it was accepted'
+  module: AI
+  story: US-AI-003
+  requirements:
+  - US-AI-003-AC1
+  type: Functional
+  technique: EP
+  polarity: Positive
+  priority: P2
+  steps:
+  - Prepare data that satisfies the rule
+  - Perform the action
+  expected_results:
+  - 'Accepted: Store input hash, output, model version, latency and whether it was
+    accepted'
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043445-ep-ai
+- id: TC-AI-AI-003-02
+  title: 'Invalid case: Store input hash, output, model version, latency and whether
+    it was accepted'
+  module: AI
+  story: US-AI-003
+  requirements:
+  - US-AI-003-AC1
+  type: Functional
+  technique: EP
+  polarity: Negative
+  priority: P2
+  steps:
+  - Prepare data that breaks the rule
+  - Perform the action
+  expected_results:
+  - Rejected; clear message; no partial save
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043445-ep-ai
+- id: TC-AI-AI-003-03
+  title: 'Valid case: Confidential complaints are not sent to the model'
+  module: AI
+  story: US-AI-003
+  requirements:
+  - US-AI-003-AC2
+  type: Functional
+  technique: EP
+  polarity: Positive
+  priority: P2
+  steps:
+  - Prepare data that satisfies the rule
+  - Perform the action
+  expected_results:
+  - 'Accepted: Confidential complaints are not sent to the model'
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043445-ep-ai
+- id: TC-AI-AI-003-04
+  title: 'Invalid case: Confidential complaints are not sent to the model'
+  module: AI
+  story: US-AI-003
+  requirements:
+  - US-AI-003-AC2
+  type: Functional
+  technique: EP
+  polarity: Negative
+  priority: P2
+  steps:
+  - Prepare data that breaks the rule
+  - Perform the action
+  expected_results:
+  - Rejected; clear message; no partial save
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043445-ep-ai
+- id: TC-AI-AI-003-05
+  title: 'Main flow: AI predictions are logged for accuracy reports'
+  module: AI
+  story: US-AI-003
+  requirements:
+  - US-AI-003-AC1
+  - US-AI-003-AC2
+  type: End-to-end
+  technique: UC
+  polarity: Positive
+  priority: P2
+  steps:
+  - Log in as the story's user
+  - As an admin, I want every AI prediction stored, so that we can measure accuracy.
+  expected_results:
+  - The goal in the story is reached
+  - Notifications and history are recorded
+  automation: Pending
+  source: rules
+  status: Approved
+  approved_in: 20261212-043445-ep-ai

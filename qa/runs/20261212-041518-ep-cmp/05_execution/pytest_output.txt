@@ -1,0 +1,38 @@
+bringing up nodes...
+bringing up nodes...
+
+........................................................................ [ 35%]
+.....................F.................................................. [ 71%]
+..........................................................               [100%]
+================================== FAILURES ===================================
+__________________________ test_open_complaint_limit __________________________
+[gw8] win32 -- Python 3.13.14 D:\Projects\campuscare\.venv\Scripts\python.exe
+
+make_complaint = <function make_complaint.<locals>.make at 0x0000017C2AC62840>
+
+    @allure.title("TC-CMP-013: Fifth open complaint allowed, sixth refused (BVA)")
+    @pytest.mark.tc("TC-CMP-013")
+    @pytest.mark.p1
+    def test_open_complaint_limit(make_complaint):
+        topics = ["printer", "projector", "router", "laptop", "scanner", "speaker"]
+        for t in topics[:5]:
+            make_complaint(
+                title=f"The {t} in lab 3 is broken",
+                description=f"Since last week the {t} in computer lab 3 has stopped working completely.",
+                confirm_duplicate=True,
+            )
+>       with pytest.raises(OpenLimitReached):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE OpenLimitReached
+
+tests\unit\test_complaint_services.py:161: Failed
+============================== warnings summary ===============================
+tests/api/test_complaints_api.py: 13 warnings
+tests/unit/test_complaint_views.py: 31 warnings
+  D:\Projects\campuscare\.venv\Lib\site-packages\django\core\handlers\base.py:61: UserWarning: No directory at: D:\Projects\campuscare\staticfiles\
+    mw_instance = middleware(adapted_handler)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/unit/test_complaint_services.py::test_open_complaint_limit - Fai...
+1 failed, 201 passed, 44 warnings in 24.77s

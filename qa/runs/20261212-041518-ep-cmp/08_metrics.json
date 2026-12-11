@@ -1,0 +1,43 @@
+{
+  "target": "EP-CMP",
+  "run": "20261212-041518-ep-cmp",
+  "requirements": 32,
+  "requirements_passing": 16,
+  "test_cases": 120,
+  "review_score": 90,
+  "automation_coverage": 32,
+  "executed": 202,
+  "passed": 201,
+  "failed": 1,
+  "skipped": 0,
+  "pass_rate": 99.5,
+  "flaky": 0,
+  "failures_by_category": {
+    "PRODUCT_BUG": 1
+  },
+  "defects_drafted": 1,
+  "defects_created": 1,
+  "gates": [
+    {
+      "gate": 1,
+      "name": "Open questions",
+      "decision": "approved",
+      "by": "HP",
+      "at": "2026-12-12T04:15:27"
+    },
+    {
+      "gate": 2,
+      "name": "Test cases",
+      "decision": "approved",
+      "by": "HP",
+      "at": "2026-12-12T04:15:31"
+    },
+    {
+      "gate": 3,
+      "name": "Defect drafts",
+      "decision": "approved 1 of 1",
+      "by": "HP",
+      "at": "2026-12-12T04:16:35"
+    }
+  ]
+}

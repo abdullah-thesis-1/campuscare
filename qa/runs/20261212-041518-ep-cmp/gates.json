@@ -1,0 +1,23 @@
+[
+  {
+    "gate": 1,
+    "name": "Open questions",
+    "decision": "approved",
+    "by": "HP",
+    "at": "2026-12-12T04:15:27"
+  },
+  {
+    "gate": 2,
+    "name": "Test cases",
+    "decision": "approved",
+    "by": "HP",
+    "at": "2026-12-12T04:15:31"
+  },
+  {
+    "gate": 3,
+    "name": "Defect drafts",
+    "decision": "approved 1 of 1",
+    "by": "HP",
+    "at": "2026-12-12T04:16:35"
+  }
+]

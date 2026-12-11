@@ -1,0 +1,35 @@
+{
+  "score": 90,
+  "passed": true,
+  "cases": 120,
+  "requirements": 32,
+  "coverage": 100,
+  "negative_share": 64,
+  "findings": [
+    {
+      "severity": "minor",
+      "rule": "bva",
+      "detail": "US-CMP-002-AC2 has numbers but no boundary test"
+    },
+    {
+      "severity": "minor",
+      "rule": "bva",
+      "detail": "US-CMP-005-AC4 has numbers but no boundary test"
+    },
+    {
+      "severity": "minor",
+      "rule": "bva",
+      "detail": "US-CMP-006-AC4 has numbers but no boundary test"
+    },
+    {
+      "severity": "minor",
+      "rule": "bva",
+      "detail": "US-CMP-009-AC2 has numbers but no boundary test"
+    },
+    {
+      "severity": "minor",
+      "rule": "bva",
+      "detail": "US-CMP-011-AC1 has numbers but no boundary test"
+    }
+  ]
+}
