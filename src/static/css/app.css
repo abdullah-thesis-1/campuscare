@@ -112,3 +112,5 @@ a { color: var(--cc-teal); text-decoration: none; } a:hover { color: var(--cc-te
 dl.cc-facts { display: grid; grid-template-columns: max-content 1fr; gap: 8px 16px; margin: 0; font-size: 14px; }
 dl.cc-facts dt { color: var(--cc-muted); font-weight: 500; }
 dl.cc-facts dd { margin: 0; color: var(--cc-ink); }
+/* WCAG 1.4.1 (axe link-in-text-block): links inside text are underlined, not shown by colour alone */
+.cc-main p a:not(.btn), .cc-main li a:not(.btn), .cc-main dd a:not(.btn), .cc-main nav[aria-label="Breadcrumb"] a { text-decoration: underline; text-underline-offset: 2px; }

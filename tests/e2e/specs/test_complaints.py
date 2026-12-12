@@ -1,5 +1,7 @@
 """Complaint journeys in a real browser (Page Object Model)."""
 
+import re
+
 import allure
 import pytest
 from playwright.sync_api import expect
@@ -20,6 +22,9 @@ DESCRIPTION = "The library Wi-Fi disconnects every few minutes on the second flo
 
 def _login(login_page, email):
     login_page.open().login(email, PASSWORD)
+    # Wait until the login POST has finished and the session cookie is set before navigating away.
+    # Chromium and Firefox are fast enough without this; WebKit cancels the login if we navigate early.
+    login_page.page.wait_for_url(re.compile(r"/(home|complaints)/"))
 
 
 @allure.title(

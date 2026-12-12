@@ -9,8 +9,8 @@ from .models import Complaint, ComplaintComment, ComplaintStatusHistory, Status
 
 
 class ComplaintCreateSerializer(serializers.Serializer):
-    title = serializers.CharField(max_length=100)
-    description = serializers.CharField(max_length=2000)
+    title = serializers.CharField(min_length=10, max_length=100)
+    description = serializers.CharField(min_length=30, max_length=2000)
     category = serializers.PrimaryKeyRelatedField(queryset=Category.objects.filter(is_active=True))
     priority = serializers.ChoiceField(choices=Priority.choices, default=Priority.MEDIUM)
     location = serializers.CharField(max_length=100, required=False, allow_blank=True, default="")

@@ -20,3 +20,5 @@ class DashboardPage(BasePage):
 
     def logout(self) -> None:
         self._logout.click()
+        # Wait for the logout POST to finish (WebKit cancels it if the test navigates straight away).
+        self.page.wait_for_url("**/accounts/login/**")

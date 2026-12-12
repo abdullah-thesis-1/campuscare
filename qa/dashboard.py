@@ -73,6 +73,64 @@ def coverage(path: Path) -> dict[str, Any]:
     }
 
 
+def nfr_results() -> list[list[str]]:
+    """Rows for the non-functional card from files the NFR commands write into reports/."""
+    import csv as _csv
+
+    rows: list[list[str]] = []
+    perf = REPORTS / "perf_stats.csv"
+    if perf.exists():
+        agg = next(
+            (
+                r
+                for r in _csv.DictReader(perf.open(encoding="utf-8"))
+                if r.get("Name") == "Aggregated"
+            ),
+            None,
+        )
+        if agg and agg.get("95%", "N/A").isdigit():
+            reqs, fails = int(agg["Request Count"]), int(agg["Failure Count"])
+            rows.append(
+                [
+                    "Performance (Locust)",
+                    f"{reqs} requests, {float(agg['Requests/s']):.1f} req/s, median {agg['50%']} ms, "
+                    f"p95 {agg['95%']} ms, failures {fails}",
+                    "PASS" if int(agg["95%"]) <= 800 and fails <= reqs * 0.01 else "FAIL",
+                ]
+            )
+    cross = REPORTS / "crossbrowser.xml"
+    if cross.exists():
+        c = parse_junit(cross)
+        by_browser: Counter[str] = Counter()
+        for r in c["results"]:
+            if r["outcome"] == "passed":
+                by_browser[r["nodeid"].rsplit("[", 1)[-1].rstrip("]")] += 1
+        detail = ", ".join(f"{b} {n}" for b, n in sorted(by_browser.items()))
+        rows.append(
+            [
+                "Cross-browser (Playwright)",
+                f"{c['passed']}/{c['total']} passed ({detail})",
+                "PASS" if c["passed"] == c["total"] - c["skipped"] else "FAIL",
+            ]
+        )
+    fuzz = REPORTS / "fuzz.txt"
+    if fuzz.exists():
+        tail = [
+            ln.strip()
+            for ln in fuzz.read_text("utf-8", errors="replace").splitlines()
+            if ln.strip()
+        ][-1:]
+        text = tail[0][:160] if tail else "no output"
+        rows.append(
+            [
+                "API fuzzing (schemathesis)",
+                text,
+                "PASS" if "fail" not in text.lower() and "error" not in text.lower() else "CHECK",
+            ]
+        )
+    return rows
+
+
 def agent_runs() -> list[dict[str, Any]]:
     out = []
     for f in sorted(RUNS.glob("*/08_metrics.json"), reverse=True):
@@ -193,6 +251,7 @@ def collect(args: argparse.Namespace) -> dict[str, Any]:
         "rtm": rtm.summary(rows),
         "backlog": backlog,
         "runs": agent_runs(),
+        "nfr": nfr_results(),
         "bugs": bugs,
         "bug_source": "Jira" if args.jira else "agent drafts (add --jira for live Jira data)",
     }
@@ -265,6 +324,37 @@ def table(headers: list[str], rows: list[list[str]]) -> str:
     head = "".join(f"<th>{escape(h)}</th>" for h in headers)
     body = "".join("<tr>" + "".join(f"<td>{c}</td>" for c in r) + "</tr>" for r in rows)
     return f"<table><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table>"
+
+
+def _nfr_section(d: dict[str, Any]) -> list[str]:
+    sec = d["by_module"].get("Security", {})
+    acc = d["by_module"].get("Accessibility", {})
+    rows = [
+        [
+            "Security (OWASP tests)",
+            f"{sec.get('passed', 0)} passed, {sec.get('failed', 0) + sec.get('error', 0)} failed",
+            "PASS" if sec and not sec.get("failed") and not sec.get("error") else "n/a",
+        ],
+        [
+            "Accessibility (axe-core)",
+            f"{acc.get('passed', 0)} passed, {acc.get('failed', 0) + acc.get('error', 0)} failed",
+            "PASS" if acc and not acc.get("failed") and not acc.get("error") else "n/a",
+        ],
+        *d["nfr"],
+    ]
+    shown = [
+        [
+            escape(a),
+            escape(b),
+            badge(c, "Passed" if c == "PASS" else ("Failed" if c == "FAIL" else "")),
+        ]
+        for a, b, c in rows
+    ]
+    return [
+        '<div class="card"><h2>Non-functional testing</h2>',
+        table(["Area", "Result", "Gate"], shown),
+        "<p class='s'>Performance, cross-browser and fuzz rows appear after running the commands in docs/non-functional-testing.md.</p></div>",
+    ]
 
 
 def _evidence_sections(d: dict[str, Any]) -> list[str]:
@@ -448,6 +538,7 @@ def render(d: dict[str, Any]) -> str:
         )
     out.append(f"<p class='s'>{done_pts} of {all_pts} story points delivered.</p></div></div>")
 
+    out += _nfr_section(d)
     out += _evidence_sections(d)
 
     out.append(

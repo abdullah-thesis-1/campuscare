@@ -28,3 +28,7 @@ qa/runs/
 
 # Generated quality dashboard and RTM (rebuild with python -m qa.dashboard)
 reports/
+
+# Schemathesis cache and large generated evidence
+.schemathesis/
+docs/evidence/perf.html

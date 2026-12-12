@@ -433,6 +433,218 @@
   script: tests/api/test_complaints_api.py::test_staff_cannot_create
   test_data: null
   status: Approved
+- id: TC-SEC-001.1
+  title: A05 Security headers on every page [core:landing]
+  module: SEC
+  stories: &id002 []
+  type: Security
+  level: Unit
+  technique: DT
+  priority: P1
+  suites:
+  - regression
+  automation: Automated
+  script: tests/security/test_owasp.py::test_security_headers[core:landing]
+  test_data: core:landing
+  status: Approved
+- id: TC-SEC-001.2
+  title: A05 Security headers on every page [accounts:login]
+  module: SEC
+  stories: *id002
+  type: Security
+  level: Unit
+  technique: DT
+  priority: P1
+  suites:
+  - regression
+  automation: Automated
+  script: tests/security/test_owasp.py::test_security_headers[accounts:login]
+  test_data: accounts:login
+  status: Approved
+- id: TC-SEC-001.3
+  title: A05 Security headers on every page [accounts:register]
+  module: SEC
+  stories: *id002
+  type: Security
+  level: Unit
+  technique: DT
+  priority: P1
+  suites:
+  - regression
+  automation: Automated
+  script: tests/security/test_owasp.py::test_security_headers[accounts:register]
+  test_data: accounts:register
+  status: Approved
+- id: TC-SEC-002
+  title: A01 CSRF token required on state-changing forms
+  module: SEC
+  stories: []
+  type: Security
+  level: Unit
+  technique: EP
+  priority: P1
+  suites:
+  - regression
+  automation: Automated
+  script: tests/security/test_owasp.py::test_csrf_enforced
+  test_data: null
+  status: Approved
+- id: TC-SEC-003
+  title: A07 Session cookie is HttpOnly and SameSite=Lax
+  module: SEC
+  stories: []
+  type: Security
+  level: Unit
+  technique: EP
+  priority: P2
+  suites:
+  - regression
+  automation: Automated
+  script: tests/security/test_owasp.py::test_session_cookie_flags
+  test_data: null
+  status: Approved
+- id: TC-SEC-004
+  title: A04 Login API is rate limited (429 after the limit)
+  module: SEC
+  stories: []
+  type: Security
+  level: Unit
+  technique: EP
+  priority: P1
+  suites:
+  - regression
+  automation: Automated
+  script: tests/security/test_owasp.py::test_login_rate_limit
+  test_data: null
+  status: Approved
+- id: TC-SEC-005
+  title: A02 Tampered JWT is rejected
+  module: SEC
+  stories: []
+  type: Security
+  level: Unit
+  technique: EP
+  priority: P2
+  suites:
+  - regression
+  automation: Automated
+  script: tests/security/test_owasp.py::test_tampered_jwt_rejected
+  test_data: null
+  status: Approved
+- id: TC-SEC-007.1
+  title: A03 Injection-style search text is handled safely [' OR 1=1 --]
+  module: SEC
+  stories: &id003 []
+  type: Security
+  level: Unit
+  technique: DT
+  priority: P2
+  suites:
+  - regression
+  automation: Automated
+  script: tests/security/test_owasp.py::test_search_injection_is_inert[' OR 1=1 --]
+  test_data: ''' OR 1=1 --'
+  status: Approved
+- id: TC-SEC-007.2
+  title: A03 Injection-style search text is handled safely ["; DROP TABLE complaints_complaint;
+    --]
+  module: SEC
+  stories: *id003
+  type: Security
+  level: Unit
+  technique: DT
+  priority: P2
+  suites:
+  - regression
+  automation: Automated
+  script: tests/security/test_owasp.py::test_search_injection_is_inert["; DROP TABLE
+    complaints_complaint; --]
+  test_data: '"; DROP TABLE complaints_complaint; --'
+  status: Approved
+- id: TC-SEC-007.3
+  title: A03 Injection-style search text is handled safely [%' AND '1'='1]
+  module: SEC
+  stories: *id003
+  type: Security
+  level: Unit
+  technique: DT
+  priority: P2
+  suites:
+  - regression
+  automation: Automated
+  script: tests/security/test_owasp.py::test_search_injection_is_inert[%' AND '1'='1]
+  test_data: '%'' AND ''1''=''1'
+  status: Approved
+- id: TC-SEC-008
+  title: A03 User text is escaped in pages (stored XSS)
+  module: SEC
+  stories: []
+  type: Security
+  level: Unit
+  technique: EP
+  priority: P1
+  suites:
+  - regression
+  automation: Automated
+  script: tests/security/test_owasp.py::test_stored_xss_is_escaped
+  test_data: null
+  status: Approved
+- id: TC-SEC-009
+  title: A05 Errors do not leak technical details
+  module: SEC
+  stories: []
+  type: Security
+  level: Unit
+  technique: EP
+  priority: P2
+  suites:
+  - regression
+  automation: Automated
+  script: tests/security/test_owasp.py::test_404_page_is_friendly
+  test_data: null
+  status: Approved
+- id: TC-SEC-010
+  title: A01 API objects of other users are invisible (IDOR)
+  module: SEC
+  stories: []
+  type: Security
+  level: Unit
+  technique: EP
+  priority: P1
+  suites:
+  - regression
+  automation: Automated
+  script: tests/security/test_owasp.py::test_idor_on_comments_and_transitions
+  test_data: null
+  status: Approved
+- id: TC-SEC-011
+  title: A01 Mass assignment - students cannot set Critical or a department
+  module: SEC
+  stories: []
+  type: Security
+  level: Unit
+  technique: EP
+  priority: P2
+  suites:
+  - regression
+  automation: Automated
+  script: tests/security/test_owasp.py::test_no_mass_assignment
+  test_data: null
+  status: Approved
+- id: TC-SEC-012
+  title: A09 Status changes are written to the audit log with IP
+  module: SEC
+  stories: []
+  type: Security
+  level: Unit
+  technique: EP
+  priority: P2
+  suites:
+  - regression
+  automation: Automated
+  script: tests/security/test_owasp.py::test_audit_trail_with_ip
+  test_data: null
+  status: Approved
 - id: TC-AUTH-030
   title: test register creates unverified student and sends email
   module: AUTH
@@ -716,7 +928,7 @@
 - id: TC-CMP-003.1
   title: Title length boundaries 9/10/100/101 (BVA) [9-False]
   module: CMP
-  stories: &id002 []
+  stories: &id004 []
   type: Functional
   level: Unit
   technique: BVA
@@ -730,7 +942,7 @@
 - id: TC-CMP-003.2
   title: Title length boundaries 9/10/100/101 (BVA) [10-True]
   module: CMP
-  stories: *id002
+  stories: *id004
   type: Functional
   level: Unit
   technique: BVA
@@ -744,7 +956,7 @@
 - id: TC-CMP-003.3
   title: Title length boundaries 9/10/100/101 (BVA) [100-True]
   module: CMP
-  stories: *id002
+  stories: *id004
   type: Functional
   level: Unit
   technique: BVA
@@ -758,7 +970,7 @@
 - id: TC-CMP-003.4
   title: Title length boundaries 9/10/100/101 (BVA) [101-False]
   module: CMP
-  stories: *id002
+  stories: *id004
   type: Functional
   level: Unit
   technique: BVA
@@ -772,7 +984,7 @@
 - id: TC-CMP-004.1
   title: Description length boundaries 29/30/2000/2001 (BVA) [29-False]
   module: CMP
-  stories: &id003 []
+  stories: &id005 []
   type: Functional
   level: Unit
   technique: BVA
@@ -786,7 +998,7 @@
 - id: TC-CMP-004.2
   title: Description length boundaries 29/30/2000/2001 (BVA) [30-True]
   module: CMP
-  stories: *id003
+  stories: *id005
   type: Functional
   level: Unit
   technique: BVA
@@ -800,7 +1012,7 @@
 - id: TC-CMP-004.3
   title: Description length boundaries 29/30/2000/2001 (BVA) [2000-True]
   module: CMP
-  stories: *id003
+  stories: *id005
   type: Functional
   level: Unit
   technique: BVA
@@ -814,7 +1026,7 @@
 - id: TC-CMP-004.4
   title: Description length boundaries 29/30/2000/2001 (BVA) [2001-False]
   module: CMP
-  stories: *id003
+  stories: *id005
   type: Functional
   level: Unit
   technique: BVA
@@ -828,7 +1040,7 @@
 - id: TC-CMP-005.1
   title: test location optional bva [-True]
   module: CMP
-  stories: &id004 []
+  stories: &id006 []
   type: Functional
   level: Unit
   technique: BVA
@@ -842,7 +1054,7 @@
 - id: TC-CMP-005.2
   title: test location optional bva [ab-False]
   module: CMP
-  stories: *id004
+  stories: *id006
   type: Functional
   level: Unit
   technique: BVA
@@ -856,7 +1068,7 @@
 - id: TC-CMP-005.3
   title: test location optional bva [abc-True]
   module: CMP
-  stories: *id004
+  stories: *id006
   type: Functional
   level: Unit
   technique: BVA
@@ -870,7 +1082,7 @@
 - id: TC-CMP-005.4
   title: test location optional bva [xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx-True]
   module: CMP
-  stories: *id004
+  stories: *id006
   type: Functional
   level: Unit
   technique: BVA
@@ -884,7 +1096,7 @@
 - id: TC-CMP-005.5
   title: test location optional bva [location4-False]
   module: CMP
-  stories: *id004
+  stories: *id006
   type: Functional
   level: Unit
   technique: BVA
@@ -898,7 +1110,7 @@
 - id: TC-CMP-006.1
   title: test student priority range [LOW-True]
   module: CMP
-  stories: &id005 []
+  stories: &id007 []
   type: Functional
   level: Unit
   technique: DT
@@ -912,7 +1124,7 @@
 - id: TC-CMP-006.2
   title: test student priority range [MEDIUM-True]
   module: CMP
-  stories: *id005
+  stories: *id007
   type: Functional
   level: Unit
   technique: DT
@@ -926,7 +1138,7 @@
 - id: TC-CMP-006.3
   title: test student priority range [HIGH-True]
   module: CMP
-  stories: *id005
+  stories: *id007
   type: Functional
   level: Unit
   technique: DT
@@ -940,7 +1152,7 @@
 - id: TC-CMP-006.4
   title: test student priority range [CRITICAL-False]
   module: CMP
-  stories: *id005
+  stories: *id007
   type: Functional
   level: Unit
   technique: DT
@@ -954,7 +1166,7 @@
 - id: TC-CMP-006.5
   title: test student priority range [URGENT-False]
   module: CMP
-  stories: *id005
+  stories: *id007
   type: Functional
   level: Unit
   technique: DT
@@ -968,7 +1180,7 @@
 - id: TC-CMP-007.1
   title: test other category needs label [-False]
   module: CMP
-  stories: &id006 []
+  stories: &id008 []
   type: Functional
   level: Unit
   technique: DT
@@ -982,7 +1194,7 @@
 - id: TC-CMP-007.2
   title: test other category needs label [abcd-False]
   module: CMP
-  stories: *id006
+  stories: *id008
   type: Functional
   level: Unit
   technique: DT
@@ -996,7 +1208,7 @@
 - id: TC-CMP-007.3
   title: test other category needs label [abcde-True]
   module: CMP
-  stories: *id006
+  stories: *id008
   type: Functional
   level: Unit
   technique: DT
@@ -1010,7 +1222,7 @@
 - id: TC-CMP-007.4
   title: test other category needs label [yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy-True]
   module: CMP
-  stories: *id006
+  stories: *id008
   type: Functional
   level: Unit
   technique: DT
@@ -1024,7 +1236,7 @@
 - id: TC-CMP-007.5
   title: test other category needs label [yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy-False]
   module: CMP
-  stories: *id006
+  stories: *id008
   type: Functional
   level: Unit
   technique: DT
@@ -1164,7 +1376,7 @@
 - id: TC-CMP-017.1
   title: test allowed attachments [a.png-content0]
   module: CMP
-  stories: &id007 []
+  stories: &id009 []
   type: Functional
   level: Unit
   technique: DT
@@ -1178,7 +1390,7 @@
 - id: TC-CMP-017.2
   title: test allowed attachments [b.jpg-content1]
   module: CMP
-  stories: *id007
+  stories: *id009
   type: Functional
   level: Unit
   technique: DT
@@ -1192,7 +1404,7 @@
 - id: TC-CMP-017.3
   title: test allowed attachments [c.JPEG-content2]
   module: CMP
-  stories: *id007
+  stories: *id009
   type: Functional
   level: Unit
   technique: DT
@@ -1206,7 +1418,7 @@
 - id: TC-CMP-017.4
   title: test allowed attachments [d.pdf-content3]
   module: CMP
-  stories: *id007
+  stories: *id009
   type: Functional
   level: Unit
   technique: DT
@@ -1220,7 +1432,7 @@
 - id: TC-CMP-018.1
   title: test rejected attachments [x.exe-MZ00000000000000000000000000000000000000000000000000]
   module: CMP
-  stories: &id008 []
+  stories: &id010 []
   type: Security
   level: Unit
   technique: DT
@@ -1234,7 +1446,7 @@
 - id: TC-CMP-018.2
   title: test rejected attachments [x.gif-GIF89a]
   module: CMP
-  stories: *id008
+  stories: *id010
   type: Security
   level: Unit
   technique: DT
@@ -1248,7 +1460,7 @@
 - id: TC-CMP-018.3
   title: test rejected attachments [fake.png-<script>alert(1)</script>]
   module: CMP
-  stories: *id008
+  stories: *id010
   type: Security
   level: Unit
   technique: DT
@@ -1360,7 +1572,7 @@
 - id: TC-WF-001.1
   title: Every pair not in the transition table returns INVALID TRANSITION (409) [SUBMITTED-SUBMITTED]
   module: CMP
-  stories: &id009 []
+  stories: &id011 []
   type: Functional
   level: Unit
   technique: ST
@@ -1374,7 +1586,7 @@
 - id: TC-WF-001.2
   title: Every pair not in the transition table returns INVALID TRANSITION (409) [SUBMITTED-IN_PROGRESS]
   module: CMP
-  stories: *id009
+  stories: *id011
   type: Functional
   level: Unit
   technique: ST
@@ -1388,7 +1600,7 @@
 - id: TC-WF-001.3
   title: Every pair not in the transition table returns INVALID TRANSITION (409) [SUBMITTED-ON_HOLD]
   module: CMP
-  stories: *id009
+  stories: *id011
   type: Functional
   level: Unit
   technique: ST
@@ -1402,7 +1614,7 @@
 - id: TC-WF-001.4
   title: Every pair not in the transition table returns INVALID TRANSITION (409) [SUBMITTED-RESOLVED]
   module: CMP
-  stories: *id009
+  stories: *id011
   type: Functional
   level: Unit
   technique: ST
@@ -1416,7 +1628,7 @@
 - id: TC-WF-001.5
   title: Every pair not in the transition table returns INVALID TRANSITION (409) [SUBMITTED-REOPENED]
   module: CMP
-  stories: *id009
+  stories: *id011
   type: Functional
   level: Unit
   technique: ST
@@ -1430,7 +1642,7 @@
 - id: TC-WF-001.6
   title: Every pair not in the transition table returns INVALID TRANSITION (409) [ASSIGNED-SUBMITTED]
   module: CMP
-  stories: *id009
+  stories: *id011
   type: Functional
   level: Unit
   technique: ST
@@ -1444,7 +1656,7 @@
 - id: TC-WF-001.7
   title: Every pair not in the transition table returns INVALID TRANSITION (409) [ASSIGNED-ON_HOLD]
   module: CMP
-  stories: *id009
+  stories: *id011
   type: Functional
   level: Unit
   technique: ST
@@ -1458,7 +1670,7 @@
 - id: TC-WF-001.8
   title: Every pair not in the transition table returns INVALID TRANSITION (409) [ASSIGNED-RESOLVED]
   module: CMP
-  stories: *id009
+  stories: *id011
   type: Functional
   level: Unit
   technique: ST
@@ -1472,7 +1684,7 @@
 - id: TC-WF-001.9
   title: Every pair not in the transition table returns INVALID TRANSITION (409) [ASSIGNED-CLOSED]
   module: CMP
-  stories: *id009
+  stories: *id011
   type: Functional
   level: Unit
   technique: ST
@@ -1486,7 +1698,7 @@
 - id: TC-WF-001.10
   title: Every pair not in the transition table returns INVALID TRANSITION (409) [ASSIGNED-REOPENED]
   module: CMP
-  stories: *id009
+  stories: *id011
   type: Functional
   level: Unit
   technique: ST
@@ -1500,7 +1712,7 @@
 - id: TC-WF-001.11
   title: Every pair not in the transition table returns INVALID TRANSITION (409) [ASSIGNED-REJECTED]
   module: CMP
-  stories: *id009
+  stories: *id011
   type: Functional
   level: Unit
   technique: ST
@@ -1514,7 +1726,7 @@
 - id: TC-WF-001.12
   title: Every pair not in the transition table returns INVALID TRANSITION (409) [IN_PROGRESS-SUBMITTED]
   module: CMP
-  stories: *id009
+  stories: *id011
   type: Functional
   level: Unit
   technique: ST
@@ -1528,7 +1740,7 @@
 - id: TC-WF-001.13
   title: Every pair not in the transition table returns INVALID TRANSITION (409) [IN_PROGRESS-ASSIGNED]
   module: CMP
-  stories: *id009
+  stories: *id011
   type: Functional
   level: Unit
   technique: ST
@@ -1542,7 +1754,7 @@
 - id: TC-WF-001.14
   title: Every pair not in the transition table returns INVALID TRANSITION (409) [IN_PROGRESS-IN_PROGRESS]
   module: CMP
-  stories: *id009
+  stories: *id011
   type: Functional
   level: Unit
   technique: ST
@@ -1556,7 +1768,7 @@
 - id: TC-WF-001.15
   title: Every pair not in the transition table returns INVALID TRANSITION (409) [IN_PROGRESS-CLOSED]
   module: CMP
-  stories: *id009
+  stories: *id011
   type: Functional
   level: Unit
   technique: ST
@@ -1570,7 +1782,7 @@
 - id: TC-WF-001.16
   title: Every pair not in the transition table returns INVALID TRANSITION (409) [IN_PROGRESS-REOPENED]
   module: CMP
-  stories: *id009
+  stories: *id011
   type: Functional
   level: Unit
   technique: ST
@@ -1584,7 +1796,7 @@
 - id: TC-WF-001.17
   title: Every pair not in the transition table returns INVALID TRANSITION (409) [IN_PROGRESS-REJECTED]
   module: CMP
-  stories: *id009
+  stories: *id011
   type: Functional
   level: Unit
   technique: ST
@@ -1598,7 +1810,7 @@
 - id: TC-WF-001.18
   title: Every pair not in the transition table returns INVALID TRANSITION (409) [ON_HOLD-SUBMITTED]
   module: CMP
-  stories: *id009
+  stories: *id011
   type: Functional
   level: Unit
   technique: ST
@@ -1612,7 +1824,7 @@
 - id: TC-WF-001.19
   title: Every pair not in the transition table returns INVALID TRANSITION (409) [ON_HOLD-ASSIGNED]
   module: CMP
-  stories: *id009
+  stories: *id011
   type: Functional
   level: Unit
   technique: ST
@@ -1626,7 +1838,7 @@
 - id: TC-WF-001.20
   title: Every pair not in the transition table returns INVALID TRANSITION (409) [ON_HOLD-ON_HOLD]
   module: CMP
-  stories: *id009
+  stories: *id011
   type: Functional
   level: Unit
   technique: ST
@@ -1640,7 +1852,7 @@
 - id: TC-WF-001.21
   title: Every pair not in the transition table returns INVALID TRANSITION (409) [ON_HOLD-RESOLVED]
   module: CMP
-  stories: *id009
+  stories: *id011
   type: Functional
   level: Unit
   technique: ST
@@ -1654,7 +1866,7 @@
 - id: TC-WF-001.22
   title: Every pair not in the transition table returns INVALID TRANSITION (409) [ON_HOLD-CLOSED]
   module: CMP
-  stories: *id009
+  stories: *id011
   type: Functional
   level: Unit
   technique: ST
@@ -1668,7 +1880,7 @@
 - id: TC-WF-001.23
   title: Every pair not in the transition table returns INVALID TRANSITION (409) [ON_HOLD-REOPENED]
   module: CMP
-  stories: *id009
+  stories: *id011
   type: Functional
   level: Unit
   technique: ST
@@ -1682,7 +1894,7 @@
 - id: TC-WF-001.24
   title: Every pair not in the transition table returns INVALID TRANSITION (409) [ON_HOLD-REJECTED]
   module: CMP
-  stories: *id009
+  stories: *id011
   type: Functional
   level: Unit
   technique: ST
@@ -1696,7 +1908,7 @@
 - id: TC-WF-001.25
   title: Every pair not in the transition table returns INVALID TRANSITION (409) [RESOLVED-SUBMITTED]
   module: CMP
-  stories: *id009
+  stories: *id011
   type: Functional
   level: Unit
   technique: ST
@@ -1710,7 +1922,7 @@
 - id: TC-WF-001.26
   title: Every pair not in the transition table returns INVALID TRANSITION (409) [RESOLVED-ASSIGNED]
   module: CMP
-  stories: *id009
+  stories: *id011
   type: Functional
   level: Unit
   technique: ST
@@ -1724,7 +1936,7 @@
 - id: TC-WF-001.27
   title: Every pair not in the transition table returns INVALID TRANSITION (409) [RESOLVED-IN_PROGRESS]
   module: CMP
-  stories: *id009
+  stories: *id011
   type: Functional
   level: Unit
   technique: ST
@@ -1738,7 +1950,7 @@
 - id: TC-WF-001.28
   title: Every pair not in the transition table returns INVALID TRANSITION (409) [RESOLVED-ON_HOLD]
   module: CMP
-  stories: *id009
+  stories: *id011
   type: Functional
   level: Unit
   technique: ST
@@ -1752,7 +1964,7 @@
 - id: TC-WF-001.29
   title: Every pair not in the transition table returns INVALID TRANSITION (409) [RESOLVED-RESOLVED]
   module: CMP
-  stories: *id009
+  stories: *id011
   type: Functional
   level: Unit
   technique: ST
@@ -1766,7 +1978,7 @@
 - id: TC-WF-001.30
   title: Every pair not in the transition table returns INVALID TRANSITION (409) [RESOLVED-REJECTED]
   module: CMP
-  stories: *id009
+  stories: *id011
   type: Functional
   level: Unit
   technique: ST
@@ -1780,7 +1992,7 @@
 - id: TC-WF-001.31
   title: Every pair not in the transition table returns INVALID TRANSITION (409) [CLOSED-SUBMITTED]
   module: CMP
-  stories: *id009
+  stories: *id011
   type: Functional
   level: Unit
   technique: ST
@@ -1794,7 +2006,7 @@
 - id: TC-WF-001.32
   title: Every pair not in the transition table returns INVALID TRANSITION (409) [CLOSED-ASSIGNED]
   module: CMP
-  stories: *id009
+  stories: *id011
   type: Functional
   level: Unit
   technique: ST
@@ -1808,7 +2020,7 @@
 - id: TC-WF-001.33
   title: Every pair not in the transition table returns INVALID TRANSITION (409) [CLOSED-IN_PROGRESS]
   module: CMP
-  stories: *id009
+  stories: *id011
   type: Functional
   level: Unit
   technique: ST
@@ -1822,7 +2034,7 @@
 - id: TC-WF-001.34
   title: Every pair not in the transition table returns INVALID TRANSITION (409) [CLOSED-ON_HOLD]
   module: CMP
-  stories: *id009
+  stories: *id011
   type: Functional
   level: Unit
   technique: ST
@@ -1836,7 +2048,7 @@
 - id: TC-WF-001.35
   title: Every pair not in the transition table returns INVALID TRANSITION (409) [CLOSED-RESOLVED]
   module: CMP
-  stories: *id009
+  stories: *id011
   type: Functional
   level: Unit
   technique: ST
@@ -1850,7 +2062,7 @@
 - id: TC-WF-001.36
   title: Every pair not in the transition table returns INVALID TRANSITION (409) [CLOSED-CLOSED]
   module: CMP
-  stories: *id009
+  stories: *id011
   type: Functional
   level: Unit
   technique: ST
@@ -1864,7 +2076,7 @@
 - id: TC-WF-001.37
   title: Every pair not in the transition table returns INVALID TRANSITION (409) [CLOSED-REOPENED]
   module: CMP
-  stories: *id009
+  stories: *id011
   type: Functional
   level: Unit
   technique: ST
@@ -1878,7 +2090,7 @@
 - id: TC-WF-001.38
   title: Every pair not in the transition table returns INVALID TRANSITION (409) [CLOSED-REJECTED]
   module: CMP
-  stories: *id009
+  stories: *id011
   type: Functional
   level: Unit
   technique: ST
@@ -1892,7 +2104,7 @@
 - id: TC-WF-001.39
   title: Every pair not in the transition table returns INVALID TRANSITION (409) [REOPENED-SUBMITTED]
   module: CMP
-  stories: *id009
+  stories: *id011
   type: Functional
   level: Unit
   technique: ST
@@ -1906,7 +2118,7 @@
 - id: TC-WF-001.40
   title: Every pair not in the transition table returns INVALID TRANSITION (409) [REOPENED-ASSIGNED]
   module: CMP
-  stories: *id009
+  stories: *id011
   type: Functional
   level: Unit
   technique: ST
@@ -1920,7 +2132,7 @@
 - id: TC-WF-001.41
   title: Every pair not in the transition table returns INVALID TRANSITION (409) [REOPENED-ON_HOLD]
   module: CMP
-  stories: *id009
+  stories: *id011
   type: Functional
   level: Unit
   technique: ST
@@ -1934,7 +2146,7 @@
 - id: TC-WF-001.42
   title: Every pair not in the transition table returns INVALID TRANSITION (409) [REOPENED-RESOLVED]
   module: CMP
-  stories: *id009
+  stories: *id011
   type: Functional
   level: Unit
   technique: ST
@@ -1948,7 +2160,7 @@
 - id: TC-WF-001.43
   title: Every pair not in the transition table returns INVALID TRANSITION (409) [REOPENED-CLOSED]
   module: CMP
-  stories: *id009
+  stories: *id011
   type: Functional
   level: Unit
   technique: ST
@@ -1962,7 +2174,7 @@
 - id: TC-WF-001.44
   title: Every pair not in the transition table returns INVALID TRANSITION (409) [REOPENED-REOPENED]
   module: CMP
-  stories: *id009
+  stories: *id011
   type: Functional
   level: Unit
   technique: ST
@@ -1976,7 +2188,7 @@
 - id: TC-WF-001.45
   title: Every pair not in the transition table returns INVALID TRANSITION (409) [REOPENED-REJECTED]
   module: CMP
-  stories: *id009
+  stories: *id011
   type: Functional
   level: Unit
   technique: ST
@@ -1990,7 +2202,7 @@
 - id: TC-WF-001.46
   title: Every pair not in the transition table returns INVALID TRANSITION (409) [REJECTED-SUBMITTED]
   module: CMP
-  stories: *id009
+  stories: *id011
   type: Functional
   level: Unit
   technique: ST
@@ -2004,7 +2216,7 @@
 - id: TC-WF-001.47
   title: Every pair not in the transition table returns INVALID TRANSITION (409) [REJECTED-ASSIGNED]
   module: CMP
-  stories: *id009
+  stories: *id011
   type: Functional
   level: Unit
   technique: ST
@@ -2018,7 +2230,7 @@
 - id: TC-WF-001.48
   title: Every pair not in the transition table returns INVALID TRANSITION (409) [REJECTED-IN_PROGRESS]
   module: CMP
-  stories: *id009
+  stories: *id011
   type: Functional
   level: Unit
   technique: ST
@@ -2032,7 +2244,7 @@
 - id: TC-WF-001.49
   title: Every pair not in the transition table returns INVALID TRANSITION (409) [REJECTED-ON_HOLD]
   module: CMP
-  stories: *id009
+  stories: *id011
   type: Functional
   level: Unit
   technique: ST
@@ -2046,7 +2258,7 @@
 - id: TC-WF-001.50
   title: Every pair not in the transition table returns INVALID TRANSITION (409) [REJECTED-RESOLVED]
   module: CMP
-  stories: *id009
+  stories: *id011
   type: Functional
   level: Unit
   technique: ST
@@ -2060,7 +2272,7 @@
 - id: TC-WF-001.51
   title: Every pair not in the transition table returns INVALID TRANSITION (409) [REJECTED-CLOSED]
   module: CMP
-  stories: *id009
+  stories: *id011
   type: Functional
   level: Unit
   technique: ST
@@ -2074,7 +2286,7 @@
 - id: TC-WF-001.52
   title: Every pair not in the transition table returns INVALID TRANSITION (409) [REJECTED-REOPENED]
   module: CMP
-  stories: *id009
+  stories: *id011
   type: Functional
   level: Unit
   technique: ST
@@ -2088,7 +2300,7 @@
 - id: TC-WF-001.53
   title: Every pair not in the transition table returns INVALID TRANSITION (409) [REJECTED-REJECTED]
   module: CMP
-  stories: *id009
+  stories: *id011
   type: Functional
   level: Unit
   technique: ST
@@ -2116,7 +2328,7 @@
 - id: TC-WF-003.1
   title: test rating bva [0-False]
   module: CMP
-  stories: &id010 []
+  stories: &id012 []
   type: Functional
   level: Unit
   technique: BVA
@@ -2130,7 +2342,7 @@
 - id: TC-WF-003.2
   title: test rating bva [1-True]
   module: CMP
-  stories: *id010
+  stories: *id012
   type: Functional
   level: Unit
   technique: BVA
@@ -2144,7 +2356,7 @@
 - id: TC-WF-003.3
   title: test rating bva [5-True]
   module: CMP
-  stories: *id010
+  stories: *id012
   type: Functional
   level: Unit
   technique: BVA
@@ -2158,7 +2370,7 @@
 - id: TC-WF-003.4
   title: test rating bva [6-False]
   module: CMP
-  stories: *id010
+  stories: *id012
   type: Functional
   level: Unit
   technique: BVA
@@ -2186,7 +2398,7 @@
 - id: TC-WF-005.1
   title: test only head or admin can assign [student]
   module: CMP
-  stories: &id011 []
+  stories: &id013 []
   type: Authorization
   level: Unit
   technique: ST
@@ -2200,7 +2412,7 @@
 - id: TC-WF-005.2
   title: test only head or admin can assign [staff_user]
   module: CMP
-  stories: *id011
+  stories: *id013
   type: Authorization
   level: Unit
   technique: ST
@@ -2214,7 +2426,7 @@
 - id: TC-WF-005.3
   title: test only head or admin can assign [student2]
   module: CMP
-  stories: *id011
+  stories: *id013
   type: Authorization
   level: Unit
   technique: ST
@@ -2298,7 +2510,7 @@
 - id: TC-WF-011.1
   title: Reject reason 9/10/500/501 characters (BVA) [0-False]
   module: CMP
-  stories: &id012 []
+  stories: &id014 []
   type: Functional
   level: Unit
   technique: BVA
@@ -2312,7 +2524,7 @@
 - id: TC-WF-011.2
   title: Reject reason 9/10/500/501 characters (BVA) [9-False]
   module: CMP
-  stories: *id012
+  stories: *id014
   type: Functional
   level: Unit
   technique: BVA
@@ -2326,7 +2538,7 @@
 - id: TC-WF-011.3
   title: Reject reason 9/10/500/501 characters (BVA) [10-True]
   module: CMP
-  stories: *id012
+  stories: *id014
   type: Functional
   level: Unit
   technique: BVA
@@ -2340,7 +2552,7 @@
 - id: TC-WF-011.4
   title: Reject reason 9/10/500/501 characters (BVA) [500-True]
   module: CMP
-  stories: *id012
+  stories: *id014
   type: Functional
   level: Unit
   technique: BVA
@@ -2354,7 +2566,7 @@
 - id: TC-WF-011.5
   title: Reject reason 9/10/500/501 characters (BVA) [501-False]
   module: CMP
-  stories: *id012
+  stories: *id014
   type: Functional
   level: Unit
   technique: BVA
@@ -2368,7 +2580,7 @@
 - id: TC-WF-012.1
   title: Resolution note 19/20/1000 characters (BVA) [19-False]
   module: CMP
-  stories: &id013 []
+  stories: &id015 []
   type: Functional
   level: Unit
   technique: BVA
@@ -2382,7 +2594,7 @@
 - id: TC-WF-012.2
   title: Resolution note 19/20/1000 characters (BVA) [20-True]
   module: CMP
-  stories: *id013
+  stories: *id015
   type: Functional
   level: Unit
   technique: BVA
@@ -2396,7 +2608,7 @@
 - id: TC-WF-012.3
   title: Resolution note 19/20/1000 characters (BVA) [1000-True]
   module: CMP
-  stories: *id013
+  stories: *id015
   type: Functional
   level: Unit
   technique: BVA
@@ -2480,7 +2692,7 @@
 - id: TC-WF-018.1
   title: test reopen window seven days [6-True]
   module: CMP
-  stories: &id014 []
+  stories: &id016 []
   type: Time-based
   level: Unit
   technique: ST
@@ -2494,7 +2706,7 @@
 - id: TC-WF-018.2
   title: test reopen window seven days [8-False]
   module: CMP
-  stories: *id014
+  stories: *id016
   type: Time-based
   level: Unit
   technique: ST
@@ -2564,7 +2776,7 @@
 - id: TC-WF-023.1
   title: SLA sweep warns at 80%, escalates at 100% and 150% [10-False-False-0]
   module: CMP
-  stories: &id015 []
+  stories: &id017 []
   type: Time-based
   level: Unit
   technique: ST
@@ -2578,7 +2790,7 @@
 - id: TC-WF-023.2
   title: SLA sweep warns at 80%, escalates at 100% and 150% [20-True-False-0]
   module: CMP
-  stories: *id015
+  stories: *id017
   type: Time-based
   level: Unit
   technique: ST
@@ -2592,7 +2804,7 @@
 - id: TC-WF-023.3
   title: SLA sweep warns at 80%, escalates at 100% and 150% [25-True-True-1]
   module: CMP
-  stories: *id015
+  stories: *id017
   type: Time-based
   level: Unit
   technique: ST
@@ -2606,7 +2818,7 @@
 - id: TC-WF-023.4
   title: SLA sweep warns at 80%, escalates at 100% and 150% [37-True-True-2]
   module: CMP
-  stories: *id015
+  stories: *id017
   type: Time-based
   level: Unit
   technique: ST
@@ -2718,7 +2930,7 @@
 - id: TC-CUI-005.1
   title: test page access by role [student-complaints:queue-403]
   module: CMP
-  stories: &id016 []
+  stories: &id018 []
   type: Authorization
   level: Unit
   technique: DT
@@ -2732,7 +2944,7 @@
 - id: TC-CUI-005.2
   title: test page access by role [staff_user-complaints:new-403]
   module: CMP
-  stories: *id016
+  stories: *id018
   type: Authorization
   level: Unit
   technique: DT
@@ -2746,7 +2958,7 @@
 - id: TC-CUI-005.3
   title: test page access by role [staff_user-complaints:mine-403]
   module: CMP
-  stories: *id016
+  stories: *id018
   type: Authorization
   level: Unit
   technique: DT
@@ -2760,7 +2972,7 @@
 - id: TC-CUI-005.4
   title: test page access by role [student-complaints:mine-200]
   module: CMP
-  stories: *id016
+  stories: *id018
   type: Authorization
   level: Unit
   technique: DT
@@ -2774,7 +2986,7 @@
 - id: TC-CUI-005.5
   title: test page access by role [staff_user-complaints:queue-200]
   module: CMP
-  stories: *id016
+  stories: *id018
   type: Authorization
   level: Unit
   technique: DT
@@ -2788,7 +3000,7 @@
 - id: TC-CUI-005.6
   title: test page access by role [dh_it-complaints:queue-200]
   module: CMP
-  stories: *id016
+  stories: *id018
   type: Authorization
   level: Unit
   technique: DT
@@ -2802,7 +3014,7 @@
 - id: TC-CUI-005.7
   title: test page access by role [admin_user-complaints:queue-200]
   module: CMP
-  stories: *id016
+  stories: *id018
   type: Authorization
   level: Unit
   technique: DT
@@ -2942,7 +3154,7 @@
 - id: TC-CUI-015.1
   title: test queue filters [status=SUBMITTED-True]
   module: CMP
-  stories: &id017 []
+  stories: &id019 []
   type: Functional
   level: Unit
   technique: DT
@@ -2956,7 +3168,7 @@
 - id: TC-CUI-015.2
   title: test queue filters [status=CLOSED-False]
   module: CMP
-  stories: *id017
+  stories: *id019
   type: Functional
   level: Unit
   technique: DT
@@ -2970,7 +3182,7 @@
 - id: TC-CUI-015.3
   title: test queue filters [priority=MEDIUM-True]
   module: CMP
-  stories: *id017
+  stories: *id019
   type: Functional
   level: Unit
   technique: DT
@@ -2984,7 +3196,7 @@
 - id: TC-CUI-015.4
   title: test queue filters [priority=HIGH-False]
   module: CMP
-  stories: *id017
+  stories: *id019
   type: Functional
   level: Unit
   technique: DT
@@ -2998,7 +3210,7 @@
 - id: TC-CUI-015.5
   title: test queue filters [q=library-True]
   module: CMP
-  stories: *id017
+  stories: *id019
   type: Functional
   level: Unit
   technique: DT
@@ -3012,7 +3224,7 @@
 - id: TC-CUI-015.6
   title: test queue filters [q=zzz-False]
   module: CMP
-  stories: *id017
+  stories: *id019
   type: Functional
   level: Unit
   technique: DT
@@ -3208,7 +3420,7 @@
 - id: TC-RBAC-002.1
   title: test home shows role dashboard [student-Welcome]
   module: AUTH
-  stories: &id018 []
+  stories: &id020 []
   type: Authorization
   level: Unit
   technique: DT
@@ -3222,7 +3434,7 @@
 - id: TC-RBAC-002.2
   title: test home shows role dashboard [staff_user-My queue]
   module: AUTH
-  stories: *id018
+  stories: *id020
   type: Authorization
   level: Unit
   technique: DT
@@ -3237,7 +3449,7 @@
 - id: TC-RBAC-002.3
   title: test home shows role dashboard [admin_user-Service analytics]
   module: AUTH
-  stories: *id018
+  stories: *id020
   type: Authorization
   level: Unit
   technique: DT
@@ -3303,6 +3515,90 @@
   - regression
   automation: Automated
   script: tests/unit/test_web_views.py::test_notifications_mark_all_read
+  test_data: null
+  status: Approved
+- id: TC-ACC-010.1
+  title: Student pages have no critical or serious axe violations [chromium-/home/-student-dashboard]
+  module: ACC
+  stories: &id021 []
+  type: Accessibility
+  level: E2E
+  technique: DT
+  priority: P2
+  suites:
+  - regression
+  automation: Automated
+  script: tests/e2e/specs/test_accessibility.py::test_student_pages[chromium-/home/-student-dashboard]
+  test_data: chromium-/home/-student-dashboard
+  status: Approved
+- id: TC-ACC-010.2
+  title: Student pages have no critical or serious axe violations [chromium-/complaints/-my-complaints]
+  module: ACC
+  stories: *id021
+  type: Accessibility
+  level: E2E
+  technique: DT
+  priority: P2
+  suites:
+  - regression
+  automation: Automated
+  script: tests/e2e/specs/test_accessibility.py::test_student_pages[chromium-/complaints/-my-complaints]
+  test_data: chromium-/complaints/-my-complaints
+  status: Approved
+- id: TC-ACC-010.3
+  title: Student pages have no critical or serious axe violations [chromium-/notifications/-notifications]
+  module: ACC
+  stories: *id021
+  type: Accessibility
+  level: E2E
+  technique: DT
+  priority: P2
+  suites:
+  - regression
+  automation: Automated
+  script: tests/e2e/specs/test_accessibility.py::test_student_pages[chromium-/notifications/-notifications]
+  test_data: chromium-/notifications/-notifications
+  status: Approved
+- id: TC-ACC-010.4
+  title: Student pages have no critical or serious axe violations [chromium-/accounts/profile/-profile]
+  module: ACC
+  stories: *id021
+  type: Accessibility
+  level: E2E
+  technique: DT
+  priority: P2
+  suites:
+  - regression
+  automation: Automated
+  script: tests/e2e/specs/test_accessibility.py::test_student_pages[chromium-/accounts/profile/-profile]
+  test_data: chromium-/accounts/profile/-profile
+  status: Approved
+- id: TC-ACC-011
+  title: Complaint detail page has no critical or serious axe violations
+  module: ACC
+  stories: []
+  type: Accessibility
+  level: E2E
+  technique: EP
+  priority: P2
+  suites:
+  - regression
+  automation: Automated
+  script: tests/e2e/specs/test_accessibility.py::test_complaint_detail
+  test_data: null
+  status: Approved
+- id: TC-ACC-012
+  title: Staff queue and head's assign view have no critical or serious axe violations
+  module: ACC
+  stories: []
+  type: Accessibility
+  level: E2E
+  technique: EP
+  priority: P2
+  suites:
+  - regression
+  automation: Automated
+  script: tests/e2e/specs/test_accessibility.py::test_staff_pages
   test_data: null
   status: Approved
 - id: TC-CE2E-001
@@ -3546,11 +3842,25 @@
   script: tests/e2e/specs/test_register_and_reset.py::test_register_accessibility
   test_data: null
   status: Approved
+- id: TC-SEC-006
+  title: A02 Passwords are hashed with Argon2 in real settings
+  module: SEC
+  stories: []
+  type: Security
+  level: Unit
+  technique: EP
+  priority: P2
+  suites:
+  - regression
+  automation: Automated
+  script: tests/security/test_owasp.py::test_argon2_is_the_production_hasher
+  test_data: null
+  status: Approved
 - id: TC-AI-001.1
   title: test classify known categories [Wi-Fi not working in library-The wifi connection
     in the library keeps dropping.-IT]
   module: AI
-  stories: &id019 []
+  stories: &id022 []
   type: AI
   level: Unit
   technique: DT
@@ -3567,7 +3877,7 @@
   title: test classify known categories [Fee challan shows wrong amount-My fee challan
     has an extra fine I already paid.-Accounts / Fees]
   module: AI
-  stories: *id019
+  stories: *id022
   type: AI
   level: Unit
   technique: DT
@@ -3584,7 +3894,7 @@
   title: test classify known categories [Ceiling fan broken-The fan in my room is
     broken and the light bulb is fused.-Maintenance]
   module: AI
-  stories: *id019
+  stories: *id022
   type: AI
   level: Unit
   technique: DT
@@ -3601,7 +3911,7 @@
   title: test classify known categories [Bus left early-The university bus on route
     4 left the pickup point early.-Transport]
   module: AI
-  stories: *id019
+  stories: *id022
   type: AI
   level: Unit
   technique: DT
@@ -3617,7 +3927,7 @@
   title: test classify known categories [Stale food at cafeteria-The cafeteria served
     stale food at lunch today.-Cafeteria]
   module: AI
-  stories: *id019
+  stories: *id022
   type: AI
   level: Unit
   technique: DT
@@ -3633,7 +3943,7 @@
   title: test classify known categories [Senior keeps bullying me-A senior has been
     harassing and threatening me.-Harassment]
   module: AI
-  stories: *id019
+  stories: *id022
   type: AI
   level: Unit
   technique: DT
@@ -3650,7 +3960,7 @@
   title: test classify known categories [Exam result wrong-My exam marks in the result
     are lower than the grade sheet.-Academics]
   module: AI
-  stories: *id019
+  stories: *id022
   type: AI
   level: Unit
   technique: DT
@@ -3680,7 +3990,7 @@
 - id: TC-AI-003.1
   title: test priority suggestion [The socket is sparking near my bed-HIGH]
   module: AI
-  stories: &id020 []
+  stories: &id023 []
   type: AI
   level: Unit
   technique: DT
@@ -3695,7 +4005,7 @@
 - id: TC-AI-003.2
   title: test priority suggestion [There is smoke coming out of the lab-HIGH]
   module: AI
-  stories: *id020
+  stories: *id023
   type: AI
   level: Unit
   technique: DT
@@ -3710,7 +4020,7 @@
 - id: TC-AI-003.3
   title: test priority suggestion [The printer is not working-MEDIUM]
   module: AI
-  stories: *id020
+  stories: *id023
   type: AI
   level: Unit
   technique: DT
@@ -3724,7 +4034,7 @@
 - id: TC-AI-003.4
   title: test priority suggestion [The website is down-MEDIUM]
   module: AI
-  stories: *id020
+  stories: *id023
   type: AI
   level: Unit
   technique: DT
@@ -3738,7 +4048,7 @@
 - id: TC-AI-003.5
   title: test priority suggestion [Cannot download lecture notes-LOW]
   module: AI
-  stories: *id020
+  stories: *id023
   type: AI
   level: Unit
   technique: DT
@@ -3753,7 +4063,7 @@
 - id: TC-AI-003.6
   title: test priority suggestion [Please add more benches-LOW]
   module: AI
-  stories: *id020
+  stories: *id023
   type: AI
   level: Unit
   technique: DT
@@ -3838,7 +4148,7 @@
   title: test design agent picks the right technique [At most 5 open complaints per
     student-BVA]
   module: QA
-  stories: &id021 []
+  stories: &id024 []
   type: Functional
   level: Unit
   technique: DT
@@ -3853,7 +4163,7 @@
 - id: TC-QA-004.2
   title: test design agent picks the right technique [Reopen within 7 days of resolution-BVA]
   module: QA
-  stories: *id021
+  stories: *id024
   type: Functional
   level: Unit
   technique: DT
@@ -3869,7 +4179,7 @@
   title: test design agent picks the right technique [Only the assignee can move the
     work-DT]
   module: QA
-  stories: *id021
+  stories: *id024
   type: Functional
   level: Unit
   technique: DT
@@ -3885,7 +4195,7 @@
   title: test design agent picks the right technique [Any move not in the workflow
     table returns 409 INVALID_TRANSITION-ST]
   module: QA
-  stories: *id021
+  stories: *id024
   type: Functional
   level: Unit
   technique: DT
@@ -3956,7 +4266,7 @@
 - id: TC-QA-009.1
   title: 'test failure analysis classifies [AssertionError: assert 1 == 2-PRODUCT_BUG]'
   module: QA
-  stories: &id022 []
+  stories: &id025 []
   type: Functional
   level: Unit
   technique: DT
@@ -3971,7 +4281,7 @@
 - id: TC-QA-009.2
   title: 'test failure analysis classifies [TimeoutError: Timeout 5000ms exceeded-LOCATOR_OR_TIMING]'
   module: QA
-  stories: *id022
+  stories: *id025
   type: Functional
   level: Unit
   technique: DT
@@ -3986,7 +4296,7 @@
 - id: TC-QA-009.3
   title: 'test failure analysis classifies [ModuleNotFoundError: No module named ''x''-TEST_CODE]'
   module: QA
-  stories: *id022
+  stories: *id025
   type: Functional
   level: Unit
   technique: DT
@@ -4002,7 +4312,7 @@
   title: 'test failure analysis classifies [psycopg.OperationalError: could not connect
     to server-ENVIRONMENT]'
   module: QA
-  stories: *id022
+  stories: *id025
   type: Functional
   level: Unit
   technique: DT
@@ -4017,7 +4327,7 @@
 - id: TC-QA-009.5
   title: test failure analysis classifies [Something odd happened-UNKNOWN]
   module: QA
-  stories: *id022
+  stories: *id025
   type: Functional
   level: Unit
   technique: DT
@@ -4046,7 +4356,7 @@
 - id: TC-QA-011.1
   title: test defect severity [markers0-S1]
   module: QA
-  stories: &id023 []
+  stories: &id026 []
   type: Functional
   level: Unit
   technique: DT
@@ -4060,7 +4370,7 @@
 - id: TC-QA-011.2
   title: test defect severity [markers1-S2]
   module: QA
-  stories: *id023
+  stories: *id026
   type: Functional
   level: Unit
   technique: DT
@@ -4074,7 +4384,7 @@
 - id: TC-QA-011.3
   title: test defect severity [markers2-S2]
   module: QA
-  stories: *id023
+  stories: *id026
   type: Functional
   level: Unit
   technique: DT
@@ -4088,7 +4398,7 @@
 - id: TC-QA-011.4
   title: test defect severity [markers3-S3]
   module: QA
-  stories: *id023
+  stories: *id026
   type: Functional
   level: Unit
   technique: DT
@@ -4102,7 +4412,7 @@
 - id: TC-QA-011.5
   title: test defect severity [markers4-S4]
   module: QA
-  stories: *id023
+  stories: *id026
   type: Functional
   level: Unit
   technique: DT
@@ -4186,7 +4496,7 @@
 - id: TC-SLA-001.1
   title: test business deadline [start0-8-expected0]
   module: CMP
-  stories: &id024 []
+  stories: &id027 []
   type: Functional
   level: Unit
   technique: DT
@@ -4200,7 +4510,7 @@
 - id: TC-SLA-001.2
   title: test business deadline [start1-1-expected1]
   module: CMP
-  stories: *id024
+  stories: *id027
   type: Functional
   level: Unit
   technique: DT
@@ -4214,7 +4524,7 @@
 - id: TC-SLA-001.3
   title: test business deadline [start2-8-expected2]
   module: CMP
-  stories: *id024
+  stories: *id027
   type: Functional
   level: Unit
   technique: DT
@@ -4228,7 +4538,7 @@
 - id: TC-SLA-001.4
   title: test business deadline [start3-8-expected3]
   module: CMP
-  stories: *id024
+  stories: *id027
   type: Functional
   level: Unit
   technique: DT
@@ -4242,7 +4552,7 @@
 - id: TC-SLA-001.5
   title: test business deadline [start4-1-expected4]
   module: CMP
-  stories: *id024
+  stories: *id027
   type: Functional
   level: Unit
   technique: DT
@@ -4256,7 +4566,7 @@
 - id: TC-SLA-001.6
   title: test business deadline [start5-1-expected5]
   module: CMP
-  stories: *id024
+  stories: *id027
   type: Functional
   level: Unit
   technique: DT
@@ -4270,7 +4580,7 @@
 - id: TC-SLA-001.7
   title: test business deadline [start6-1-expected6]
   module: CMP
-  stories: *id024
+  stories: *id027
   type: Functional
   level: Unit
   technique: DT
@@ -4284,7 +4594,7 @@
 - id: TC-SLA-001.8
   title: test business deadline [start7-40-expected7]
   module: CMP
-  stories: *id024
+  stories: *id027
   type: Functional
   level: Unit
   technique: DT
@@ -4326,7 +4636,7 @@
 - id: TC-SLA-004.1
   title: test business seconds between [start0-end0-8]
   module: CMP
-  stories: &id025 []
+  stories: &id028 []
   type: Functional
   level: Unit
   technique: DT
@@ -4340,7 +4650,7 @@
 - id: TC-SLA-004.2
   title: test business seconds between [start1-end1-2]
   module: CMP
-  stories: *id025
+  stories: *id028
   type: Functional
   level: Unit
   technique: DT
@@ -4354,7 +4664,7 @@
 - id: TC-SLA-004.3
   title: test business seconds between [start2-end2-0]
   module: CMP
-  stories: *id025
+  stories: *id028
   type: Functional
   level: Unit
   technique: DT
@@ -4368,7 +4678,7 @@
 - id: TC-SLA-004.4
   title: test business seconds between [start3-end3-0]
   module: CMP
-  stories: *id025
+  stories: *id028
   type: Functional
   level: Unit
   technique: DT
@@ -4382,7 +4692,7 @@
 - id: TC-SLA-004.5
   title: test business seconds between [start4-end4-0]
   module: CMP
-  stories: *id025
+  stories: *id028
   type: Functional
   level: Unit
   technique: DT
@@ -4424,7 +4734,7 @@
 - id: TC-AUTH-001.1
   title: 'TC-AUTH-001..006: full name length and characters (EP/BVA) [Ali-True]'
   module: AUTH
-  stories: &id026 []
+  stories: &id029 []
   type: Functional
   level: Unit
   technique: DT
@@ -4438,7 +4748,7 @@
 - id: TC-AUTH-001.2
   title: 'TC-AUTH-001..006: full name length and characters (EP/BVA) [Al-False]'
   module: AUTH
-  stories: *id026
+  stories: *id029
   type: Functional
   level: Unit
   technique: DT
@@ -4452,7 +4762,7 @@
 - id: TC-AUTH-001.3
   title: 'TC-AUTH-001..006: full name length and characters (EP/BVA) [AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA-True]'
   module: AUTH
-  stories: *id026
+  stories: *id029
   type: Functional
   level: Unit
   technique: DT
@@ -4466,7 +4776,7 @@
 - id: TC-AUTH-001.4
   title: 'TC-AUTH-001..006: full name length and characters (EP/BVA) [AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA-False]'
   module: AUTH
-  stories: *id026
+  stories: *id029
   type: Functional
   level: Unit
   technique: DT
@@ -4480,7 +4790,7 @@
 - id: TC-AUTH-001.5
   title: 'TC-AUTH-001..006: full name length and characters (EP/BVA) [Dr. Imran Qureshi-True]'
   module: AUTH
-  stories: *id026
+  stories: *id029
   type: Functional
   level: Unit
   technique: DT
@@ -4494,7 +4804,7 @@
 - id: TC-AUTH-001.6
   title: 'TC-AUTH-001..006: full name length and characters (EP/BVA) [Ayesha 123-False]'
   module: AUTH
-  stories: *id026
+  stories: *id029
   type: Functional
   level: Unit
   technique: DT
@@ -4508,7 +4818,7 @@
 - id: TC-AUTH-001.7
   title: 'TC-AUTH-001..006: full name length and characters (EP/BVA) [   -False]'
   module: AUTH
-  stories: *id026
+  stories: *id029
   type: Functional
   level: Unit
   technique: DT
@@ -4522,7 +4832,7 @@
 - id: TC-AUTH-001.8
   title: 'TC-AUTH-001..006: full name length and characters (EP/BVA) [O''Brien-Khan-True]'
   module: AUTH
-  stories: *id026
+  stories: *id029
   type: Functional
   level: Unit
   technique: DT
@@ -4536,7 +4846,7 @@
 - id: TC-AUTH-007.1
   title: 'TC-AUTH-007..010: campus email domain (EP) [ayesha@campus.edu.pk-True]'
   module: AUTH
-  stories: &id027 []
+  stories: &id030 []
   type: Functional
   level: Unit
   technique: DT
@@ -4550,7 +4860,7 @@
 - id: TC-AUTH-007.2
   title: 'TC-AUTH-007..010: campus email domain (EP) [AYESHA@CAMPUS.EDU.PK-True]'
   module: AUTH
-  stories: *id027
+  stories: *id030
   type: Functional
   level: Unit
   technique: DT
@@ -4564,7 +4874,7 @@
 - id: TC-AUTH-007.3
   title: 'TC-AUTH-007..010: campus email domain (EP) [ayesha@gmail.com-False]'
   module: AUTH
-  stories: *id027
+  stories: *id030
   type: Functional
   level: Unit
   technique: DT
@@ -4578,7 +4888,7 @@
 - id: TC-AUTH-007.4
   title: 'TC-AUTH-007..010: campus email domain (EP) [ayesha@campus.edu.pk.evil.com-False]'
   module: AUTH
-  stories: *id027
+  stories: *id030
   type: Functional
   level: Unit
   technique: DT
@@ -4592,7 +4902,7 @@
 - id: TC-AUTH-011.1
   title: 'TC-AUTH-011..016: student and staff ID formats (EP) [validate_student_id-22BSCS-0456-True]'
   module: AUTH
-  stories: &id028 []
+  stories: &id031 []
   type: Functional
   level: Unit
   technique: DT
@@ -4606,7 +4916,7 @@
 - id: TC-AUTH-011.2
   title: 'TC-AUTH-011..016: student and staff ID formats (EP) [validate_student_id-22BS-045-True]'
   module: AUTH
-  stories: *id028
+  stories: *id031
   type: Functional
   level: Unit
   technique: DT
@@ -4620,7 +4930,7 @@
 - id: TC-AUTH-011.3
   title: 'TC-AUTH-011..016: student and staff ID formats (EP) [validate_student_id-22bscs-0456-False]'
   module: AUTH
-  stories: *id028
+  stories: *id031
   type: Functional
   level: Unit
   technique: DT
@@ -4634,7 +4944,7 @@
 - id: TC-AUTH-011.4
   title: 'TC-AUTH-011..016: student and staff ID formats (EP) [validate_student_id-2BSCS-0456-False]'
   module: AUTH
-  stories: *id028
+  stories: *id031
   type: Functional
   level: Unit
   technique: DT
@@ -4648,7 +4958,7 @@
 - id: TC-AUTH-011.5
   title: 'TC-AUTH-011..016: student and staff ID formats (EP) [validate_staff_id-STF-0142-True]'
   module: AUTH
-  stories: *id028
+  stories: *id031
   type: Functional
   level: Unit
   technique: DT
@@ -4662,7 +4972,7 @@
 - id: TC-AUTH-011.6
   title: 'TC-AUTH-011..016: student and staff ID formats (EP) [validate_staff_id-STF-12-False]'
   module: AUTH
-  stories: *id028
+  stories: *id031
   type: Functional
   level: Unit
   technique: DT
@@ -4676,7 +4986,7 @@
 - id: TC-AUTH-017.1
   title: 'TC-AUTH-017..020: phone number (EP/BVA) [-True]'
   module: AUTH
-  stories: &id029 []
+  stories: &id032 []
   type: Functional
   level: Unit
   technique: DT
@@ -4690,7 +5000,7 @@
 - id: TC-AUTH-017.2
   title: 'TC-AUTH-017..020: phone number (EP/BVA) [03001234567-True]'
   module: AUTH
-  stories: *id029
+  stories: *id032
   type: Functional
   level: Unit
   technique: DT
@@ -4704,7 +5014,7 @@
 - id: TC-AUTH-017.3
   title: 'TC-AUTH-017..020: phone number (EP/BVA) [0300123456-False]'
   module: AUTH
-  stories: *id029
+  stories: *id032
   type: Functional
   level: Unit
   technique: DT
@@ -4718,7 +5028,7 @@
 - id: TC-AUTH-017.4
   title: 'TC-AUTH-017..020: phone number (EP/BVA) [030012345678-False]'
   module: AUTH
-  stories: *id029
+  stories: *id032
   type: Functional
   level: Unit
   technique: DT
@@ -4732,7 +5042,7 @@
 - id: TC-AUTH-017.5
   title: 'TC-AUTH-017..020: phone number (EP/BVA) [04001234567-False]'
   module: AUTH
-  stories: *id029
+  stories: *id032
   type: Functional
   level: Unit
   technique: DT
@@ -4746,7 +5056,7 @@
 - id: TC-AUTH-021.1
   title: 'TC-AUTH-021..027: password complexity and length (EP/BVA) [Sprint#Ready26-True]'
   module: AUTH
-  stories: &id030 []
+  stories: &id033 []
   type: Functional
   level: Unit
   technique: DT
@@ -4760,7 +5070,7 @@
 - id: TC-AUTH-021.2
   title: 'TC-AUTH-021..027: password complexity and length (EP/BVA) [campus#2026-False]'
   module: AUTH
-  stories: *id030
+  stories: *id033
   type: Functional
   level: Unit
   technique: DT
@@ -4774,7 +5084,7 @@
 - id: TC-AUTH-021.3
   title: 'TC-AUTH-021..027: password complexity and length (EP/BVA) [CAMPUS#2026-False]'
   module: AUTH
-  stories: *id030
+  stories: *id033
   type: Functional
   level: Unit
   technique: DT
@@ -4788,7 +5098,7 @@
 - id: TC-AUTH-021.4
   title: 'TC-AUTH-021..027: password complexity and length (EP/BVA) [Campus#abcd-False]'
   module: AUTH
-  stories: *id030
+  stories: *id033
   type: Functional
   level: Unit
   technique: DT
@@ -4802,7 +5112,7 @@
 - id: TC-AUTH-021.5
   title: 'TC-AUTH-021..027: password complexity and length (EP/BVA) [Campus20266-False]'
   module: AUTH
-  stories: *id030
+  stories: *id033
   type: Functional
   level: Unit
   technique: DT
@@ -4816,7 +5126,7 @@
 - id: TC-AUTH-028.1
   title: test password max length [64-True]
   module: AUTH
-  stories: &id031 []
+  stories: &id034 []
   type: Functional
   level: Unit
   technique: BVA
@@ -4830,7 +5140,7 @@
 - id: TC-AUTH-028.2
   title: test password max length [65-False]
   module: AUTH
-  stories: *id031
+  stories: *id034
   type: Functional
   level: Unit
   technique: BVA
